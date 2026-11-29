@@ -51,6 +51,7 @@ import NicheCaseStudy from '../../../components/sections/NicheCaseStudy.astro';
 import { buildAioContentFaqs, getAioKeywordContent, buildVoiceEmergencyLine } from '../../../data/aioKeywordContent';
 import { findFvCopy, resolveFvHero } from '../../../data/fvAdGroupCopy';
 import { batch1ExtraFaqs, resolveBatch1FirstView } from '../../../data/adLpBatch1FirstView';
+import { batch2ExtraFaqs, resolveBatch2FirstView } from '../../../data/adLpBatch2FirstView';
 import {
   resolveAdDeepTroubles,
   resolveAdField,
@@ -125,11 +126,17 @@ const customDefinition = aioKw?.customDefinition?.(regionName);
 const fvCopy = findFvCopy(regionId, kwSlug);
 const fvHero = fvCopy ? resolveFvHero(fvCopy, regionName, displayName) : null;
 const batch1 = resolveBatch1FirstView(regionId, kwSlug, regionName);
+const batch2 = resolveBatch2FirstView(regionId, kwSlug, displayName);
+const adFv = batch2 ?? batch1;
 const quickFacts = getAdLpQuickFacts(kwSlug);
 const intentGuide = getAdLpIntentGuide(kwSlug);
 const muteEmergencyTone = isNonEmergencyTroubleType(aioKw?.troubleType);
 /** Visible FAQ extras must match FAQPage schema (AIOContent includeExtended ↔ schema) */
-const keywordExtraFaqs = [...(aioKw?.extraFaqs ?? []), ...batch1ExtraFaqs(regionId, kwSlug)];
+const keywordExtraFaqs = [
+  ...(aioKw?.extraFaqs ?? []),
+  ...batch1ExtraFaqs(regionId, kwSlug),
+  ...batch2ExtraFaqs(regionId, kwSlug),
+];
 const aioVisibleFaqs = buildAioContentFaqs(regionName, {
   includeExtended: !muteEmergencyTone,
   extraFaqs: keywordExtraFaqs,
@@ -189,12 +196,12 @@ const adHero = {
   subcatch: fvHero?.subcatch ?? kw.heroSubcatch(displayName),
   footerText: fvHero?.footerText ?? kw.heroFooter(displayName),
   mainTitle: fvHero?.mainTitle ?? kw.mainTitle?.(regionName, displayName),
-  ...(batch1 ?? {}),
+  ...(adFv ?? {}),
   fvImage: kw.fvImage,
   priceHookMain: kwPriceHookMain,
   priceHookSub: kwPriceHookSub,
   priceHookNote: '※症状・範囲により変動。作業前に見積提示／写真で相談可',
-  ctaBenefit: batch1?.benefit,
+  ctaBenefit: adFv?.benefit,
 };
 
 const adProblem = {
@@ -256,7 +263,7 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
       <Problem regionName={regionName} displayName={displayName} niche={pageNiche} adProblem={adProblem} />
       <Pricing regionName={regionName} niche={pageNiche} />
       <CancelPolicy />
-      <CTA benefit={batch1?.benefit} />
+      <CTA benefit={adFv?.benefit} />
       <QuestionnaireTestimonials
         client:visible
         displayName={displayName}
@@ -319,7 +326,7 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
         areaLabel={displayName}
         pagePath={path}
       />
-      <Closing regionName={regionName} displayName={displayName} niche={pageNiche} path={path} benefit={batch1?.benefit}>
+      <Closing regionName={regionName} displayName={displayName} niche={pageNiche} path={path} benefit={adFv?.benefit}>
         <OperatorInfo regionName={regionName} displayName={displayName} />
       </Closing>
       <FloatingCTA client:load />
