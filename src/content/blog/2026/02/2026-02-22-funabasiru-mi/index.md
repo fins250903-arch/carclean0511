@@ -1,16 +1,17 @@
 ---
-date: 2026-07-08
+date: 2026-11-29
 title: 【船橋市】トヨタ ルーミーの潮風とカビが原因？謎の悪臭をクリーニング！消臭施工の事例
-categories:
-  - jisseki
-  - chiba
 shortSlug: funabasiru-mi
+areaName: 千葉県船橋市
 coverImage: トヨタ-ルーミー.webp
 seo:
   meta_description: 海沿いのドライブコースも多く、マリンスポーツを楽しむ方が多い船橋市エリア。潮気を含んだ湿気が車内に溜まりやすく、フロアマットの下から発生していたカビと湿気特有の嫌なニオイ
   noindex: false
 ogp:
   og_type: article
+categories:
+  - jisseki
+  - chiba
 ---
 
 海沿いのドライブコースも多く、マリンスポーツを楽しむ方が多い船橋市エリア。潮気を含んだ湿気が車内に溜まりやすく、フロアマットの下から発生していたカビと湿気特有の嫌なニオイを特殊機材で洗浄しました。
