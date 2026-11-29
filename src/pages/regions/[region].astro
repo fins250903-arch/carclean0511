@@ -58,6 +58,7 @@ import AdLpQuickFacts from '../../components/sections/AdLpQuickFacts.astro';
 import CancelPolicy from '../../components/sections/CancelPolicy.astro';
 import { CAR_PRICING, travelFeeAreaLabel, yen } from '../../data/pricingConstants';
 import { chibaTruckFirstView } from '../../data/adLpBatch1FirstView';
+import { osakaTruckFirstView } from '../../data/adLpBatch3FirstView';
 import { isNoindexRegionId } from '../../data/noindexRegions';
 
 // React Components
@@ -119,7 +120,11 @@ const regionOverrides = buildRegionSeoOverrides({
 });
 
 const metadata = generateRegionMetadata(regionName, path, niche);
-const truckFv = isTruck && regionId === 'chiba' ? chibaTruckFirstView() : null;
+const truckFv = isTruck && regionId === 'chiba'
+  ? chibaTruckFirstView()
+  : isTruck && regionId === 'osaka'
+    ? osakaTruckFirstView()
+    : null;
 const pageFaqs = buildRegionPageFaqs(regionName, niche);
 if (truckFv) pageFaqs.push(truckFv.faq);
 const jsonLdData = generateJsonLd(regionName, path, regionOverrides, niche, {

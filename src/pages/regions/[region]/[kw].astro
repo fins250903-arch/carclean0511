@@ -52,6 +52,7 @@ import { buildAioContentFaqs, getAioKeywordContent, buildVoiceEmergencyLine } fr
 import { findFvCopy, resolveFvHero } from '../../../data/fvAdGroupCopy';
 import { batch1ExtraFaqs, resolveBatch1FirstView } from '../../../data/adLpBatch1FirstView';
 import { batch2ExtraFaqs, resolveBatch2FirstView } from '../../../data/adLpBatch2FirstView';
+import { batch3ExtraFaqs, resolveBatch3FirstView } from '../../../data/adLpBatch3FirstView';
 import {
   resolveAdDeepTroubles,
   resolveAdField,
@@ -127,7 +128,8 @@ const fvCopy = findFvCopy(regionId, kwSlug);
 const fvHero = fvCopy ? resolveFvHero(fvCopy, regionName, displayName) : null;
 const batch1 = resolveBatch1FirstView(regionId, kwSlug, regionName);
 const batch2 = resolveBatch2FirstView(regionId, kwSlug, displayName);
-const adFv = batch2 ?? batch1;
+const batch3 = resolveBatch3FirstView(regionId, kwSlug, displayName);
+const adFv = batch3 ?? batch2 ?? batch1;
 const quickFacts = getAdLpQuickFacts(kwSlug);
 const intentGuide = getAdLpIntentGuide(kwSlug);
 const muteEmergencyTone = isNonEmergencyTroubleType(aioKw?.troubleType);
@@ -136,6 +138,7 @@ const keywordExtraFaqs = [
   ...(aioKw?.extraFaqs ?? []),
   ...batch1ExtraFaqs(regionId, kwSlug),
   ...batch2ExtraFaqs(regionId, kwSlug),
+  ...batch3ExtraFaqs(regionId, kwSlug),
 ];
 const aioVisibleFaqs = buildAioContentFaqs(regionName, {
   includeExtended: !muteEmergencyTone,
