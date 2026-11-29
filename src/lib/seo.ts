@@ -103,7 +103,7 @@ import { rewriteArrivalFaq } from '@/lib/arrivalGuidance';
 import { powerFlowDesc, rewriteFaqForRegion } from '@/lib/powerPolicy';
 import { mentionsJapanesePlace } from '@/lib/placeNames';
 import { getPrefecturePageCopy } from '@/data/prefecturePageMeta';
-import { CAR_PRICING, isTravelFeeExtra, rewriteTravelFeeText, TRAVEL_FEE_EXTRA_NOTE, TRUCK_PRICING } from '@/data/pricingConstants';
+import { CAR_PRICING, isTravelFeeExtra, rewriteTravelFeeText, TRAVEL_FEE_EXTRA_NOTE, TRUCK_PRICING, yen } from '@/data/pricingConstants';
 
 import {
     AUTHOR,
@@ -243,7 +243,7 @@ export const generateRegionMetadata = (regionName: string, path: string = '', ni
         prefectureCopy?.description ??
         `${regionName}対応の${STORE_NAME}。出張 車内 清掃・車内クリーニング、シート洗浄、臭い消しまで一括対応。嘔吐や灯油こぼし、ペット臭などの緊急トラブルも最短即日で出張施工します。`;
 
-    const truckDescription = `${regionName}の出張トラックキャビン清掃。35,000円から（税込）。汚れ・臭い・除菌まで徹底対応。最短即日出張。`;
+    const truckDescription = `${regionName}の出張トラックキャビン清掃。トラックの臭いもキャビンから洗浄。2t ${yen(TRUCK_PRICING.ton2Cab)}・4t ${yen(TRUCK_PRICING.ton4Cab)}・10t ${yen(TRUCK_PRICING.ton10Cab)}（税込・車内洗浄）。最短即日出張。`;
 
     const busDescription = `${regionName}の出張バス・マイクロバス車内清掃。嘔吐・尿漏れ区画22,000円〜。観光バス・送迎バス対応。最短即日。現地の専門プロのスタッフが車庫へ出張します。`;
 

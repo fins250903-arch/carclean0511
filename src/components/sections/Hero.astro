@@ -21,6 +21,8 @@ interface AdHeroOverrides {
   priceHookMain?: string;
   priceHookSub?: string;
   priceHookNote?: string;
+  /** Benefit repeated next to the first phone button. */
+  ctaBenefit?: string;
 }
 
 interface Props {
@@ -190,6 +192,11 @@ const gapTight = 'mb-2 max-md:mb-1 sm:mb-2';
 
             {/* 6. トップCTA — 料金の直後。キャンペーンより上に置き、スマホ1画面に電話を残す */}
             <div class:list={[gap, 'w-full max-w-xl']} data-cta-section="hero_top_cta">
+                {adHero?.ctaBenefit && (
+                    <p class="mb-2 text-center text-sm font-black leading-snug text-blue-900 sm:text-base md:text-lg">
+                        {adHero.ctaBenefit}
+                    </p>
+                )}
                 <div class="flex flex-col gap-2 md:gap-3">
                     <a
                         href={`tel:${TEL}`}

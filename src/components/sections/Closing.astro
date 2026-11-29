@@ -11,9 +11,11 @@ interface Props {
   path: string;
   /** Nationwide page hides the prefecture link list. */
   showAreaList?: boolean;
+  /** Keyword benefit. Repeated from the first view and the middle CTA. */
+  benefit?: string;
 }
 
-const { regionName, displayName, path, showAreaList = true } = Astro.props;
+const { regionName, displayName, path, showAreaList = true, benefit } = Astro.props;
 
 // Filter out city-level links and unused regions mentioned by user
 // "北海道" "横浜市""名古屋市" "福岡市""広島県""京都市""岡山県" are to be excluded or standardized.
@@ -53,7 +55,7 @@ const regionalLinks = filterIndexableRegions(regions).map(r => ({
         {/* ボトムCTA — 不安解消後の再アクション */}
         <div class="mb-10 rounded-2xl bg-blue-900 px-5 py-6 md:px-8 md:py-8 text-white shadow-xl" data-cta-section="closing_bottom_cta">
             <p class="text-lg md:text-2xl font-black mb-2">
-                {displayName}の車内トラブル、今日解決しませんか？
+                {benefit ?? `${displayName}の車内トラブル、今日解決しませんか？`}
             </p>
             <p class="text-sm md:text-base text-blue-100 font-bold mb-5">
                 相談無料・作業前見積・追加料金は事前説明後のみ

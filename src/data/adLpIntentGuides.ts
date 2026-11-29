@@ -197,6 +197,28 @@ export const AD_LP_INTENT_GUIDES: Record<string, IntentGuideBlock> = {
       { label: '本革', detail: '専用ケア中心（状態による）', hint: '事前診断必須' },
     ],
   },
+  unko: {
+    title: '車のうんち｜除菌と洗浄の範囲',
+    lead: 'おしっこやおもらしとは別の作業です。固形物を取ったあとも、菌と臭いが繊維の奥に残ります。',
+    columns: ['範囲', '必要なこと', '目安'],
+    rows: [
+      {
+        label: '座席1脚',
+        detail: '座面中心のうんち汚れ',
+        hint: `${yen(CAR_PRICING.seatSingleBasic)}〜`,
+      },
+      {
+        label: 'フロアまで飛んだ',
+        detail: '隙間とマット下も洗う',
+        hint: '範囲見積',
+      },
+      {
+        label: '自分で拭いたあと',
+        detail: '臭いが残ることが多い',
+        hint: '写真で相談',
+      },
+    ],
+  },
   oshikko: {
     title: 'おしっこ汚れ｜料金が変わる条件',
     lead: '見た目が乾いていても、ウレタン内部の尿成分が残っていると臭いが戻ります。',
@@ -264,7 +286,6 @@ const GUIDE_ALIASES: Record<string, string> = {
   'odor-removal': 'kuruma-nioi-keshi',
   'seat-washing': 'seat-senjo',
   'mold-odor': 'shanai-nioi',
-  unko: 'oshikko',
   'pet-unko': 'oshikko',
   'pet-waste': 'oshikko',
 };
