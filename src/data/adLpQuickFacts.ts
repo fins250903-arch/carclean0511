@@ -137,6 +137,12 @@ export const AD_LP_QUICK_FACTS: Record<string, AdLpQuickFactSet> = {
     durationLabel: '約1.5〜3時間',
     areaLabel: areaDefault,
   },
+  unko: {
+    intentLabel: '車のうんち・除菌',
+    priceLabel: `座席1脚 ${yen(CAR_PRICING.seatSingleBasic)}〜`,
+    durationLabel: '約1.5〜3時間',
+    areaLabel: areaDefault,
+  },
 };
 
 const QUICK_FACT_ALIASES: Record<string, string> = {
@@ -149,7 +155,6 @@ const QUICK_FACT_ALIASES: Record<string, string> = {
   'ac-mold': 'evaporator-senjo',
   'mobile-cleaning': 'interior-cleaning',
   'specialist-cleaning': 'interior-cleaning',
-  unko: 'oshikko',
   'pet-unko': 'oshikko',
   'pet-waste': 'oshikko',
   'pet-hair-odor': 'pet-ke',

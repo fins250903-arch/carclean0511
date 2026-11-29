@@ -57,6 +57,7 @@ import AreaConcernNav from '../../components/sections/AreaConcernNav.astro';
 import AdLpQuickFacts from '../../components/sections/AdLpQuickFacts.astro';
 import CancelPolicy from '../../components/sections/CancelPolicy.astro';
 import { CAR_PRICING, travelFeeAreaLabel, yen } from '../../data/pricingConstants';
+import { chibaTruckFirstView } from '../../data/adLpBatch1FirstView';
 import { isNoindexRegionId } from '../../data/noindexRegions';
 
 // React Components
@@ -118,7 +119,9 @@ const regionOverrides = buildRegionSeoOverrides({
 });
 
 const metadata = generateRegionMetadata(regionName, path, niche);
+const truckFv = isTruck && regionId === 'chiba' ? chibaTruckFirstView() : null;
 const pageFaqs = buildRegionPageFaqs(regionName, niche);
+if (truckFv) pageFaqs.push(truckFv.faq);
 const jsonLdData = generateJsonLd(regionName, path, regionOverrides, niche, {
   faqItems: pageFaqs,
 });
@@ -151,7 +154,25 @@ const voiceLine = !isTruck && !isBus ? buildVoiceEmergencyLine(displayName) : un
 
   <RegionProvider client:load regionName={regionName} displayName={displayName} niche={niche} path={path}>
     <main class="min-h-screen bg-white pb-floating md:pb-20">
-      <Hero regionName={regionName} displayName={displayName} niche={niche} mainTitle={heroMainTitle} />
+      <Hero
+        regionName={regionName}
+        displayName={displayName}
+        niche={niche}
+        mainTitle={heroMainTitle}
+        adHero={truckFv ? {
+          subtitle: truckFv.subtitle,
+          highlightLine1: truckFv.highlightLine1,
+          highlightLine2: truckFv.highlightLine2,
+          subcatch: truckFv.subcatch,
+          footerText: truckFv.footerText,
+          mainTitle: truckFv.mainTitle,
+          fvImage: truckFv.fvImage,
+          priceHookMain: truckFv.priceHookMain,
+          priceHookSub: truckFv.priceHookSub,
+          priceHookNote: truckFv.priceHookNote,
+          ctaBenefit: truckFv.benefit,
+        } : undefined}
+      />
       <AdLpQuickFacts
         displayName={displayName}
         niche={niche}
@@ -174,7 +195,7 @@ const voiceLine = !isTruck && !isBus ? buildVoiceEmergencyLine(displayName) : un
       <Problem regionName={regionName} displayName={displayName} niche={niche} />
       <Pricing regionName={regionName} niche={niche} />
       <CancelPolicy />
-      <CTA />
+      <CTA benefit={truckFv?.benefit} />
       <QuestionnaireTestimonials client:visible displayName={displayName} />
       {!isTruck && !isBus && (
         <KeywordAioExtras situationDiagnosis={REGIONAL_SITUATION_DIAGNOSIS} />
@@ -222,7 +243,7 @@ const voiceLine = !isTruck && !isBus ? buildVoiceEmergencyLine(displayName) : un
         areaLabel={displayName}
         pagePath={path}
       />
-      <Closing regionName={regionName} displayName={displayName} niche={niche} path={path}>
+      <Closing regionName={regionName} displayName={displayName} niche={niche} path={path} benefit={truckFv?.benefit}>
         <OperatorInfo regionName={regionName} displayName={displayName} />
       </Closing>
       <FloatingCTA client:load />

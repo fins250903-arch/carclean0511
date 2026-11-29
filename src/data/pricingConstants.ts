@@ -40,6 +40,27 @@ export function carFvPriceHookMain(): string {
   return `1シート ${yen(CAR_PRICING.seatSingleBasic)}から`;
 }
 
+/** Approved first-view price. Do not pair this with the 26,000 yen deodorize set. */
+export function carFirstViewPriceMain(): string {
+  return `座席1脚 税込${yen(CAR_PRICING.seatSingleBasic)}〜`;
+}
+
+export function carFirstViewPriceClasses(): string {
+  return `軽${yen(CAR_PRICING.lightBasic)} / 普通${yen(CAR_PRICING.regularBasic)} / 大型${yen(CAR_PRICING.largeBasic)}`;
+}
+
+export function carFirstViewPriceSub(displayName?: string, regionName?: string): string {
+  const classes = carFirstViewPriceClasses();
+  if (isTravelFeeExtra(regionName ?? displayName)) return `${classes}｜税込`;
+  const area = displayName ? `${displayName}へ出張費エリア無料` : '税込・出張費エリア無料';
+  return `${classes}｜${area}`;
+}
+
+/** True when a price line would put 消臭セット 26,000円 in the first view. */
+export function firstViewPriceOmitsDeodorizeSet(label: string): boolean {
+  return label.includes('消臭セット') && label.includes(yen(CAR_PRICING.lightDeodorize));
+}
+
 /** Prefectures where the published price does not include travel. */
 const TRAVEL_FEE_EXTRA_REGIONS = [
   '熊本県',

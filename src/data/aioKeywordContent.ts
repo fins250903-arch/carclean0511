@@ -374,6 +374,10 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
     })),
     extraFaqs: [
       {
+        q: '車のうんちは、おしっこやおもらしと同じ作業ですか？',
+        a: 'いいえ。うんちは除菌と洗浄をセットにします。固形物を取り除いたあと、繊維の奥の菌と臭いを洗います。尿の染み込みとは工程が違います。',
+      },
+      {
         q: 'うんち汚れは自分で消毒すれば十分？',
         a: '表面の固形物除去と換気までは自助で構いません。ただし繊維・ウレタン内部の菌と臭いまでは家庭用消毒では届きにくく、香料スプレーは悪化しやすいです。プロの酵素＋リンサーが安全です。',
       },
@@ -445,6 +449,10 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
       {
         q: '近くの車内掃除業者に、おしっこ染みだけ頼める？',
         a: `はい。座席1脚${yen(CAR_PRICING.seatSingleDeodorize)}〜から対応します。フロアや複数席まで飛散している場合は写真見積で範囲を確定します。`,
+      },
+      {
+        q: '車でおもらし・お漏らししたときも対応できますか？',
+        a: 'はい。車のおしっこ、お漏らし、おもらしは同じ尿の染み込みとして、座席の奥まで洗います。乾いて見えない場合も臭いが残ることがあります。',
       },
     ],
   },
@@ -716,6 +724,10 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
       {
         q: '1席だけ頼めますか？',
         a: `はい。座席1脚${yen(CAR_PRICING.seatSingleBasic)}〜から対応します。臭いが強い場合は消臭セット${yen(CAR_PRICING.seatSingleDeodorize)}〜をご案内します。`,
+      },
+      {
+        q: '車のシート掃除や丸洗いは業者に頼めますか？',
+        a: `はい。座席1脚 税込${yen(CAR_PRICING.seatSingleBasic)}〜から、布シートも革シートも出張で丸洗いします。表面を拭くだけでなく、汚れが残る奥まで洗います。`,
       },
     ],
   },
