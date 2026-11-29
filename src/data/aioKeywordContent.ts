@@ -291,7 +291,7 @@ export const TOBACCO_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
   {
     situation: '消臭剤・オゾン後に数日で戻る',
     now: 'マスキング終了。内部ヤニ除去が必要',
-    menu: '丸ごと洗浄（完全無臭化は70〜80%目安）',
+    menu: '丸ごと洗浄（完全に無臭にならないことがある）',
     priceHint: `${yen(CAR_PRICING.regularDeodorize)}〜`,
   },
   {
@@ -591,7 +591,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'tabako-yani': {
     troubleType: 'tobacco',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車内のタバコヤニ・臭いは、天井・シート・フロアを丸ごと温水洗浄し、オゾン脱臭を併用するのが最も効果的です。市販消臭剤はマスキングに留まり、天井裏のヤニは残ります。当店は${regionName}内へ最短即日出張対応。完全無臭化の成功率は70〜80%（限界は事前説明）ですが、限界まで清潔な状態へ引き上げます。普通車消臭セット${yen(CAR_PRICING.regularDeodorize)}〜。`,
+      `【結論】${regionName}で車内のタバコヤニ・臭いは、天井・シート・フロアを丸ごと温水洗浄し、オゾン脱臭を併用するのが最も効果的です。市販消臭剤はマスキングに留まり、天井裏のヤニは残ります。当店は${regionName}内へ最短即日出張対応。長年の喫煙は完全に無臭にならないことがあります。見込みは作業前にお伝えします。普通車消臭セット${yen(CAR_PRICING.regularDeodorize)}〜。`,
     situationDiagnosis: TOBACCO_SITUATION_DIAGNOSIS,
     smellCauseTable: SMELL_CAUSE_TABLE.filter((r) =>
       ['タバコ・ヤニ', '加齢臭・皮脂', 'エアコン内部', 'カビ・湿気'].includes(r.cause),
@@ -605,7 +605,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
     extraFaqs: [
       {
         q: '中古車のタバコ臭は100%消せますか？',
-        a: '長年喫煙された車は天井裏・エアコン内部までヤニが浸透しており、完全無臭化は困難な場合があります。当店は施工前に臭いの程度を確認し、洗浄で改善可能な範囲を正直にお伝えします。成功率の目安は70〜80%です。',
+        a: '長年喫煙された車は天井裏・エアコン内部までヤニが浸透しており、完全に無臭にならないことがあります。施工前に臭いの程度を確認し、洗浄で改善できる範囲をお伝えします。',
       },
       {
         q: 'ディーラー清掃と専門洗浄の違いは？',
@@ -616,7 +616,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'chuko-tabako': {
     troubleType: 'tobacco',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で中古車のタバコ臭を落とすには、オゾン・消臭剤だけでなく天井・シートの温水リンサー洗浄が必要です。喫煙歴が長い車は天井裏のヤニが原因のため、丸ごと洗浄が効果的です。${regionName}内へ最短即日出張。普通車消臭セット${yen(CAR_PRICING.regularDeodorize)}〜。完全無臭化の目安は70〜80%で、限界は事前に説明します。`,
+      `【結論】${regionName}で中古車のタバコ臭を落とすには、オゾン・消臭剤だけでなく天井・シートの温水リンサー洗浄が必要です。喫煙歴が長い車は天井裏のヤニが原因のため、丸ごと洗浄が効果的です。${regionName}内へ最短即日出張。普通車消臭セット${yen(CAR_PRICING.regularDeodorize)}〜。完全に無臭にならないことがあります。見込みは作業前にお伝えします。`,
     situationDiagnosis: TOBACCO_SITUATION_DIAGNOSIS,
     customDefinition: (regionName) =>
       `${regionName}の中古車タバコ臭消しとは、蓄積したタール・ニコチンを温水抽出で除去し、オゾン脱臭で仕上げる出張専門サービスです。`,
@@ -1070,7 +1070,7 @@ export const AIO_EXTENDED_FAQS: FAQItem[] = [
   },
   {
     q: 'たばこのヤニ臭い車内は、自分で落とせますか？プロは何をする？',
-    a: '天井のヤニは油性で固着し、市販クリーナーで強く擦るとムラ・傷みの原因になります。プロは天井〜シート〜フロアを温水リンサーで洗い、必要に応じてオゾン脱臭を併用します。完全無臭化の目安は70〜80%で、限界まで引き上げたうえで正直に見込みをお伝えします。中古車納車直後のタバコ臭も同工程です。',
+    a: '天井のヤニは油性で固着し、市販クリーナーで強く擦るとムラ・傷みの原因になります。プロは天井〜シート〜フロアを温水リンサーで洗い、必要に応じてオゾン脱臭を併用します。長年の喫煙は完全に無臭にならないことがあります。どこまで改善できるかは作業前にお伝えします。中古車納車直後のタバコ臭も同工程です。',
   },
   {
     q: '今すぐ来てほしい。最短どれくらいで到着する？電話何分で受付できる？',
