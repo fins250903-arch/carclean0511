@@ -5,6 +5,7 @@ import { GTM_ID } from '@/lib/analytics';
 import { shouldLoadGtmSource } from '@/lib/gtmHost.mjs';
 import ConversionTracking from '@/components/ConversionTracking.astro';
 import ChatWidget from '@/components/ChatWidget.astro';
+import { isPassengerCarChatPath } from '@/lib/chatWidgetPages';
 
 interface Props {
 	title?: string;
@@ -27,6 +28,8 @@ const {
 	ogType = 'website',
 	hideChat = false,
 } = Astro.props;
+
+const showChat = !hideChat && isPassengerCarChatPath(Astro.url.pathname);
 
 const resolvedCanonical = canonical ? canonicalUrl(canonical) : canonicalUrl(Astro.url.pathname);
 const fullOgImage = new URL(ogImage, SITE_URL).toString();
@@ -94,6 +97,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	<body>
 		<slot />
 		<ConversionTracking />
-		{!hideChat && <ChatWidget />}
+		{showChat && <ChatWidget />}
 	</body>
 </html>
