@@ -1,7 +1,7 @@
 ---
 /**
- * Dialogflow CX Messenger (Vertex AI Conversational Agents).
- * Renders only when public, non-secret IDs are set. No API key belongs here.
+ * Dialogflow CX Messenger, loaded only after a tap.
+ * The page itself renders a small launcher. df-messenger.js is injected then.
  */
 import { resolveChatWidget } from '@/data/chatWidget';
 import { STORE_NAME } from '@/lib/site';
@@ -12,112 +12,78 @@ const { projectId, agentId, location, enabled } = resolveChatWidget(import.meta.
 {
   enabled && (
     <>
-      <script
-        is:inline
-        src="https://www.gstatic.com/dialogflow-console/fast/df-messenger/prod/v1/df-messenger.js"
-      />
-      <df-messenger
-        location={location}
-        project-id={projectId}
-        agent-id={agentId}
-        language-code="ja"
-        storage-option="none"
-        max-query-length="256"
+      <button
+        id="chat-launcher"
+        type="button"
+        class="chat-launcher"
+        aria-expanded="false"
+        aria-controls="df-chat-slot"
+        data-project-id={projectId}
+        data-agent-id={agentId}
+        data-location={location}
+        data-store-name={STORE_NAME}
       >
-        <df-messenger-chat-bubble
-          chat-title={STORE_NAME}
-          chat-subtitle="料金と汚れの相談"
-          placeholder-text="車種と汚れを入力"
-          bot-writing-text="確認しています"
-        />
-      </df-messenger>
-      <form id="chat-compact" class="chat-compact">
-        <label for="chat-compact-input">すぐお答えします</label>
-        <input
-          id="chat-compact-input"
-          name="q"
-          type="text"
-          maxlength="256"
-          enterkeyhint="send"
-          autocomplete="off"
-          placeholder="車種と汚れ"
-        />
-        <button type="submit">送信</button>
-      </form>
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+        </svg>
+        チャット
+      </button>
+      <div id="df-chat-slot" hidden></div>
       <style is:inline>
-        df-messenger {
-          z-index: 1100;
+        .chat-launcher {
           position: fixed;
-          right: 16px;
-          bottom: 96px;
-          --df-messenger-primary-color: #0066cc;
-          --df-messenger-font-family: 'Noto Sans JP', sans-serif;
-          --df-messenger-button-font-size: 16px;
-          --df-messenger-button-padding: 14px 16px;
-          --df-messenger-button-border-radius: 12px;
+          z-index: 90;
+          top: calc(0.4rem + env(safe-area-inset-top));
+          right: 0.5rem;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.25rem;
+          height: 2.5rem;
+          margin: 0;
+          padding: 0 0.7rem;
+          border: 1px solid rgba(0, 102, 204, 0.35);
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.94);
+          color: #0066cc;
+          font-family: inherit;
+          font-size: 12px;
+          font-weight: 700;
+          line-height: 1;
+          box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16);
+          cursor: pointer;
         }
-        .chat-compact {
+        .chat-launcher[hidden] {
           display: none;
         }
-        @media (max-width: 640px) {
-          df-messenger:not(.chat-open) {
-            visibility: hidden;
-            pointer-events: none;
+        .chat-launcher:focus-visible {
+          outline: 2px solid #0066cc;
+          outline-offset: 2px;
+        }
+        df-messenger {
+          z-index: 90;
+          position: fixed;
+          right: 12px;
+          bottom: calc(6rem + env(safe-area-inset-bottom));
+          visibility: hidden;
+          pointer-events: none;
+          --df-messenger-primary-color: #0066cc;
+          --df-messenger-font-family: 'Noto Sans JP', sans-serif;
+          --df-messenger-chat-window-height: min(420px, calc(100dvh - 9rem));
+          --df-messenger-chat-window-width: min(384px, calc(100vw - 24px));
+        }
+        df-messenger.chat-open {
+          visibility: visible;
+          pointer-events: auto;
+        }
+        @media (min-width: 768px) {
+          .chat-launcher {
+            top: 1rem;
+            right: 1rem;
           }
-          df-messenger.chat-open {
-            --df-messenger-chat-window-height: min(420px, 58vh);
-          }
-          .chat-compact {
-            display: flex;
-            position: fixed;
-            z-index: 1100;
-            left: 12px;
-            right: 12px;
-            bottom: 108px;
-            align-items: center;
-            gap: 8px;
-            height: 48px;
-            margin: 0;
-            padding: 0 8px 0 12px;
-            border: 1px solid #c5d4ea;
-            border-radius: 999px;
-            background: #fff;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
-            font-family: 'Noto Sans JP', sans-serif;
-          }
-          df-messenger.chat-open ~ .chat-compact {
-            display: none;
-          }
-          .chat-compact label {
-            flex: 0 0 auto;
-            color: #0066cc;
-            font-size: 13px;
-            font-weight: 700;
-            white-space: nowrap;
-          }
-          .chat-compact input {
-            flex: 1 1 auto;
-            min-width: 0;
-            height: 32px;
-            border: 0;
-            padding: 0;
-            background: transparent;
-            color: #1f2937;
-            font-size: 16px;
-          }
-          .chat-compact input:focus {
-            outline: none;
-          }
-          .chat-compact button {
-            flex: 0 0 auto;
-            height: 34px;
-            border: 0;
-            border-radius: 999px;
-            padding: 0 12px;
-            background: #0066cc;
-            color: #fff;
-            font-size: 14px;
-            font-weight: 700;
+          df-messenger {
+            right: 16px;
+            bottom: calc(5rem + env(safe-area-inset-bottom));
+            --df-messenger-chat-window-height: min(560px, calc(100dvh - 8rem));
           }
         }
       </style>
@@ -136,66 +102,149 @@ const { projectId, agentId, location, enabled } = resolveChatWidget(import.meta.
   import { trackLineClick, trackPhoneClick } from '@/lib/analytics';
   import { LINE_OA_ID, LINE_URL, TEL } from '@/lib/site';
 
+  const MESSENGER_SRC =
+    'https://www.gstatic.com/dialogflow-console/fast/df-messenger/prod/v1/df-messenger.js';
+
   let contactLock = false;
+  let scriptRequested = false;
+  let openWanted = false;
   const userLines: string[] = [];
-  const phoneQuery = window.matchMedia('(max-width: 640px)');
+
+  type MessengerEl = HTMLElement & {
+    sendQuery?: (text: string) => void;
+    renderCustomCard?: (payload: unknown[]) => void;
+  };
+  type BubbleEl = HTMLElement & {
+    openChat?: () => void;
+    closeChat?: () => void;
+  };
+
+  function launcherEl(): HTMLButtonElement | null {
+    return document.getElementById('chat-launcher') as HTMLButtonElement | null;
+  }
 
   function chatParts() {
-    const messenger = document.querySelector('df-messenger') as
-      | (HTMLElement & { sendQuery?: (text: string) => void; renderCustomCard?: (payload: unknown[]) => void })
-      | null;
-    const bubble = document.querySelector('df-messenger-chat-bubble') as
-      | (HTMLElement & { openChat?: () => void; closeChat?: () => void })
-      | null;
+    const messenger = document.querySelector('df-messenger') as MessengerEl | null;
+    const bubble = document.querySelector('df-messenger-chat-bubble') as BubbleEl | null;
     return { messenger, bubble };
   }
 
-  let layoutTries = 0;
-
-  function syncChatLayout() {
-    const { messenger, bubble } = chatParts();
-    if (!messenger || !bubble) return;
-    if (!phoneQuery.matches) {
-      messenger.classList.add('chat-open');
-      if (typeof bubble.openChat !== 'function') {
-        if (layoutTries < 20) {
-          layoutTries += 1;
-          window.setTimeout(syncChatLayout, 250);
-        }
-        return;
-      }
-      bubble.openChat();
-      return;
-    }
-    if (!messenger.classList.contains('chat-open')) bubble.closeChat?.();
+  function setLauncherOpen(isOpen: boolean) {
+    const launcher = launcherEl();
+    if (!launcher) return;
+    launcher.hidden = isOpen;
+    launcher.disabled = false;
+    launcher.removeAttribute('aria-busy');
+    launcher.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   }
 
-  const compactForm = document.getElementById('chat-compact');
-  compactForm?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const input = document.getElementById('chat-compact-input') as HTMLInputElement | null;
-    const text = input?.value.trim() || '';
-    if (!text) return;
-    rememberLine(text);
+  function ensureMessenger() {
+    if (document.querySelector('df-messenger')) return;
+    const launcher = launcherEl();
+    if (!launcher) return;
+    const messenger = document.createElement('df-messenger');
+    messenger.setAttribute('location', launcher.dataset.location || 'global');
+    messenger.setAttribute('project-id', launcher.dataset.projectId || '');
+    messenger.setAttribute('agent-id', launcher.dataset.agentId || '');
+    messenger.setAttribute('language-code', 'ja');
+    messenger.setAttribute('storage-option', 'none');
+    messenger.setAttribute('max-query-length', '256');
+    const bubble = document.createElement('df-messenger-chat-bubble');
+    bubble.setAttribute('chat-title', launcher.dataset.storeName || '');
+    bubble.setAttribute('chat-subtitle', '料金と汚れの相談');
+    bubble.setAttribute('placeholder-text', '車種と汚れを入力');
+    bubble.setAttribute('bot-writing-text', '確認しています');
+    messenger.append(bubble);
+    document.body.append(messenger);
+  }
+
+  function panelOpen(): boolean {
+    const bubble = document.querySelector('df-messenger-chat-bubble');
+    const root = bubble?.shadowRoot;
+    if (!root) return false;
+    for (const el of root.querySelectorAll('*')) {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 200 && rect.height > 160) return true;
+    }
+    return false;
+  }
+
+  function openMessenger(): boolean {
     const { messenger, bubble } = chatParts();
-    if (!messenger || !bubble) return;
+    if (!messenger || !bubble || typeof bubble.openChat !== 'function') return false;
     messenger.classList.add('chat-open');
-    bubble.openChat?.();
-    messenger.sendQuery?.(text);
-    if (input) input.value = '';
+    if (!panelOpen()) bubble.openChat();
+    if (!panelOpen()) return false;
+    setLauncherOpen(true);
+    openWanted = false;
+    return true;
+  }
+
+  function scheduleOpen() {
+    let tries = 0;
+    const tick = () => {
+      if (!openWanted) return;
+      if (openMessenger()) return;
+      tries += 1;
+      if (tries < 40) window.setTimeout(tick, 100);
+      else setLauncherOpen(false);
+    };
+    tick();
+  }
+
+  function loadMessenger() {
+    openWanted = true;
+    const launcher = launcherEl();
+    if (launcher) {
+      launcher.disabled = true;
+      launcher.setAttribute('aria-busy', 'true');
+    }
+    ensureMessenger();
+    const existing = document.querySelector(`script[src="${MESSENGER_SRC}"]`);
+    if (existing) {
+      scheduleOpen();
+      return;
+    }
+    if (scriptRequested) return;
+    scriptRequested = true;
+    const script = document.createElement('script');
+    script.src = MESSENGER_SRC;
+    script.async = true;
+    script.addEventListener('load', () => {
+      if (openWanted) scheduleOpen();
+    });
+    script.addEventListener('error', () => {
+      scriptRequested = false;
+      openWanted = false;
+      setLauncherOpen(false);
+    });
+    document.body.append(script);
+  }
+
+  launcherEl()?.addEventListener('click', () => {
+    loadMessenger();
+  });
+
+  window.addEventListener('df-messenger-loaded', () => {
+    ensureMessenger();
+    if (openWanted) scheduleOpen();
   });
 
   window.addEventListener('df-chat-open-changed', (event) => {
-    if (!phoneQuery.matches) return;
     const { messenger } = chatParts();
     if (!messenger) return;
     const isOpen = Boolean((event as CustomEvent).detail?.isOpen);
-    messenger.classList.toggle('chat-open', isOpen);
+    if (isOpen) {
+      messenger.classList.add('chat-open');
+      setLauncherOpen(true);
+      openWanted = false;
+      return;
+    }
+    // The widget reports "closed" while it is still booting. Keep waiting.
+    if (openWanted) return;
+    messenger.classList.remove('chat-open');
+    setLauncherOpen(false);
   });
-
-  window.addEventListener('df-messenger-loaded', syncChatLayout);
-  phoneQuery.addEventListener('change', syncChatLayout);
-  syncChatLayout();
 
   function rememberLine(text: string) {
     const value = text.trim();
@@ -206,8 +255,6 @@ const { projectId, agentId, location, enabled } = resolveChatWidget(import.meta.
 
   function pendingInputs(): string[] {
     const values: string[] = [];
-    const compact = document.getElementById('chat-compact-input') as HTMLInputElement | null;
-    if (compact?.value.trim()) values.push(compact.value.trim());
     const visit = (root: ParentNode) => {
       root.querySelectorAll('input, textarea').forEach((el) => {
         const value = (el as HTMLInputElement).value?.trim() || '';
