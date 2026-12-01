@@ -1,11 +1,20 @@
 @import "tailwindcss";
 
+/*
+ * Device gothic instead of a downloaded Noto Sans JP.
+ * Google Fonts was pulling a render-blocking stylesheet plus ~1.3MB of woff2
+ * on every landing page. These families are already on the phone:
+ *   Apple  → Hiragino Sans (W3–W8, so 700–900 stay truly bold)
+ *   Windows → Yu Gothic / Meiryo
+ *   Android / Linux → Noto Sans CJK JP (same design as the old webfont)
+ * Nothing is fetched. Text paints in the final face, so there is no font-swap CLS.
+ */
 @theme {
   --color-primary: #0066CC;
   --color-primary-dark: #004C99;
   --color-accent: #FF6600;
   --color-accent-hover: #CC5200;
-  --font-sans: 'Noto Sans JP', sans-serif;
+  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Hiragino Kaku Gothic Pro", "Yu Gothic", "YuGothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
 }
 
 :root {
@@ -17,7 +26,7 @@
 body {
   color: #1a1a1a;
   background-color: #ffffff;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.6;
 }
 
