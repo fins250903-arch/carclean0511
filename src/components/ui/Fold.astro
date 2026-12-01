@@ -1,0 +1,27 @@
+---
+/**
+ * Closed-by-default disclosure for ad keyword LPs.
+ * When `fold` is false, slots render in place so region pages stay unchanged.
+ */
+interface Props {
+  fold?: boolean;
+}
+
+const { fold = false } = Astro.props;
+---
+
+{fold ? (
+  <details class="lp-fold">
+    <summary class="lp-fold-summary">
+      <slot name="summary" />
+    </summary>
+    <div class="lp-fold-panel">
+      <slot />
+    </div>
+  </details>
+) : (
+  <>
+    <slot name="summary" />
+    <slot />
+  </>
+)}

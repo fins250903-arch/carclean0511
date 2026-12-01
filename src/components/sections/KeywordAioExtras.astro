@@ -4,22 +4,26 @@ import type {
   SmellCauseRow,
   SituationDiagnosisRow,
 } from '../../data/aioKeywordContent';
+import Fold from '../ui/Fold.astro';
 
 interface Props {
   smellCauseTable?: SmellCauseRow[];
   keroseneSeverityMatrix?: KeroseneSeverityRow[];
   situationDiagnosis?: SituationDiagnosisRow[];
+  /** Ad keyword LP: collapse each diagnosis table. */
+  fold?: boolean;
 }
 
-const { smellCauseTable, keroseneSeverityMatrix, situationDiagnosis } = Astro.props;
+const { smellCauseTable, keroseneSeverityMatrix, situationDiagnosis, fold = false } = Astro.props;
 ---
 
 {(smellCauseTable || keroseneSeverityMatrix || situationDiagnosis) && (
-  <section class="py-10 bg-slate-50 border-b border-slate-200" aria-label="専門家の診断表">
+  <section class:list={['bg-slate-50 border-b border-slate-200', fold ? 'lp-folded' : 'py-10']} aria-label="専門家の診断表">
     <div class="px-4 mx-auto max-w-4xl sm:px-6 lg:px-8 space-y-10">
       {situationDiagnosis && (
         <article id="situation-diagnosis">
-          <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-2 text-center">
+          <Fold fold={fold}>
+          <h2 slot="summary" class="text-xl md:text-2xl font-bold text-gray-900 mb-2 text-center">
             自分の状況に合う最適な提案｜お悩み解決型の状況診断表
           </h2>
           <p class="text-sm text-gray-600 text-center mb-6">
@@ -47,14 +51,22 @@ const { smellCauseTable, keroseneSeverityMatrix, situationDiagnosis } = Astro.pr
               </tbody>
             </table>
           </div>
+          </Fold>
         </article>
       )}
 
       {smellCauseTable && (
         <article>
-          <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-2 text-center">
-            車内の臭いが消えない原因｜7原因診断表
-          </h2>
+          <Fold fold={fold}>
+          {fold ? (
+            <h3 slot="summary" class="text-xl md:text-2xl font-bold text-gray-900 text-center">
+              車内の臭いが消えない原因｜7原因診断表
+            </h3>
+          ) : (
+            <h2 slot="summary" class="text-xl md:text-2xl font-bold text-gray-900 mb-2 text-center">
+              車内の臭いが消えない原因｜7原因診断表
+            </h2>
+          )}
           <p class="text-sm text-gray-600 text-center mb-6">
             臭いの種類から原因を特定し、正しい初動とプロ依頼の目安を確認できます。
           </p>
@@ -80,14 +92,22 @@ const { smellCauseTable, keroseneSeverityMatrix, situationDiagnosis } = Astro.pr
               </tbody>
             </table>
           </div>
+          </Fold>
         </article>
       )}
 
       {keroseneSeverityMatrix && (
         <article>
-          <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-2 text-center">
-            車に灯油をこぼしたときの消し方｜重症度マトリクス
-          </h2>
+          <Fold fold={fold}>
+          {fold ? (
+            <h3 slot="summary" class="text-xl md:text-2xl font-bold text-gray-900 text-center">
+              車に灯油をこぼしたときの消し方｜重症度マトリクス
+            </h3>
+          ) : (
+            <h2 slot="summary" class="text-xl md:text-2xl font-bold text-gray-900 mb-2 text-center">
+              車に灯油をこぼしたときの消し方｜重症度マトリクス
+            </h2>
+          )}
           <p class="text-sm text-gray-600 text-center mb-6">
             こぼした量と浸透範囲で、自助対応か専門洗浄かを判断します。
           </p>
@@ -115,6 +135,7 @@ const { smellCauseTable, keroseneSeverityMatrix, situationDiagnosis } = Astro.pr
               </tbody>
             </table>
           </div>
+          </Fold>
         </article>
       )}
     </div>

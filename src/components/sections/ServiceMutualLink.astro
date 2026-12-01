@@ -2,6 +2,7 @@
 import type { ServiceNiche } from '../../lib/niche';
 import { regionPath } from '../../lib/niche';
 import LpImage from '../ui/LpImage.astro';
+import Fold from '../ui/Fold.astro';
 
 interface Props {
   regionName: string;
@@ -11,9 +12,10 @@ interface Props {
   regionBasePath?: string;
   /** 例: osaka — サブエリアページから親大阪へリンク */
   regionBaseId?: string;
+  fold?: boolean;
 }
 
-const { displayName, niche = 'car', path, regionBasePath, regionBaseId } = Astro.props;
+const { displayName, niche = 'car', path, regionBasePath, regionBaseId, fold = false } = Astro.props;
 
 if (niche === 'coating') return null;
 
@@ -56,12 +58,19 @@ const links = [
 ].filter((l) => !l.hidden);
 ---
 
-<section class="py-12 bg-gray-50 border-t border-gray-200">
+<section class:list={['bg-gray-50 border-t border-gray-200', fold ? 'lp-folded' : 'py-12']}>
   <div class="container mx-auto px-6 md:px-8">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 text-gray-900">
-        {displayName}の出張車内清掃（他車種も対応）
-      </h2>
+      <Fold fold={fold}>
+      {fold ? (
+        <h3 slot="summary" class="text-2xl md:text-3xl font-bold text-center text-gray-900">
+          {displayName}の出張車内清掃（他車種も対応）
+        </h3>
+      ) : (
+        <h2 slot="summary" class="text-2xl md:text-3xl font-bold text-center mb-8 text-gray-900">
+          {displayName}の出張車内清掃（他車種も対応）
+        </h2>
+      )}
       <div class="grid md:grid-cols-2 gap-6">
         {links.map((link) => (
           <a
@@ -89,6 +98,7 @@ const links = [
           </a>
         ))}
       </div>
+      </Fold>
     </div>
   </div>
 </section>

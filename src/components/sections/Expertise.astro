@@ -1,13 +1,28 @@
 ---
 import LpImage from '../ui/LpImage.astro';
+import Fold from '../ui/Fold.astro';
+
+interface Props {
+  fold?: boolean;
+}
+
+const { fold = false } = Astro.props;
 ---
 
-<section class="py-20 bg-gray-900 text-white">
+<section class:list={['bg-gray-900 text-white', fold ? 'lp-folded' : 'py-20']}>
     <div class="container mx-auto px-8">
-        <div class="text-center mb-16">
+        <Fold fold={fold}>
+        {fold ? (
+          <h3 slot="summary" class="text-3xl md:text-5xl font-black text-center">「なぜこの価格なのか？」</h3>
+        ) : (
+          <div slot="summary" class="text-center mb-16">
             <h2 class="text-3xl md:text-5xl font-black mb-4">「なぜこの価格なのか？」</h2>
             <p class="text-gray-400 text-lg">私たちの圧倒的な専門性とお約束</p>
-        </div>
+          </div>
+        )}
+        {fold && (
+          <p class="text-gray-400 text-lg text-center mb-8">私たちの圧倒的な専門性とお約束</p>
+        )}
 
         <div class="grid lg:grid-cols-2 gap-12 items-center">
             <div class="space-y-8">
@@ -66,5 +81,6 @@ import LpImage from '../ui/LpImage.astro';
                 </div>
             </div>
         </div>
+        </Fold>
     </div>
 </section>

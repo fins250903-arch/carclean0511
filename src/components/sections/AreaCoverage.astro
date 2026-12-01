@@ -1,11 +1,14 @@
 ---
 import { regionAreaData } from '../../data/regionAreaData';
+import Fold from '../ui/Fold.astro';
 
 interface Props {
   regionName: string;
+  /** Ad keyword LP: collapse the city list. Heading stays h2. */
+  fold?: boolean;
 }
 
-const { regionName } = Astro.props;
+const { regionName, fold = false } = Astro.props;
 
 // Get region-specific data
 const regionData = regionAreaData[regionName];
@@ -26,12 +29,19 @@ const defaultReassurance =
   'お電話一本で、ご自宅やご指定の場所までプロの機材を積んで伺います。';
 ---
 
-<section class="py-10 bg-gray-50 border-y border-gray-100">
+<section class:list={['bg-gray-50 border-y border-gray-100', fold ? 'lp-folded' : 'py-10']}>
     <div class="container mx-auto px-8">
         <div class="max-w-4xl mx-auto">
-            <h2 class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-8">
+            <Fold fold={fold}>
+            {fold ? (
+              <h2 slot="summary" class="text-2xl md:text-3xl font-bold text-center text-gray-800">
                 {regionData?.headline || `${regionName}の出張対応エリア`}
-            </h2>
+              </h2>
+            ) : (
+              <h2 slot="summary" class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-8">
+                {regionData?.headline || `${regionName}の出張対応エリア`}
+              </h2>
+            )}
             <p class="text-gray-600 text-center mb-8">
                 {regionData?.reassurance || defaultReassurance}
             </p>
@@ -59,6 +69,7 @@ const defaultReassurance =
                     </p>
                 </div>
             </div>
+            </Fold>
         </div>
     </div>
 </section>

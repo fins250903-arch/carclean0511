@@ -1,6 +1,7 @@
 ---
 import { localCaseStudies } from '../../data/localCaseStudies';
 import LpImage from '../ui/LpImage.astro';
+import Fold from '../ui/Fold.astro';
 
 interface Props {
   regionName: string;
@@ -8,9 +9,10 @@ interface Props {
   niche?: 'car' | 'truck' | 'bus';
   troubleType?: string;
   onlyIds?: string[];
+  fold?: boolean;
 }
 
-const { regionName, displayName, niche = 'car', troubleType, onlyIds } = Astro.props;
+const { regionName, displayName, niche = 'car', troubleType, onlyIds, fold = false } = Astro.props;
 const isTruck = niche === 'truck';
 
 // Filter cases by niche and region
@@ -40,16 +42,28 @@ const displayCases = regionCases.slice(0, 2);
 ---
 
 {displayCases.length > 0 && (
-<section class="py-20 bg-white border-t border-gray-100">
+<section class:list={['bg-white border-t border-gray-100', fold ? 'lp-folded' : 'py-20']}>
     <div class="container mx-auto px-8 max-w-6xl">
-        <div class="text-center mb-16">
+        <Fold fold={fold}>
+        {fold ? (
+          <h3 slot="summary" class="text-3xl md:text-4xl font-black text-gray-900 text-center">
+            {displayName}周辺の施工事例
+          </h3>
+        ) : (
+          <div slot="summary" class="text-center mb-16">
             <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">
                 {displayName}周辺の施工事例
             </h2>
             <p class="text-xl text-gray-600 font-bold">
                 実際に当店をご利用いただいたお客様の施工実績です。
             </p>
-        </div>
+          </div>
+        )}
+        {fold && (
+          <p class="text-xl text-gray-600 font-bold text-center mb-8">
+            実際に当店をご利用いただいたお客様の施工実績です。
+          </p>
+        )}
         
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10 mb-16">
             {displayCases.map((item) => (
@@ -117,6 +131,7 @@ const displayCases = regionCases.slice(0, 2);
                 </a>
             </div>
         </div>
+        </Fold>
     </div>
 </section>
 )}

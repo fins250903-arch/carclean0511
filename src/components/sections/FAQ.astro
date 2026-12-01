@@ -14,6 +14,8 @@ interface Props {
    * array used for FAQPage JSON-LD.
    */
   faqs?: FAQItem[];
+  /** Ad keyword LP: each answer starts closed. Questions stay in the HTML. */
+  fold?: boolean;
 }
 
 const {
@@ -22,6 +24,7 @@ const {
   regionName,
   omitPlaceNames = false,
   faqs: faqsProp,
+  fold = false,
 } = Astro.props;
 
 const faqs = faqsProp ?? buildDisplayedFaqs({ niche, extraFaqs, regionName, omitPlaceNames });
@@ -35,6 +38,24 @@ const faqs = faqsProp ?? buildDisplayedFaqs({ niche, extraFaqs, regionName, omit
 
         <div class="max-w-3xl mx-auto space-y-4">
             {faqs.map((faq) => (
+                fold ? (
+                <details class="faq-details bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <summary class="faq-details-summary">
+                        <div class="flex items-start gap-4">
+                            <span class="w-8 h-8 bg-primary text-white rounded-lg flex items-center justify-center font-bold flex-shrink-0">Q</span>
+                            <h3 class="text-lg font-bold text-gray-800 mt-1">{faq.q}</h3>
+                        </div>
+                    </summary>
+                    <div class="px-6 pb-6">
+                        <div class="pl-12 flex items-start gap-4 border-t border-gray-50 pt-4">
+                            <span class="w-8 h-8 bg-accent text-white rounded-lg flex items-center justify-center font-bold flex-shrink-0">A</span>
+                            <p class="text-gray-600 leading-relaxed mt-1">
+                                {faq.a}
+                            </p>
+                        </div>
+                    </div>
+                </details>
+                ) : (
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                     <div class="p-6">
                         <div class="flex items-start gap-4">
@@ -49,6 +70,7 @@ const faqs = faqsProp ?? buildDisplayedFaqs({ niche, extraFaqs, regionName, omit
                         </div>
                     </div>
                 </div>
+                )
             ))}
         </div>
     </div>

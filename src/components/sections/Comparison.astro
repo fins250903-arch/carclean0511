@@ -1,23 +1,37 @@
 ---
 import { STORE_NAME } from '../../lib/site';
+import Fold from '../ui/Fold.astro';
 
 interface Props {
   displayName: string;
+  fold?: boolean;
 }
 
-const { displayName } = Astro.props;
+const { displayName, fold = false } = Astro.props;
 ---
 
-<section class="py-10 bg-gray-50 overflow-hidden">
+<section class:list={['bg-gray-50 overflow-hidden', fold ? 'lp-folded' : 'py-10']}>
     <div class="container mx-auto px-8">
-        <div class="text-center mb-8">
+        <Fold fold={fold}>
+        {fold ? (
+          <h3 slot="summary" class="text-3xl font-bold text-gray-800 text-center">
+            「安さだけで選んで後悔する前に。<br class="md:hidden" />やり直し不要の『一生モノ』の品質を」
+          </h3>
+        ) : (
+          <div slot="summary" class="text-center mb-8">
             <h2 class="text-3xl md:text-3xl font-bold text-gray-800 mb-4">
                 「安さだけで選んで後悔する前に。<br class="md:hidden" />やり直し不要の『一生モノ』の品質を」
             </h2>
             <p class="text-gray-600 max-w-2xl mx-auto mobile-text">
                 ご自身での清掃や、安価なサービスを選んだ方から「結局、高くついた」というご相談が後を絶ちません。プロに任せる場合とそうでない場合の「本当のコスト」を比較します。
             </p>
-        </div>
+          </div>
+        )}
+        {fold && (
+          <p class="text-gray-600 max-w-2xl mx-auto mobile-text text-center mb-8">
+            ご自身での清掃や、安価なサービスを選んだ方から「結局、高くついた」というご相談が後を絶ちません。プロに任せる場合とそうでない場合の「本当のコスト」を比較します。
+          </p>
+        )}
 
         <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-6 relative">
             <div class="hidden md:flex absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg items-center justify-center font-bold text-gray-500 z-10 border-4 border-gray-50">
@@ -108,5 +122,6 @@ const { displayName } = Astro.props;
                 </ul>
             </div>
         </div>
+        </Fold>
     </div>
 </section>

@@ -1,12 +1,25 @@
 ---
-interface Props {}
+import Fold from '../ui/Fold.astro';
+
+interface Props {
+  fold?: boolean;
+}
+
+const { fold = false } = Astro.props;
 ---
 
-<section class="py-10 bg-white">
+<section class:list={['bg-white', fold ? 'lp-folded' : 'py-10']}>
     <div class="container mx-auto px-8">
-        <h2 class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-12">
+        <Fold fold={fold}>
+        {fold ? (
+          <h3 slot="summary" class="text-2xl md:text-3xl font-bold text-center text-gray-800">
             こんなトラブル、お任せください
-        </h2>
+          </h3>
+        ) : (
+          <h2 slot="summary" class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-12">
+            こんなトラブル、お任せください
+          </h2>
+        )}
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-5xl mx-auto">
             <div class="text-center group">
@@ -38,5 +51,6 @@ interface Props {}
                 <p class="text-xs text-gray-500 mt-2">奥の毛まで強力吸引</p>
             </div>
         </div>
+        </Fold>
     </div>
 </section>
