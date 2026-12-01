@@ -13,7 +13,7 @@ const fold = read('../components/ui/Fold.astro');
 test('ad keyword LPs collapse long sections and leave the first view open', () => {
   for (const marker of [
     '<AdLpIntentGuide block={intentGuide} fold />',
-    '<Pricing regionName={regionName} niche={pageNiche} fold />',
+    '<Pricing regionName={regionName} niche={pageNiche} />',
     '<KeywordAioExtras',
     '<AIOContent',
     '<Comparison displayName={displayName} fold />',
@@ -27,9 +27,11 @@ test('ad keyword LPs collapse long sections and leave the first view open', () =
   assert.match(keywordPage, /situationDiagnosis=\{aioKw\?\.situationDiagnosis\}\s+fold/);
   const hero = keywordPage.match(/<Hero\b[^]*?\/>/);
   const problem = keywordPage.match(/<Problem\b[^]*?\/>/);
-  assert.ok(hero && problem);
+  const pricing = keywordPage.match(/<Pricing\b[^]*?\/>/);
+  assert.ok(hero && problem && pricing);
   assert.equal(hero[0].includes('fold'), false);
   assert.equal(problem[0].includes('fold'), false);
+  assert.equal(pricing[0].includes('fold'), false);
   assert.equal(keywordPage.includes('<CancelPolicy />'), true);
   assert.equal(keywordPage.includes('<Benefits />'), true);
 });
