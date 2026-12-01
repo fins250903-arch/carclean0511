@@ -6,9 +6,12 @@ import LpImage from '@/components/ui/LpImage';
 export default function QuestionnaireTestimonials({
     displayName: propDisplayName,
     onlyIds,
+    fold = false,
 }: {
     displayName?: string;
     onlyIds?: string[];
+    /** Ad keyword LP: collapse the questionnaire cards. */
+    fold?: boolean;
 }) {
     const context = useRegion();
     const displayName = propDisplayName || context.displayName;
@@ -17,24 +20,19 @@ export default function QuestionnaireTestimonials({
         : [];
     const shown = matched.length > 0 ? matched : questionnaireTestimonials;
 
-    return (
-        <section className="bg-amber-50 py-16">
-            <div className="container mx-auto px-8">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl md:text-5xl font-black text-gray-900 mb-6">
-                        お客様の声
-                    </h2>
-                    <div className="bg-white p-6 md:p-10 rounded-3xl shadow-sm border-2 border-amber-200 max-w-4xl mx-auto mb-10">
-                        <h3 className="text-xl md:text-2xl font-bold text-amber-800 mb-4">
-                            ご利用頂いたお客様のアンケート
-                        </h3>
-                        <p className="text-gray-700 text-lg leading-relaxed mb-4">
-                            実際にお客様にご記入いただいたアンケートをそのまま掲載しています。<br className="hidden md:block" />
-                            手書きの声と一緒に内容をご確認ください。
-                        </p>
-                    </div>
-                </div>
+    const intro = (
+        <div className="bg-white p-6 md:p-10 rounded-3xl shadow-sm border-2 border-amber-200 max-w-4xl mx-auto mb-10">
+            <h3 className="text-xl md:text-2xl font-bold text-amber-800 mb-4">
+                ご利用頂いたお客様のアンケート
+            </h3>
+            <p className="text-gray-700 text-lg leading-relaxed mb-4">
+                実際にお客様にご記入いただいたアンケートをそのまま掲載しています。<br className="hidden md:block" />
+                手書きの声と一緒に内容をご確認ください。
+            </p>
+        </div>
+    );
 
+    const cards = (
                 <div className="grid md:grid-cols-2 gap-10">
                     {shown.map((item, index) => (
                         <div key={index} className="bg-white rounded-3xl shadow-xl overflow-hidden border border-amber-100 flex flex-col md:flex-row h-full">
@@ -71,6 +69,34 @@ export default function QuestionnaireTestimonials({
                         </div>
                     ))}
                 </div>
+    );
+
+    return (
+        <section className={fold ? 'bg-amber-50 lp-folded' : 'bg-amber-50 py-16'}>
+            <div className="container mx-auto px-8">
+                {fold ? (
+                    <details className="lp-fold">
+                        <summary className="lp-fold-summary">
+                            <h3 className="text-3xl md:text-5xl font-black text-gray-900 text-center">
+                                お客様の声
+                            </h3>
+                        </summary>
+                        <div className="lp-fold-panel">
+                            {intro}
+                            {cards}
+                        </div>
+                    </details>
+                ) : (
+                    <>
+                        <div className="text-center mb-12">
+                            <h2 className="text-3xl md:text-5xl font-black text-gray-900 mb-6">
+                                お客様の声
+                            </h2>
+                            {intro}
+                        </div>
+                        {cards}
+                    </>
+                )}
             </div>
         </section>
     );

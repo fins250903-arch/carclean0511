@@ -64,3 +64,76 @@ body {
     padding-bottom: 4.5rem;
   }
 }
+
+/* Ad keyword LP: tap-to-open detail. Copy stays in the DOM. */
+.lp-folded {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.lp-fold {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.lp-fold > summary,
+.faq-details > summary {
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  padding: 0.9rem 2.75rem 0.9rem 0.25rem;
+  min-height: 3rem;
+}
+
+.lp-fold > summary::-webkit-details-marker,
+.faq-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-fold > summary::marker,
+.faq-details > summary::marker {
+  content: '';
+}
+
+.lp-fold > summary::after,
+.faq-details > summary::after {
+  content: '';
+  position: absolute;
+  right: 0.85rem;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.lp-fold[open] > summary::after,
+.faq-details[open] > summary::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+
+.lp-fold > summary :is(h2, h3),
+.lp-fold > summary > * {
+  margin-bottom: 0;
+}
+
+.lp-fold-panel {
+  padding: 0.25rem 0.25rem 1.25rem;
+}
+
+.faq-details > summary {
+  padding: 1.25rem 2.75rem 1.25rem 1.25rem;
+}
+
+.faq-details > summary:focus-visible,
+.lp-fold > summary:focus-visible {
+  outline: 2px solid #0066cc;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-fold > summary::after,
+  .faq-details > summary::after {
+    transition: none;
+  }
+}

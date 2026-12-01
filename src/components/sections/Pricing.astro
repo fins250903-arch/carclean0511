@@ -7,13 +7,16 @@ import {
   yen,
 } from '../../data/pricingConstants';
 import { needsPowerBringIn, POWER_BRING_IN_PARKING_SENTENCE } from '../../lib/powerPolicy';
+import Fold from '../ui/Fold.astro';
 
 interface Props {
   regionName: string;
   niche?: 'car' | 'truck' | 'bus';
+  /** Optional. Ad keyword pages leave this off so the price table stays open. */
+  fold?: boolean;
 }
 
-const { regionName, niche = 'car' } = Astro.props;
+const { regionName, niche = 'car', fold = false } = Astro.props;
 const isTruck = niche === 'truck';
 const isBus = niche === 'bus';
 const travelExtra = isTravelFeeExtra(regionName);
@@ -80,7 +83,7 @@ const truckRows = [
 ];
 ---
 
-<section class="py-20 bg-white" id="pricing">
+<section class:list={['bg-white', fold ? 'lp-folded' : 'py-20']} id="pricing">
     <style>
       @media (max-width: 767px) {
         #pricing table th,
@@ -95,19 +98,38 @@ const truckRows = [
       }
     </style>
     <div class="container mx-auto px-4 md:px-8 max-w-5xl">
-        <div class="text-center mb-14">
+        <Fold fold={fold}>
+        <div slot="summary" class:list={['text-center', !fold && 'mb-14']}>
             <h2 class="text-4xl md:text-6xl font-black text-gray-900 mb-4">料金プラン</h2>
-            <p class="text-lg md:text-xl text-gray-600">
+            {!fold && (
+              <>
+                <p class="text-lg md:text-xl text-gray-600">
+                    {travelExtra
+                      ? `${regionName}へ出張します。${TRAVEL_FEE_EXTRA_NOTE}。`
+                      : `${regionName}エリアは出張費無料！`}プロの機材と技術で、{isBus ? 'バス車内の汚染トラブルを根本解決' : '車内の悩みを根本解決'}します。
+                </p>
+                <p class="mx-auto mt-4 max-w-xl break-words text-sm font-bold leading-relaxed text-gray-800 md:text-base">
+                    <span class="block sm:inline">LINE写真で、相談無料</span>
+                    <span class="block sm:inline"> → 現場で作業前に確定</span>
+                    <span class="block sm:inline"> → 了承後だけ施工</span>
+                </p>
+              </>
+            )}
+        </div>
+        {fold && (
+          <>
+            <p class="text-lg md:text-xl text-gray-600 text-center">
                 {travelExtra
                   ? `${regionName}へ出張します。${TRAVEL_FEE_EXTRA_NOTE}。`
                   : `${regionName}エリアは出張費無料！`}プロの機材と技術で、{isBus ? 'バス車内の汚染トラブルを根本解決' : '車内の悩みを根本解決'}します。
             </p>
-            <p class="mx-auto mt-4 max-w-xl break-words text-sm font-bold leading-relaxed text-gray-800 md:text-base">
+            <p class="mx-auto mt-4 mb-8 max-w-xl break-words text-center text-sm font-bold leading-relaxed text-gray-800 md:text-base">
                 <span class="block sm:inline">LINE写真で、相談無料</span>
                 <span class="block sm:inline"> → 現場で作業前に確定</span>
                 <span class="block sm:inline"> → 了承後だけ施工</span>
             </p>
-        </div>
+          </>
+        )}
 
         {/* ===== バス専用料金テーブル（niche=bus時のみ表示） ===== */}
         {isBus && (
@@ -464,5 +486,6 @@ const truckRows = [
             <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl pointer-events-none"></div>
         </div>
+        </Fold>
     </div>
 </section>

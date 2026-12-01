@@ -21,11 +21,14 @@ export default function Blog({
     regionName: propRegionName,
     displayName: propDisplayName,
     posts,
+    fold = false,
 }: {
     regionName?: string;
     displayName?: string;
     /** Latest posts resolved from the content collection at build time */
     posts?: BlogPost[];
+    /** Ad keyword LP: collapse the case list. */
+    fold?: boolean;
 }) {
     const context = useRegion();
     const regionName = propRegionName || context.regionName;
@@ -122,34 +125,57 @@ export default function Blog({
             </article>
         );
 
-    return (
-        <section className="py-12 bg-gray-50 border-t border-gray-200" id="blog">
-            <div className="container mx-auto px-4 md:px-8 max-w-6xl">
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                        施工実例
-                    </h2>
-                    <p className="text-gray-600 text-lg">
-                        {regionName}での活動実績
-                    </p>
-                </div>
-
-                {regionalDisplayPosts.length > 0 && (
-                    <div className="mb-8">
-                        <div className="grid md:grid-cols-2 gap-8">
-                            {regionalDisplayPosts.map((post, index) => renderPostCard(post, index))}
-                        </div>
+    const caseList = (
+        <>
+            {regionalDisplayPosts.length > 0 && (
+                <div className="mb-8">
+                    <div className="grid md:grid-cols-2 gap-8">
+                        {regionalDisplayPosts.map((post, index) => renderPostCard(post, index))}
                     </div>
-                )}
-
-                <div className="text-center mt-12">
-                    <a 
-                        href={`/blog/?region=${encodeURIComponent(regionName)}`}
-                        className="inline-block border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-3 px-8 rounded-full transition-all"
-                    >
-                        最新の施工事例一覧を見る →
-                    </a>
                 </div>
+            )}
+
+            <div className="text-center mt-12">
+                <a
+                    href={`/blog/?region=${encodeURIComponent(regionName)}`}
+                    className="inline-block border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-3 px-8 rounded-full transition-all"
+                >
+                    最新の施工事例一覧を見る →
+                </a>
+            </div>
+        </>
+    );
+
+    return (
+        <section className={fold ? 'lp-folded bg-gray-50 border-t border-gray-200' : 'py-12 bg-gray-50 border-t border-gray-200'} id="blog">
+            <div className="container mx-auto px-4 md:px-8 max-w-6xl">
+                {fold ? (
+                    <details className="lp-fold">
+                        <summary className="lp-fold-summary">
+                            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 text-center">
+                                施工実例
+                            </h3>
+                        </summary>
+                        <div className="lp-fold-panel">
+                            <p className="text-gray-600 text-lg text-center mb-8">
+                                {regionName}での活動実績
+                            </p>
+                            {caseList}
+                        </div>
+                    </details>
+                ) : (
+                    <>
+                        <div className="text-center mb-12">
+                            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                                施工実例
+                            </h2>
+                            <p className="text-gray-600 text-lg">
+                                {regionName}での活動実績
+                            </p>
+                        </div>
+                        {caseList}
+                    </>
+                )}
             </div>
 
             {selectedPost && (
@@ -165,9 +191,15 @@ export default function Blog({
                             <span className="text-primary font-bold text-sm bg-blue-50 px-3 py-1 rounded-full mb-4 inline-block">
                                 {selectedPost.category}
                             </span>
-                            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 leading-tight">
-                                {selectedPost.title}
-                            </h2>
+                            {fold ? (
+                                <h3 className="text-2xl md:text-3xl font-bold text-gray-900 leading-tight">
+                                    {selectedPost.title}
+                                </h3>
+                            ) : (
+                                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 leading-tight">
+                                    {selectedPost.title}
+                                </h2>
+                            )}
                             <p className="text-gray-400 text-sm mt-2">{selectedPost.date}</p>
                         </div>
                         <img

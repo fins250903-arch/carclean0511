@@ -3,6 +3,7 @@ import { buildMobileInteriorCleaningDefinition, formatContentFreshnessJa } from 
 import { CAR_PRICING, TRUCK_PRICING, carComparisonPriceSummary, yen } from '../../data/pricingConstants';
 import { buildAioContentFaqs } from '../../data/aioKeywordContent';
 import type { FAQItem } from '../../data/seoData';
+import Fold from '../ui/Fold.astro';
 
 interface Props {
   regionName: string;
@@ -21,6 +22,8 @@ interface Props {
   extraFaqs?: FAQItem[];
   /** Bottom FAQ.astro already lists these questions. Keep false on ad LPs. */
   showInlineFaq?: boolean;
+  /** Ad keyword LP: collapse the long definition and comparison. */
+  fold?: boolean;
 }
 
 const {
@@ -33,6 +36,7 @@ const {
   showVomitEducation = true,
   extraFaqs = [],
   showInlineFaq = false,
+  fold = false,
 } = Astro.props;
 const isTruck = niche === 'truck';
 const isBus = niche === 'bus';
@@ -65,26 +69,46 @@ const aioFaqs = buildAioContentFaqs(regionName, {
 });
 ---
 
-<section id="aio-content" class="py-12 bg-white sm:py-16 lg:py-20 border-b border-gray-100">
+<section id="aio-content" class:list={['bg-white border-b border-gray-100', fold ? 'lp-folded' : 'py-12 sm:py-16 lg:py-20']}>
   <div class="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-    
-    {/* 1. Answer-First + 定義文 (AIO Snippet) */}
-    <div class="max-w-3xl mx-auto mb-12 text-center">
-      <p class="text-xs font-bold text-blue-700 tracking-wide uppercase mb-3">
-        最終更新：{contentUpdated}｜料金・対応エリア・施工事例を継続更新中
-      </p>
-      {answerFirst && (
-        <p class="answer-lead text-base md:text-lg text-gray-800 leading-relaxed font-medium bg-green-50 p-5 md:p-6 rounded-xl border border-green-200 shadow-sm text-left mb-6">
-          {answerFirst}
-        </p>
-      )}
-      <h2 class="text-2xl font-bold text-gray-900 sm:text-3xl lg:text-4xl mb-4">
+    <Fold fold={fold}>
+    {fold ? (
+      <h3 slot="summary" class="text-2xl font-bold text-gray-900 sm:text-3xl lg:text-4xl text-center">
         {sectionTitle}
-      </h2>
-      <p class="text-lg text-gray-700 leading-relaxed font-medium bg-blue-50 p-6 rounded-xl border border-blue-100 shadow-sm text-left">
-        <strong>定義：</strong>{aioDefinition}
-      </p>
-    </div>
+      </h3>
+    ) : (
+      <div slot="summary" class="max-w-3xl mx-auto mb-12 text-center">
+        <p class="text-xs font-bold text-blue-700 tracking-wide uppercase mb-3">
+          最終更新：{contentUpdated}｜料金・対応エリア・施工事例を継続更新中
+        </p>
+        {answerFirst && (
+          <p class="answer-lead text-base md:text-lg text-gray-800 leading-relaxed font-medium bg-green-50 p-5 md:p-6 rounded-xl border border-green-200 shadow-sm text-left mb-6">
+            {answerFirst}
+          </p>
+        )}
+        <h2 class="text-2xl font-bold text-gray-900 sm:text-3xl lg:text-4xl mb-4">
+          {sectionTitle}
+        </h2>
+        <p class="text-lg text-gray-700 leading-relaxed font-medium bg-blue-50 p-6 rounded-xl border border-blue-100 shadow-sm text-left">
+          <strong>定義：</strong>{aioDefinition}
+        </p>
+      </div>
+    )}
+    {fold && (
+      <div class="max-w-3xl mx-auto mb-12 text-center">
+        <p class="text-xs font-bold text-blue-700 tracking-wide uppercase mb-3">
+          最終更新：{contentUpdated}｜料金・対応エリア・施工事例を継続更新中
+        </p>
+        {answerFirst && (
+          <p class="answer-lead text-base md:text-lg text-gray-800 leading-relaxed font-medium bg-green-50 p-5 md:p-6 rounded-xl border border-green-200 shadow-sm text-left mb-6">
+            {answerFirst}
+          </p>
+        )}
+        <p class="text-lg text-gray-700 leading-relaxed font-medium bg-blue-50 p-6 rounded-xl border border-blue-100 shadow-sm text-left">
+          <strong>定義：</strong>{aioDefinition}
+        </p>
+      </div>
+    )}
 
     {/* 2. 構造化された論理的コンテンツ (H2/H3構造) */}
     <div class="max-w-4xl mx-auto space-y-12">
@@ -260,5 +284,6 @@ const aioFaqs = buildAioContentFaqs(regionName, {
       -->
 
     </div>
+    </Fold>
   </div>
 </section>

@@ -2,13 +2,15 @@
 import { powerReasonDesc, powerReasonTitle } from '../../lib/powerPolicy';
 import { CAR_PRICING, yen } from '../../data/pricingConstants';
 import LpImage from '../ui/LpImage.astro';
+import Fold from '../ui/Fold.astro';
 
 interface Props {
   displayName: string;
   regionName: string;
+  fold?: boolean;
 }
 
-const { displayName, regionName } = Astro.props;
+const { displayName, regionName, fold = false } = Astro.props;
 
 const reasons = [
     {
@@ -50,12 +52,20 @@ const reasons = [
 ];
 ---
 
-<section class="py-10 bg-gray-50">
+<section class:list={['bg-gray-50', fold ? 'lp-folded' : 'py-10']}>
     <div class="container mx-auto px-8">
-        <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-8">
+        <Fold fold={fold}>
+        {fold ? (
+          <h3 slot="summary" class="text-3xl md:text-4xl font-bold text-center text-gray-800">
             {displayName}で選ばれる理由<br />
             <span class="text-primary text-2xl mt-2 block">他社とはここが違います</span>
-        </h2>
+          </h3>
+        ) : (
+          <h2 slot="summary" class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-8">
+            {displayName}で選ばれる理由<br />
+            <span class="text-primary text-2xl mt-2 block">他社とはここが違います</span>
+          </h2>
+        )}
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
             {reasons.map((reason) => (
@@ -99,5 +109,6 @@ const reasons = [
                 </div>
             </div>
         </div>
+        </Fold>
     </div>
 </section>

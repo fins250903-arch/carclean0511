@@ -250,7 +250,7 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
       {answerFirst && (
         <AnswerTarget text={answerFirst} voiceLine={voiceLine} />
       )}
-      {intentGuide && <AdLpIntentGuide block={intentGuide} />}
+      {intentGuide && <AdLpIntentGuide block={intentGuide} fold />}
       <TroubleSympathy
         displayName={displayName}
         deepTroubles={deepTroubles}
@@ -261,6 +261,7 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
           rows={aioKw.emergencyChecklist}
           regionName={regionName}
           heading={aioKw.checklistHeading}
+          fold
         />
       )}
       <Problem regionName={regionName} displayName={displayName} niche={pageNiche} adProblem={adProblem} />
@@ -271,11 +272,13 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
         client:visible
         displayName={displayName}
         onlyIds={concernEvidence.testimonialIds}
+        fold
       />
       <KeywordAioExtras
         smellCauseTable={aioKw?.smellCauseTable}
         keroseneSeverityMatrix={aioKw?.keroseneSeverityMatrix}
         situationDiagnosis={aioKw?.situationDiagnosis}
+        fold
       />
       <AIOContent
         regionName={regionName}
@@ -286,43 +289,46 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
         showAioExtensions={!muteEmergencyTone}
         showVomitEducation={!muteEmergencyTone && aioKw?.troubleType !== 'pet-waste'}
         showInlineFaq={false}
+        fold
       />
       {aioKw?.nicheCaseStudy && (
-        <NicheCaseStudy block={aioKw.nicheCaseStudy(regionName)} />
+        <NicheCaseStudy block={aioKw.nicheCaseStudy(regionName)} fold />
       )}
-      <RegionAIContent regionName={regionName} displayName={displayName} />
-      <Solution regionName={regionName} displayName={displayName} niche={pageNiche} />
-      <Comparison displayName={displayName} />
+      <RegionAIContent regionName={regionName} displayName={displayName} fold />
+      <Solution regionName={regionName} displayName={displayName} niche={pageNiche} fold />
+      <Comparison displayName={displayName} fold />
       <Campaign displayName={displayName} />
-      <Reasons displayName={displayName} regionName={regionName} />
+      <Reasons displayName={displayName} regionName={regionName} fold />
       <Benefits />
-      <Roadmap displayName={displayName} />
+      <Roadmap displayName={displayName} fold />
       <RegionalAchievements
         regionName={regionName}
         displayName={displayName}
         niche={pageNiche}
         troubleType={aioKw?.troubleType}
         onlyIds={concernEvidence.caseIds}
+        fold
       />
-      <Targets />
-      <AreaCoverage regionName={regionName} />
-      <Flow niche={pageNiche} regionName={regionName} />
-      <Profile displayName={displayName} />
-      <Expertise />
-      <FAQ niche={pageNiche} extraFaqs={aioExtraFaqs} regionName={regionName} />
+      <Targets fold />
+      <AreaCoverage regionName={regionName} fold />
+      <Flow niche={pageNiche} regionName={regionName} fold />
+      <Profile displayName={displayName} fold />
+      <Expertise fold />
+      <FAQ niche={pageNiche} extraFaqs={aioExtraFaqs} regionName={regionName} fold />
       <RegionLocalTrust regionName={regionName} displayName={displayName} niche={pageNiche} />
-      <Blog client:visible regionName={regionName} displayName={displayName} posts={blogCases} />
+      <Blog client:visible regionName={regionName} displayName={displayName} posts={blogCases} fold />
       <ServiceMutualLink
         regionName={regionName}
         displayName={displayName}
         niche={pageNiche}
         path={path}
         regionBasePath={regionBasePath}
+        fold
       />
       <p class="text-center text-sm text-gray-600 py-4">
         <a href={parentRegionHref(regionId, 'car')} class="text-primary font-bold underline">{regionName}のページへ</a>
       </p>
-      <KeywordMutualLinks regionId={regionId} regionName={regionName} currentSlug={kwSlug} />
+      <KeywordMutualLinks regionId={regionId} regionName={regionName} currentSlug={kwSlug} fold />
       <ContactForm
         client:load
         regionName={regionName}

@@ -1,20 +1,23 @@
 ---
 import { listKeywordMutualLinks } from '../../lib/keywordMutualLinks';
+import Fold from '../ui/Fold.astro';
 
 interface Props {
   regionId: string;
   regionName: string;
   currentSlug: string;
+  fold?: boolean;
 }
 
-const { regionId, regionName, currentSlug } = Astro.props;
+const { regionId, regionName, currentSlug, fold = false } = Astro.props;
 const mutualLinks = listKeywordMutualLinks(regionId, regionName);
 ---
 
 {mutualLinks.length > 0 && (
-  <section class="py-10 bg-gray-50 border-t border-b border-gray-200">
+  <section class:list={['bg-gray-50 border-t border-b border-gray-200', fold ? 'lp-folded' : 'py-10']}>
     <div class="container mx-auto px-6 md:px-8 max-w-4xl text-center">
-      <h3 class="text-lg md:text-xl font-black text-gray-800 mb-6 flex items-center justify-center gap-2">
+      <Fold fold={fold}>
+      <h3 slot="summary" class="text-lg md:text-xl font-black text-gray-800 mb-6 flex items-center justify-center gap-2">
         <span>🔧</span> {regionName}対応の「症状・トラブル別」解決ページ一覧
       </h3>
       
@@ -40,6 +43,7 @@ const mutualLinks = listKeywordMutualLinks(regionId, regionName);
         ※ドメイン全体の品質向上と、お探しのトラブル解決ページへのアクセスのしやすさを考慮し、<br class="hidden sm:inline" />
         {regionName}エリア内の各専門特化ページへの相互リンクを設置しています。
       </p>
+      </Fold>
     </div>
   </section>
 )}
