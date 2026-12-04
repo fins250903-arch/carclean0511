@@ -121,6 +121,13 @@ export const TOUYU_FOOTER_NOTE =
 export const TOUYU_FORM_LEAD =
   'すべての項目が必須です。返信のためメールアドレスを、お引き取りにうかがう地域の確認のため郵便番号を入力してください。';
 
+/** Placeholders for this LP only. Other pages keep the shared samples. */
+export const TOUYU_FORM_PLACEHOLDERS = {
+  phone: '例：0××-××××-××××',
+  postal: '例：×××-××××',
+  postalTitle: '郵便番号は7桁で入力してください。例：×××-××××',
+} as const;
+
 export type TouyuGroupId =
   | 'tohoku'
   | 'kanto'

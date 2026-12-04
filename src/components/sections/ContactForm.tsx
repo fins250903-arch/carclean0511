@@ -24,12 +24,19 @@ export default function ContactForm({
   areaLabel = '',
   pagePath = '',
   lead,
+  phonePlaceholder = '例：090-1234-5678',
+  postalPlaceholder = '例：530-0001',
+  postalTitle = '郵便番号は7桁で入力してください。例：123-4567 または 1234567',
 }: {
   regionName?: string;
   areaLabel?: string;
   pagePath?: string;
   /** Replaces the postal-code explanation on pages that are not an on-site visit. */
   lead?: string;
+  /** Example text only. Defaults keep the regional LP samples. */
+  phonePlaceholder?: string;
+  postalPlaceholder?: string;
+  postalTitle?: string;
 }) {
   const ids = inquiryDomIds();
   const areaText = visibleArea(areaLabel, regionName);
@@ -233,7 +240,7 @@ export default function ContactForm({
                 aria-required="true"
                 aria-invalid={errors.phone ? 'true' : 'false'}
                 aria-describedby={errors.phone ? ids.phoneError : undefined}
-                placeholder="例：090-1234-5678"
+                placeholder={phonePlaceholder}
                 className="w-full min-h-12 scroll-mb-32 rounded-xl border border-gray-300 bg-white px-4 py-3 text-base text-gray-900 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               />
               {errors.phone ? (
@@ -289,10 +296,10 @@ export default function ContactForm({
                 required
                 aria-required="true"
                 pattern={INQUIRY_POSTAL_PATTERN}
-                title="郵便番号は7桁で入力してください。例：123-4567 または 1234567"
+                title={postalTitle}
                 aria-invalid={errors.postal ? 'true' : 'false'}
                 aria-describedby={errors.postal ? ids.postalError : undefined}
-                placeholder="例：530-0001"
+                placeholder={postalPlaceholder}
                 className="w-full min-h-12 scroll-mb-32 rounded-xl border border-gray-300 bg-white px-4 py-3 text-base text-gray-900 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               />
               {errors.postal ? (
