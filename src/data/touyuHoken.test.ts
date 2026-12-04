@@ -41,10 +41,19 @@ const FORBIDDEN = [
 
 test('benefits stay three facts and do not mention a work space', () => {
   assert.equal(TOUYU_BENEFITS.length, 3);
+  assert.deepEqual(
+    TOUYU_BENEFITS.map((item) => [item.title, item.body]),
+    [
+      ['においと汚れ残し 無し', '徹底洗浄して、一部部品交換します。ニオイ、シミ汚れ残りはありません。'],
+      ['代車と入替', '代車と入替で、ふだんの移動はそのままです。'],
+      ['保険会社へ申請します', '保険会社へ出す見積書・写真・報告書を用意して申請します。'],
+    ],
+  );
   const text = TOUYU_BENEFITS.map((item) => `${item.title}${item.body}`).join('\n');
   assert.equal(text.includes('作業スペース'), false);
   assert.equal(text.includes('駐車場'), false);
-  assert.equal(text.includes('代車と入替で、ふだんの移動はそのまま'), true);
+  assert.equal(text.includes('残しにくく'), false);
+  assert.equal(text.includes('保険会社へ出す書類'), false);
   assert.equal(text.includes('日数'), false);
 });
 
@@ -124,6 +133,9 @@ test('JSON-LD is self-canonical in spirit and has no price or address', () => {
     const graph = buildTouyuHokenJsonLd(prefecture);
     const serialized = JSON.stringify(graph);
     assert.equal(serialized.includes('作業スペース'), false);
+    assert.equal(serialized.includes('残しにくく'), false);
+    assert.equal(serialized.includes('保険会社へ出す書類'), false);
+    assert.equal(serialized.includes('保険会社へ出す見積書・写真・報告書を用意して申請します。'), true);
     assert.equal(serialized.includes('写真を送'), false);
     assert.equal(serialized.includes('写真で'), false);
     assert.equal(serialized.includes('駐車場'), false);
