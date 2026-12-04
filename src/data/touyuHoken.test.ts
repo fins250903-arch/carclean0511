@@ -58,8 +58,12 @@ test('titles, headings, descriptions, leads, and pickup lines differ by prefectu
   }
   for (const prefecture of TOUYU_PREFECTURES) {
     assert.notEqual(prefecture.title, prefecture.h1);
-    assert.equal(prefecture.h1.includes('車両保険'), true, prefecture.id);
+    assert.equal(prefecture.h1.includes('車両保険を使って、灯油こぼし対応'), true, prefecture.id);
+    assert.equal(/[市区町村]/.test(prefecture.h1), false, prefecture.id);
+    assert.equal(/[市区町村]/.test(prefecture.title), false, prefecture.id);
+    assert.equal(/[市区町村]/.test(prefecture.description), false, prefecture.id);
     assert.equal(prefecture.title.includes('車両保険'), true, prefecture.id);
+    assert.equal(prefecture.pickup.includes('全域'), true, prefecture.id);
     assert.equal(prefecture.description.includes('お預かりしません'), true, prefecture.id);
     assert.equal(prefecture.lead.includes('車両保険'), true, prefecture.id);
     assert.equal(prefecture.cities.length, 3);
@@ -161,7 +165,7 @@ test('bridge islands are named only where the road connection is certain', () =>
   assert.equal(touyuIslandNote('kumamoto')?.namedIslands.includes('天草'), true);
   assert.equal(touyuIslandNote('yamaguchi')?.line.includes('山口県'), true);
   const yamaguchi = getTouyuPrefecture('yamaguchi');
-  assert.equal(yamaguchi?.pickup.includes('山口県全体'), true);
+  assert.equal(yamaguchi?.pickup.includes('山口県全域'), true);
   assert.equal(yamaguchi?.pickup.includes('西部'), false);
   for (const [id, note] of Object.entries(TOUYU_ISLAND_NOTES)) {
     assert.equal(getTouyuPrefecture(id) !== undefined, true, id);
