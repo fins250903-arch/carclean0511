@@ -135,7 +135,13 @@ test('JSON-LD is self-canonical in spirit and has no price or address', () => {
     assert.equal(serialized.includes('作業スペース'), false);
     assert.equal(serialized.includes('残しにくく'), false);
     assert.equal(serialized.includes('保険会社へ出す書類'), false);
-    assert.equal(serialized.includes('保険会社へ出す見積書・写真・報告書を用意して申請します。'), true);
+    assert.equal(serialized.includes('保険会社への申請の書類や連絡は、すべて代行いたします。'), true);
+    assert.equal(serialized.includes('車両保険を使う前に、何を確認すればよいですか？'), true);
+    assert.equal(serialized.includes('車両保険での対象になるか、等級が下がるか、免責があるかを、ご加入の保険会社か代理店に確認してください。'), true);
+    assert.equal(serialized.includes('保険会社に見せる見積書や写真は用意できますか？'), false);
+    assert.equal(serialized.includes('どこを確認すればよいですか？'), false);
+    assert.equal(serialized.includes('作業時間はどれくらいですか？'), false);
+    assert.equal(serialized.includes('時間の目安はこのページには載せていません'), false);
     assert.equal(serialized.includes('写真を送'), false);
     assert.equal(serialized.includes('写真で'), false);
     assert.equal(serialized.includes('駐車場'), false);
