@@ -171,13 +171,14 @@ const voiceLine = muteEmergencyTone
   : buildVoiceEmergencyLine(displayName);
 const heroHighlight = resolveAdHighlight(kw.heroHighlight, regionName);
 
-/** 車KW LPのFVは座席1脚と車種別の基本料金だけ。消臭セット26,000円は出さない。 */
+/** 車KW LPのFVは洗浄1席と車種別の基本料金だけ。消臭セットは出さない。 */
 const isBusKw = kwSlug === 'bus-senmon';
 const seatHookMain = carFirstViewPriceMain();
 const kwSpecificPrice = quickFacts?.priceLabel;
 const kwPriceIsSeatLike =
   !!kwSpecificPrice &&
   (kwSpecificPrice.includes('1シート') ||
+    kwSpecificPrice.includes('洗浄1席') ||
     kwSpecificPrice.includes('座席1脚') ||
     kwSpecificPrice.includes(yen(CAR_PRICING.seatSingleBasic)));
 const kwSpecificForFirstView =

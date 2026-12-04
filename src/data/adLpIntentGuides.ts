@@ -29,12 +29,12 @@ export const AD_LP_INTENT_GUIDES: Record<string, IntentGuideBlock> = {
       {
         label: 'エアコン内部洗浄（簡易）',
         detail: 'エアコンON時だけ酸っぱい・カビ臭が出る。エバポレーター内部の菌が疑われる場合',
-        hint: `${yen(CAR_PRICING.acInternalWash)}〜`,
+        hint: `${yen(CAR_PRICING.acInternalWash)}`,
       },
       {
-        label: '内部洗浄＋車内消臭セット',
+        label: '車内洗浄を同時に行う',
         detail: 'エアコン臭に加え、シート・天井の生活臭も混ざっている場合',
-        hint: `${yen(CAR_PRICING.lightDeodorize)}〜＋AC`,
+        hint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／軽${yen(CAR_PRICING.lightBasic)}〜`,
       },
     ],
     note: '分解フル洗浄が必要なケースは車種・臭いの強さで判断し、事前にご説明します。',
@@ -47,12 +47,12 @@ export const AD_LP_INTENT_GUIDES: Record<string, IntentGuideBlock> = {
       {
         label: '内部洗浄（簡易）',
         detail: '吹き出し口からの専用洗浄・吸引。ON時カビ臭の主対策',
-        hint: `${yen(CAR_PRICING.acInternalWash)}〜／約1〜2時間`,
+        hint: `${yen(CAR_PRICING.acInternalWash)}／約1〜2時間`,
       },
       {
-        label: '車内消臭セット併用',
-        detail: 'シート・天井の臭いが循環している場合に推奨',
-        hint: `${yen(CAR_PRICING.lightDeodorize)}〜`,
+        label: '車内洗浄を同時に行う',
+        detail: 'シート・天井の臭いが循環している場合',
+        hint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／軽${yen(CAR_PRICING.lightBasic)}〜`,
       },
       {
         label: '含まないもの',
@@ -74,7 +74,7 @@ export const AD_LP_INTENT_GUIDES: Record<string, IntentGuideBlock> = {
       {
         label: 'エバポ簡易洗浄',
         detail: '出張で専用洗浄剤＋吸引。ダッシュボード内の臭い源へアプローチ',
-        hint: `${yen(CAR_PRICING.acInternalWash)}〜`,
+        hint: `${yen(CAR_PRICING.acInternalWash)}`,
       },
       {
         label: 'DIYスプレー',
@@ -101,19 +101,14 @@ export const AD_LP_INTENT_GUIDES: Record<string, IntentGuideBlock> = {
     columns: ['階層', '内容', '目安'],
     rows: [
       {
-        label: '基本洗浄',
+        label: '車内全体',
         detail: '見える汚れ・軽い生活臭向け（黄ばみ・ホコリ中心）',
-        hint: `${yen(CAR_PRICING.lightBasic)}〜`,
+        hint: `軽${yen(CAR_PRICING.lightBasic)}〜`,
       },
       {
-        label: '消臭セット',
-        detail: '染み込み臭・再発しやすい臭い向け（リンサー抽出中心）',
-        hint: `${yen(CAR_PRICING.lightDeodorize)}〜`,
-      },
-      {
-        label: '部分（座席1脚〜）',
+        label: '洗浄1席',
         detail: 'ピンポイントの尿・飲みこぼし・座席の臭い',
-        hint: `${yen(CAR_PRICING.seatSingleDeodorize)}〜`,
+        hint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`,
       },
     ],
   },
@@ -125,9 +120,9 @@ export const AD_LP_INTENT_GUIDES: Record<string, IntentGuideBlock> = {
       { label: '消臭スプレー', detail: '一時的なマスキング', hint: '原因汚れは残る' },
       { label: 'オゾンのみ', detail: '空間臭の補助', hint: 'シート内部汚れは残る' },
       {
-        label: '温水リンサー消臭',
+        label: '温水リンサー洗浄',
         detail: '臭いの元（汚れ）を洗い流して吸引',
-        hint: `${yen(CAR_PRICING.lightDeodorize)}〜`,
+        hint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／軽${yen(CAR_PRICING.lightBasic)}〜`,
       },
     ],
   },
@@ -139,7 +134,7 @@ export const AD_LP_INTENT_GUIDES: Record<string, IntentGuideBlock> = {
       { label: 'エアコンONで強くなる', detail: 'エアコン内部カビ', hint: 'AC内部洗浄を検討' },
       { label: '座面・背もたれが臭い', detail: '汗・尿・飲食の染み', hint: 'シート洗浄' },
       { label: '天井がベタつく／刺激臭', detail: 'タバコヤニ', hint: '天井〜フロア丸洗い' },
-      { label: '中古車購入直後から', detail: '前オーナー生活臭・加齢臭', hint: '消臭セット丸洗い' },
+      { label: '中古車購入直後から', detail: '前オーナー生活臭・加齢臭', hint: '車内全体の洗浄' },
     ],
   },
   kareisyu: {
@@ -158,7 +153,7 @@ export const AD_LP_INTENT_GUIDES: Record<string, IntentGuideBlock> = {
     lead: '販売店の簡易清掃では落ちない「前オーナー臭」を洗い出します。',
     columns: ['チェック', 'よくある状態', '推奨'],
     rows: [
-      { label: '納車直後から脂っぽい臭い', detail: '皮脂・加齢臭の蓄積', hint: '消臭セット丸洗い' },
+      { label: '納車直後から脂っぽい臭い', detail: '皮脂・加齢臭の蓄積', hint: '車内全体の洗浄' },
       { label: '芳香剤を外すと戻る', detail: 'マスキングされていただけ', hint: '原因洗浄が必要' },
       { label: 'エアコンONで強まる', detail: '内装臭＋ダクト循環', hint: '車内＋AC検討' },
       { label: 'シート裏面・荷室も臭い', detail: '生活臭が広域', hint: 'フロア・荷室まで' },
@@ -170,19 +165,14 @@ export const AD_LP_INTENT_GUIDES: Record<string, IntentGuideBlock> = {
     columns: ['階層', '向いている状態', '目安'],
     rows: [
       {
-        label: '座席1脚（基本）',
-        detail: '見える汚れ・黄ばみ中心。臭いが弱い',
-        hint: `${yen(CAR_PRICING.seatSingleBasic)}〜`,
-      },
-      {
-        label: '座席1脚（消臭セット）',
-        detail: '尿・飲みこぼし・汗臭など染み込み臭',
-        hint: `${yen(CAR_PRICING.seatSingleDeodorize)}〜`,
+        label: '洗浄1席',
+        detail: '気になる席の汚れ・染み込み臭',
+        hint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`,
       },
       {
         label: '車内全体',
         detail: '複数席・天井・生活臭が広い',
-        hint: `${yen(CAR_PRICING.lightBasic)}〜／消臭${yen(CAR_PRICING.lightDeodorize)}〜`,
+        hint: `軽${yen(CAR_PRICING.lightBasic)}〜／普通${yen(CAR_PRICING.regularBasic)}〜／大型${yen(CAR_PRICING.largeBasic)}〜`,
       },
     ],
     note: '布シート／合皮／本革で使える薬剤と注意点が異なります。素材は現地で確認します。',
@@ -205,7 +195,7 @@ export const AD_LP_INTENT_GUIDES: Record<string, IntentGuideBlock> = {
       {
         label: '座席1脚',
         detail: '座面中心のうんち汚れ',
-        hint: `${yen(CAR_PRICING.seatSingleBasic)}〜`,
+        hint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`,
       },
       {
         label: 'フロアまで飛んだ',
@@ -227,7 +217,7 @@ export const AD_LP_INTENT_GUIDES: Record<string, IntentGuideBlock> = {
       {
         label: '座席1脚のみ',
         detail: '汚染が座面中心',
-        hint: `${yen(CAR_PRICING.seatSingleDeodorize)}〜`,
+        hint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`,
       },
       {
         label: 'フロア・足元まで到達',
@@ -257,24 +247,19 @@ export const AD_LP_INTENT_GUIDES: Record<string, IntentGuideBlock> = {
     ],
   },
   'interior-cleaning': {
-    title: '通常の車内クリーニング｜基本と消臭の違い',
-    lead: '緊急の嘔吐案件とはメニューが異なります。目的に合う階層を選べます。',
+    title: '通常の車内クリーニング｜洗浄1席と車内全体',
+    lead: '緊急の嘔吐案件とはメニューが異なります。目的に合う範囲を選べます。',
     columns: ['メニュー', '向いている目的', '目安'],
     rows: [
       {
-        label: '基本洗浄',
-        detail: '黄ばみ・ホコリ・軽い生活汚れをきれいにしたい',
-        hint: `${yen(CAR_PRICING.lightBasic)}〜`,
-      },
-      {
-        label: '消臭セット',
-        detail: '臭いまでしっかり取りたい（染み込み臭）',
-        hint: `${yen(CAR_PRICING.lightDeodorize)}〜`,
-      },
-      {
-        label: '座席部分',
+        label: '洗浄1席',
         detail: '気になる席だけ先に整えたい',
-        hint: `${yen(CAR_PRICING.seatSingleBasic)}〜`,
+        hint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`,
+      },
+      {
+        label: '車内全体',
+        detail: '黄ばみ・ホコリ・軽い生活汚れをきれいにしたい',
+        hint: `軽${yen(CAR_PRICING.lightBasic)}〜／普通${yen(CAR_PRICING.regularBasic)}〜／大型${yen(CAR_PRICING.largeBasic)}〜`,
       },
     ],
   },

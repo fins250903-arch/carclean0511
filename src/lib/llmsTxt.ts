@@ -149,7 +149,7 @@ export function buildLlmsTxt(): string {
     '',
     '主な相談は、嘔吐、おもらし、ペットのおしっこ・うんち・毛、灯油こぼし、食べこぼし、シートのシミ、タバコのヤニと臭いです。100℃スチームとリンサーで汚れと臭いを抽出します。作業の目安は1.5〜3時間です。施工後の自然乾燥は約3〜5時間で、その間は窓を少し開けます。掲載エリア内は、スケジュールの空き次第で最短即日の案内があります。到着時刻は空き次第です。',
     '',
-    `料金は税込です。1シート ${seat}から。座席1脚は${seat}〜（消臭セット ${yen(CAR_PRICING.seatSingleDeodorize)}）、後部座席シートのみは${yen(CAR_PRICING.rearSeatBasic)}〜（消臭セット ${yen(CAR_PRICING.rearSeatDeodorize)}）。軽自動車・軽SUVの基本洗浄は${yen(CAR_PRICING.lightBasic)}〜、消臭セットは${yen(CAR_PRICING.lightDeodorize)}〜。普通車は${yen(CAR_PRICING.regularBasic)}〜、消臭セットは${yen(CAR_PRICING.regularDeodorize)}〜。大型車・SUV・ミニバン（6人乗り以上）は${yen(CAR_PRICING.largeBasic)}〜、消臭セットは${yen(CAR_PRICING.largeDeodorize)}〜。灯油こぼし専用洗浄は1席${yen(CAR_PRICING.kerosenePerSeat)}〜。エアコン内部洗浄（簡易洗浄）は${yen(CAR_PRICING.acInternalWash)}です。`,
+    `料金は税込です。洗浄1席 ${seat}。後部座席シートのみは${yen(CAR_PRICING.rearSeatBasic)}。車内全体は、軽自動車・軽SUV ${yen(CAR_PRICING.lightBasic)}〜、普通車 ${yen(CAR_PRICING.regularBasic)}〜、大型車・SUV・ミニバン（6人乗り以上）${yen(CAR_PRICING.largeBasic)}〜。灯油こぼし専用洗浄は1席${yen(CAR_PRICING.kerosenePerSeat)}。エアコン内部洗浄（簡易洗浄）は${yen(CAR_PRICING.acInternalWash)}です。`,
     '',
     `トラックは2t ${yen(TRUCK_PRICING.ton2Cab)}（車内洗浄のみ、寝台ベッドなし）、4tはキャビン ${yen(TRUCK_PRICING.ton4Cab)}・ベッド ${yen(TRUCK_PRICING.ton4Bed)}・合計 ${yen(TRUCK_PRICING.ton4Total)}、10tはキャビン ${yen(TRUCK_PRICING.ton10Cab)}・ベッド ${yen(TRUCK_PRICING.ton10Bed)}・合計 ${yen(TRUCK_PRICING.ton10Total)}です。バスは2連席1区画 ${yen(BUS_TWO_SEAT_FROM)}〜です。部分クリーニングは追加出張料がかかる場合があります。実際の金額は、現車を確認してから案内します。LINEの写真で相談し、現場で作業前に金額を確定し、了承後に施工します。`,
     '',

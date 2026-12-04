@@ -41,14 +41,14 @@ test('prefecture car headlines stay on the 出張車内清掃 rule', () => {
 test('first-view prices use the approved ladder and hide the 26,000 yen set', () => {
   const main = carFirstViewPriceMain();
   const classes = carFirstViewPriceClasses();
-  assert.equal(main, `座席1脚 税込${yen(CAR_PRICING.seatSingleBasic)}〜`);
+  assert.equal(main, `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`);
   assert.equal(classes.includes(yen(CAR_PRICING.lightBasic)), true);
   assert.equal(classes.includes(yen(CAR_PRICING.regularBasic)), true);
   assert.equal(classes.includes(yen(CAR_PRICING.largeBasic)), true);
   assert.equal(main.includes('26,000'), false);
   assert.equal(classes.includes('26,000'), false);
-  assert.equal(firstViewPriceOmitsDeodorizeSet(`消臭セット ${yen(CAR_PRICING.lightDeodorize)}〜`), true);
-  assert.equal(firstViewPriceOmitsDeodorizeSet(`座席1脚 ${yen(CAR_PRICING.seatSingleBasic)}〜`), false);
+  assert.equal(firstViewPriceOmitsDeodorizeSet('消臭セット 26,000円〜'), true);
+  assert.equal(firstViewPriceOmitsDeodorizeSet(`洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`), false);
 });
 
 test('truck meta prices match the cabin table', () => {

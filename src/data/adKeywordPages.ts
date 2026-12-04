@@ -555,12 +555,12 @@ export const AD_KEYWORD_PAGES: AdKeywordPageDef[] = [
     slug: 'car-ac-cleaning',
     seoTitle: '車 エアコンクリーニング',
     seoDescription: (r) =>
-      `${r}対応。車エアコンクリーニングと車内洗浄をセットで。カビ臭・酸っぱい臭いの原因を減らします。`,
+      `${r}対応。車エアコンクリーニングと車内洗浄。カビ臭・酸っぱい臭いの原因を減らします。`,
     seoKeywords: (r) =>
       `車 エアコンクリーニング ${r}, カーエアコン クリーニング ${r}, 車内クリーニング ${r}, エアコン カビ臭 ${r}`,
     ogImage: KW_IMAGES.acNioi,
     heroSubtitle: (d) => `${d}｜車 エアコンクリーニング`,
-    heroHighlight: ['エアコン臭い', '車内洗浄セット'],
+    heroHighlight: ['エアコン臭い', '車内も洗浄'],
     heroSubcatch: (d) => `${d}の車エアコンクリーニング`,
     fvImage: KW_IMAGES.acNioi,
     heroFooter: kwFooter('エアコン臭い'),

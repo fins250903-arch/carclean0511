@@ -17,7 +17,7 @@ interface AdHeroOverrides {
   fvImage: string;
   footerText: string;
   mainTitle?: string;
-  /** KW意図に合わせたFV価格フック（未指定時は共通1シート〜） */
+  /** KW意図に合わせたFV価格フック（未指定時は洗浄1席） */
   priceHookMain?: string;
   priceHookSub?: string;
   priceHookNote?: string;
@@ -52,7 +52,7 @@ const fvImage =
   fvImageProp ??
   (isTruck ? "/images/truck-fv.png" : isBus ? "/images/kw/bus-fv.png" : IMG513.fvCar);
 
-/** FV価格フック（広告CTR・クリック動機用）。車LPは常に「1シート 18,000円から」を主表示 */
+/** FV価格フック（広告CTR・クリック動機用）。車LPは常に「洗浄1席 18,000円」を主表示 */
 const priceHookMain = adHero?.priceHookMain ?? (isTruck
   ? `2tキャビン ${yen(TRUCK_PRICING.ton2Cab)}〜`
   : isBus
@@ -65,7 +65,7 @@ const priceHookSub = adHero?.priceHookSub ?? (isTruck
     : carFvPriceHookSub(undefined, regionName));
 const priceHookNote = adHero?.priceHookNote ?? (isTruck || isBus
   ? '※現車確認後に確定／追加費用は作業前にご説明'
-  : '※座席単体の基本洗浄。嘔吐・灯油・強い臭いは消臭セット別途');
+  : '※税込。車種・範囲により変動します。');
 
 const fvAlt = adHero
   ? `${displayName}｜${adHero.highlightLine1} ${adHero.highlightLine2}の施工イメージ`

@@ -1,15 +1,13 @@
-/** Single source for pricing displayed across LP, FAQ, and AIO comparison tables. */
+/**
+ * Published car prices. The on-page table in Pricing.astro is the source.
+ * Deodorize-set prices (26,000 / 32,000 / 42,000 / 23,000 / 27,000) are not offered.
+ */
 export const CAR_PRICING = {
   lightBasic: 24_000,
-  lightDeodorize: 26_000,
   regularBasic: 29_000,
-  regularDeodorize: 32_000,
   largeBasic: 38_000,
-  largeDeodorize: 42_000,
   seatSingleBasic: 18_000,
-  seatSingleDeodorize: 23_000,
   rearSeatBasic: 22_000,
-  rearSeatDeodorize: 27_000,
   kerosenePerSeat: 30_000,
   /** Optional add-on: simple A/C evaporator mist wash */
   acInternalWash: 10_000,
@@ -32,17 +30,22 @@ export function yen(amount: number): string {
   return `${amount.toLocaleString('ja-JP')}円`;
 }
 
+/** Most prominent published price. Same words on the hero, CTA, and price table. */
+export function carMainPriceLabel(): string {
+  return `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`;
+}
+
 /**
  * Google Ads CTR用の共通価格フック（車LP専用・トラック/バスは使わない）。
  * RSA・FV・QuickFactsで同一文言に揃える。
  */
 export function carFvPriceHookMain(): string {
-  return `1シート ${yen(CAR_PRICING.seatSingleBasic)}から`;
+  return carMainPriceLabel();
 }
 
-/** Approved first-view price. Do not pair this with the 26,000 yen deodorize set. */
+/** Approved first-view price. Whole-car prices stay in the sub line. */
 export function carFirstViewPriceMain(): string {
-  return `座席1脚 税込${yen(CAR_PRICING.seatSingleBasic)}〜`;
+  return carMainPriceLabel();
 }
 
 export function carFirstViewPriceClasses(): string {
@@ -56,9 +59,9 @@ export function carFirstViewPriceSub(displayName?: string, regionName?: string):
   return `${classes}｜${area}`;
 }
 
-/** True when a price line would put 消臭セット 26,000円 in the first view. */
+/** True when a price line still names a cancelled 消臭セット. */
 export function firstViewPriceOmitsDeodorizeSet(label: string): boolean {
-  return label.includes('消臭セット') && label.includes(yen(CAR_PRICING.lightDeodorize));
+  return label.includes('消臭セット');
 }
 
 /** Prefectures where the published price does not include travel. */
@@ -104,12 +107,12 @@ export function carFvPriceHookSub(displayName?: string, regionName?: string): st
   return `軽自動車 ${yen(CAR_PRICING.lightBasic)}〜｜${area}`;
 }
 
-/** AIO comparison table — basic wash tier (tax included). Lead with seat hook for Ads/AIO alignment. */
+/** AIO comparison table — published wash prices (tax included). Lead with one seat. */
 export function carComparisonPriceSummary(): string {
-  return `座席1脚（1シート）${yen(CAR_PRICING.seatSingleBasic)}〜／軽自動車 ${yen(CAR_PRICING.lightBasic)}〜（基本洗浄）／消臭セット ${yen(CAR_PRICING.lightDeodorize)}〜／普通車 ${yen(CAR_PRICING.regularBasic)}〜`;
+  return `${carMainPriceLabel()}／軽自動車 ${yen(CAR_PRICING.lightBasic)}〜／普通車 ${yen(CAR_PRICING.regularBasic)}〜／大型車 ${yen(CAR_PRICING.largeBasic)}〜`;
 }
 
-/** FAQ / snippet — clarifies basic vs deodorize set. */
+/** FAQ / snippet — one seat first, then the whole-car prices on the table. */
 export function carPricingFaqSnippet(): string {
-  return `当店は座席1脚（1シート）${yen(CAR_PRICING.seatSingleBasic)}〜、軽自動車基本洗浄${yen(CAR_PRICING.lightBasic)}〜、嘔吐・灯油などの消臭セット${yen(CAR_PRICING.lightDeodorize)}〜（普通車${yen(CAR_PRICING.regularBasic)}〜／消臭セット${yen(CAR_PRICING.regularDeodorize)}〜）。出張費は対応エリア無料です。`;
+  return `当店の${carMainPriceLabel()}、後部座席シートのみは${yen(CAR_PRICING.rearSeatBasic)}、車内全体は軽自動車${yen(CAR_PRICING.lightBasic)}〜・普通車${yen(CAR_PRICING.regularBasic)}〜・大型車${yen(CAR_PRICING.largeBasic)}〜です。灯油こぼし専用洗浄は1席${yen(CAR_PRICING.kerosenePerSeat)}、エアコン内部洗浄（簡易）は${yen(CAR_PRICING.acInternalWash)}です。出張費は対応エリア無料です。`;
 }

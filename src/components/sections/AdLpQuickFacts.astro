@@ -5,7 +5,7 @@ import { CAR_PRICING, TRUCK_PRICING, yen } from '../../data/pricingConstants';
 interface Props {
   displayName: string;
   niche?: 'car' | 'truck' | 'bus';
-  /** e.g. 消臭セット 26,000円〜 */
+  /** e.g. 洗浄1席 18,000円 */
   priceLabel?: string;
   /** Work-time line only. Reception and arrival are labeled separately. */
   durationLabel?: string;
@@ -32,7 +32,7 @@ const resolvedPrice = priceLabel
     ? `2tキャビン ${yen(TRUCK_PRICING.ton2Cab)}〜`
     : niche === 'bus'
       ? '2連席1区画 22,000円〜'
-      : `1シート ${yen(CAR_PRICING.seatSingleBasic)}から／軽自動車 ${yen(CAR_PRICING.lightBasic)}〜`);
+      : `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／軽自動車 ${yen(CAR_PRICING.lightBasic)}〜`);
 
 const resolvedWork = durationLabel
   ? (durationLabel.startsWith('作業') || durationLabel.startsWith('1区画') ? durationLabel : `作業 ${durationLabel}`)
