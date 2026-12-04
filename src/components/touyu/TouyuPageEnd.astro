@@ -3,7 +3,7 @@ import ContactForm from '../sections/ContactForm';
 import FloatingCTA from '../sections/FloatingCTA';
 import SiteFooter from '../SiteFooter.astro';
 import TouyuButtons from './TouyuButtons.astro';
-import { TOUYU_BENEFITS, TOUYU_FOOTER_NOTE } from '../../data/touyuHoken';
+import { TOUYU_BENEFITS, TOUYU_FOOTER_NOTE, TOUYU_FORM_LEAD } from '../../data/touyuHoken';
 
 interface Props {
   regionName: string;
@@ -27,6 +27,6 @@ const { regionName, areaLabel, pagePath } = Astro.props;
     </div>
   </div>
 </section>
-<ContactForm client:load regionName={regionName} areaLabel={areaLabel} pagePath={pagePath} />
+<ContactForm client:load regionName={regionName} areaLabel={areaLabel} pagePath={pagePath} lead={TOUYU_FORM_LEAD} />
 <SiteFooter note={TOUYU_FOOTER_NOTE} />
 <FloatingCTA client:load />

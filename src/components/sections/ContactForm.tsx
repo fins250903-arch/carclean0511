@@ -23,10 +23,13 @@ export default function ContactForm({
   regionName = '',
   areaLabel = '',
   pagePath = '',
+  lead,
 }: {
   regionName?: string;
   areaLabel?: string;
   pagePath?: string;
+  /** Replaces the postal-code explanation on pages that are not an on-site visit. */
+  lead?: string;
 }) {
   const ids = inquiryDomIds();
   const areaText = visibleArea(areaLabel, regionName);
@@ -57,7 +60,9 @@ export default function ContactForm({
 
   const location = 'inquiry_bottom';
   const heading = '無料相談・お見積もり';
-  const lead = 'すべての項目が必須です。返信のためメールアドレスを、出張できるかの確認のため郵便番号を入力してください。';
+  const leadText =
+    lead ??
+    'すべての項目が必須です。返信のためメールアドレスを、出張できるかの確認のため郵便番号を入力してください。';
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -115,7 +120,7 @@ export default function ContactForm({
         <h2 id={ids.title} className="text-2xl font-black text-gray-900 md:text-3xl">
           {heading}
         </h2>
-        <p className="mt-2 text-base leading-relaxed text-gray-700">{lead}</p>
+        <p className="mt-2 text-base leading-relaxed text-gray-700">{leadText}</p>
         <p className="mt-3 rounded-xl bg-white px-4 py-3 text-sm font-bold leading-relaxed text-gray-900">
           このページの地域：{areaText}
           <span className="mt-1 block font-medium text-gray-600">

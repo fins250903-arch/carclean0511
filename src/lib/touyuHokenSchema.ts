@@ -1,6 +1,6 @@
 import {
   CUSTODY_SENTENCE,
-  DIRECT_ANSWER,
+  INSURANCE_ONLY_ANSWER,
   TOUYU_HOKEN_HUB_PATH,
   TOUYU_STEPS,
   TOUYU_STEP_HEADING,
@@ -79,9 +79,9 @@ export function buildTouyuHokenJsonLd(prefecture: TouyuPrefecture): Record<strin
     {
       '@type': 'Service',
       '@id': `${url}#service`,
-      name: `${prefecture.name}の灯油こぼし洗浄（お預かり）`,
-      serviceType: '車内・荷室の灯油こぼし洗浄',
-      description: `${prefecture.description} ${CUSTODY_SENTENCE}`,
+      name: `${prefecture.name}で車両保険を使う灯油こぼし洗浄`,
+      serviceType: '車両保険を使う車内・荷室の灯油こぼし洗浄',
+      description: `${prefecture.description} ${CUSTODY_SENTENCE} ${INSURANCE_ONLY_ANSWER}`,
       url,
       areaServed: {
         '@type': 'AdministrativeArea',
@@ -105,7 +105,7 @@ export function buildTouyuHokenJsonLd(prefecture: TouyuPrefecture): Record<strin
       '@type': 'HowTo',
       '@id': `${url}#howto`,
       name: `${prefecture.name}で${TOUYU_STEP_HEADING}`,
-      description: `${DIRECT_ANSWER} ${TOUYU_STEP_LEAD}`,
+      description: TOUYU_STEP_LEAD,
       step: TOUYU_STEPS.map((step, index) => ({
         '@type': 'HowToStep',
         position: index + 1,
@@ -150,9 +150,9 @@ export function buildTouyuHokenHubJsonLd(): Record<string, unknown>[] {
       '@type': 'CollectionPage',
       '@id': `${url}#webpage`,
       url,
-      name: '灯油こぼしのお預かり｜車内清掃「特急便」',
+      name: '車両保険を使って洗う灯油こぼし｜車内清掃「特急便」',
       description:
-        '北海道と沖縄を除く45都府県で、座席や荷室に灯油をこぼした車をお預かりし、工場で洗います。金額は写真を見てからご案内します。',
+        '北海道と沖縄を除く45都府県で、車両保険を使って座席や荷室の灯油を工場で洗います。車両保険が使えない場合は、費用が高額になるためお預かりしません。金額は写真を見てからご案内します。',
       inLanguage: 'ja-JP',
       breadcrumb: { '@id': `${url}#breadcrumb` },
     },

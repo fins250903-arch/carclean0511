@@ -5,9 +5,12 @@ import {
   TOUYU_GROUPS,
   TOUYU_PREFECTURES,
   TOUYU_SHARED_FAQS,
+  TOUYU_STEP_LEAD,
   getTouyuPrefecture,
   hasPrefectureTop,
   touyuFaqsFor,
+  touyuFv,
+  touyuGallery,
   touyuHokenPath,
   touyuNeighbors,
 } from './touyuHoken.ts';
@@ -53,6 +56,10 @@ test('titles, headings, descriptions, leads, and pickup lines differ by prefectu
   }
   for (const prefecture of TOUYU_PREFECTURES) {
     assert.notEqual(prefecture.title, prefecture.h1);
+    assert.equal(prefecture.h1.includes('車両保険'), true, prefecture.id);
+    assert.equal(prefecture.title.includes('車両保険'), true, prefecture.id);
+    assert.equal(prefecture.description.includes('お預かりしません'), true, prefecture.id);
+    assert.equal(prefecture.lead.includes('車両保険'), true, prefecture.id);
     assert.equal(prefecture.cities.length, 3);
     for (const city of prefecture.cities) {
       assert.equal(prefecture.lead.includes(city), true, `${prefecture.id} lead ${city}`);
@@ -116,11 +123,34 @@ test('JSON-LD is self-canonical in spirit and has no price or address', () => {
       assert.equal(entity.acceptedAnswer.text, visible[index].a);
     });
     const howTo = graph.find((node) => node['@type'] === 'HowTo');
+    assert.equal(howTo?.description, TOUYU_STEP_LEAD);
+    assert.equal(String(howTo?.description).includes('等級'), false);
     const steps = howTo?.step as { position: number; text: string }[];
     assert.equal(steps.length, 6);
     assert.equal(steps[0].position, 1);
     assert.equal(serialized.includes(touyuHokenPath(prefecture.id).replace(/\/$/, '')), true);
   }
+});
+
+test('neighboring prefectures do not share a first-view photo and crop', () => {
+  const firstPhotos = new Set<string>();
+  const sequences = new Set<string>();
+  for (const prefecture of TOUYU_PREFECTURES) {
+    const fv = touyuFv(prefecture);
+    assert.equal(fv.src.includes('stain'), false, prefecture.id);
+    assert.equal(fv.src.includes('peel'), false, prefecture.id);
+    assert.equal(fv.alt.includes(prefecture.name), true);
+    firstPhotos.add(fv.photoId);
+    const gallery = touyuGallery(prefecture);
+    sequences.add(gallery.map((photo) => photo.src).join('|'));
+    assert.equal(gallery.some((photo) => photo.src.includes('peel') || photo.src.includes('stain')), false);
+    for (const neighbor of touyuNeighbors(prefecture)) {
+      const other = touyuFv(neighbor);
+      assert.notEqual(`${fv.photoId}:${fv.cropId}`, `${other.photoId}:${other.cropId}`, prefecture.id);
+    }
+  }
+  assert.ok(firstPhotos.size >= 4);
+  assert.ok(sequences.size >= 6);
 });
 
 test('Kumamoto kerosene page stays indexable while the Kumamoto top stays hidden', () => {

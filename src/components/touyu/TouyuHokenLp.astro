@@ -11,16 +11,19 @@ import {
   DIRECT_QUESTION,
   DOCS_ANSWER,
   DOCS_QUESTION,
+  INSURANCE_ONLY_ANSWER,
+  INSURANCE_ONLY_QUESTION,
   JUDGMENT_ANSWER,
   JUDGMENT_QUESTION,
   TOUYU_BENEFITS,
-  TOUYU_FV_IMAGE,
   TOUYU_HOKEN_HUB_PATH,
   TOUYU_STEPS,
   TOUYU_STEP_HEADING,
   TOUYU_STEP_LEAD,
   prefectureTopPath,
   touyuFaqsFor,
+  touyuFv,
+  touyuGallery,
   touyuHokenPath,
   touyuNeighbors,
   touyuOnsitePath,
@@ -39,49 +42,8 @@ const neighbors = touyuNeighbors(prefecture);
 const topPath = prefectureTopPath(prefecture.id);
 const onsitePath = touyuOnsitePath(prefecture.id);
 const cityLabel = prefecture.cities.join('、');
-
-const photos: { src: string; alt: string; caption: string }[] = [
-  {
-    src: '/lp/touyu-hoken/puddle.webp',
-    alt: 'こぼれた灯油と、吸い取るために置いた白い吸収材',
-    caption: '作業前。こぼれた灯油と吸収材',
-  },
-  {
-    src: '/lp/touyu-hoken/cargo.webp',
-    alt: '荷室のカーペットを外し、下の床材が見えている状態',
-    caption: '荷室のカーペットを外したところ',
-  },
-  {
-    src: '/lp/touyu-hoken/peel.webp',
-    alt: '床のカーペットをめくっているところ',
-    caption: '床のカーペットをめくったところ',
-  },
-  {
-    src: '/lp/touyu-hoken/bare.webp',
-    alt: 'カーペットを外したあとに見えた、床の鉄板',
-    caption: 'カーペットを外したあとの床',
-  },
-  {
-    src: '/lp/touyu-hoken/fv-1600.webp',
-    alt: '後部のカーペットを外し、床の鉄板が出ている工程',
-    caption: '後部座席側の床を外した工程',
-  },
-  {
-    src: '/lp/touyu-hoken/foam.webp',
-    alt: '床を外し、下地に白い素材を置いて洗っているところ',
-    caption: '下地を洗っているところ',
-  },
-  {
-    src: '/lp/touyu-hoken/mat.webp',
-    alt: '外したフロアマット。表面に灯油の跡が残っている',
-    caption: '外したフロアマット',
-  },
-  {
-    src: '/lp/touyu-hoken/done.webp',
-    alt: 'シートを外したあとの運転席まわり。組付けの前の状態',
-    caption: 'シートを外した運転席（組付け前）',
-  },
-];
+const fv = touyuFv(prefecture);
+const photos = touyuGallery(prefecture);
 ---
 
 <header class="border-b border-gray-200 bg-white">
@@ -103,16 +65,16 @@ const photos: { src: string; alt: string; caption: string }[] = [
 
 <section class="relative isolate overflow-hidden bg-blue-950 text-white">
   <LpImage
-    src={TOUYU_FV_IMAGE}
-    alt={`${prefecture.name}のページの冒頭写真。灯油が染みたシートで、染みの範囲を青い線で囲んだ作業前の状態`}
+    src={fv.src}
+    alt={fv.alt}
     sizes="100vw"
     priority
-    class="absolute inset-0 h-full w-full object-cover object-[center_35%]"
+    class:list={['absolute inset-0 h-full w-full', fv.className]}
   />
-  <div class="absolute inset-0 bg-gradient-to-t from-blue-950/88 via-blue-950/62 to-blue-950/72" aria-hidden="true"></div>
-  <div class="relative mx-auto flex min-h-[34rem] max-w-3xl flex-col justify-end px-4 py-8 md:min-h-[40rem] md:py-14">
+  <div class="absolute inset-0 bg-gradient-to-t from-blue-950/90 via-blue-950/72 to-blue-950/80" aria-hidden="true"></div>
+  <div class="relative mx-auto flex min-h-[34rem] max-w-3xl flex-col justify-end px-4 py-8 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] md:min-h-[40rem] md:py-14">
     <p class="mb-3 flex flex-wrap gap-2">
-      <span class="rounded-full bg-red-600 px-3 py-1 text-xs font-bold">灯油の座席・荷室</span>
+      <span class="rounded-full bg-red-600 px-3 py-1 text-xs font-bold">車両保険を使う灯油洗浄</span>
       <span class="rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-blue-950">工場で洗ってお返し</span>
     </p>
     <h1 class="text-[1.65rem] font-black leading-tight md:text-5xl">{prefecture.h1}</h1>
@@ -131,6 +93,8 @@ const photos: { src: string; alt: string; caption: string }[] = [
   <div class="mx-auto max-w-3xl">
     <h2 class="text-2xl font-black leading-snug text-blue-900 md:text-3xl">{DIRECT_QUESTION}</h2>
     <p class="answer-lead mt-3 text-base font-bold leading-relaxed text-gray-800">{DIRECT_ANSWER}</p>
+    <h2 class="mt-8 text-2xl font-black leading-snug text-blue-900">{INSURANCE_ONLY_QUESTION}</h2>
+    <p class="mt-3 rounded-2xl bg-amber-50 px-4 py-3 text-base font-bold leading-relaxed text-gray-900">{INSURANCE_ONLY_ANSWER}</p>
     <p class="mt-4 text-base leading-relaxed text-gray-700">{prefecture.lead}</p>
   </div>
 </section>
@@ -163,7 +127,7 @@ const photos: { src: string; alt: string; caption: string }[] = [
     <ul class="mt-6 grid gap-4">
       {photos.map((photo) => (
         <li class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-          <LpImage src={photo.src} alt={photo.alt} sizes="(min-width: 768px) 720px, 100vw" class="aspect-[4/3] w-full object-cover" />
+          <LpImage src={photo.src} alt={photo.alt} sizes="(min-width: 768px) 720px, 100vw" class="aspect-[4/3] w-full object-cover object-center" />
           <p class="px-4 py-3 text-sm font-bold text-gray-800">{photo.caption}</p>
         </li>
       ))}

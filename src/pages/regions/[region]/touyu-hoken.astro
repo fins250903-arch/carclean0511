@@ -4,8 +4,8 @@ import JsonLd from '../../../components/seo/JsonLd.astro';
 import HeroImagePreload from '../../../components/seo/HeroImagePreload.astro';
 import TouyuHokenLp from '../../../components/touyu/TouyuHokenLp.astro';
 import {
-  TOUYU_FV_IMAGE,
   TOUYU_PREFECTURES,
+  touyuFv,
   touyuHokenPath,
   type TouyuPrefecture,
 } from '../../../data/touyuHoken';
@@ -25,6 +25,7 @@ interface Props {
 
 const { prefecture } = Astro.props;
 const path = touyuHokenPath(prefecture.id);
+const fv = touyuFv(prefecture);
 const keywords = `${prefecture.name} 灯油 こぼし, ${prefecture.cities[0]} 灯油 車, 車両保険 灯油, 荷室 灯油`;
 ---
 
@@ -33,10 +34,10 @@ const keywords = `${prefecture.name} 灯油 こぼし, ${prefecture.cities[0]} �
   description={prefecture.description}
   keywords={keywords}
   canonical={canonicalUrl(path)}
-  ogImage={TOUYU_FV_IMAGE}
+  ogImage={fv.src}
 >
   <JsonLd slot="head" data={buildTouyuHokenJsonLd(prefecture)} />
-  <HeroImagePreload slot="head" src={TOUYU_FV_IMAGE} />
+  <HeroImagePreload slot="head" src={fv.src} />
   <main class="min-h-screen bg-white pb-floating md:pb-20">
     <TouyuHokenLp prefecture={prefecture} />
   </main>
