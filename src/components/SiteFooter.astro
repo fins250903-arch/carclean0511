@@ -1,9 +1,15 @@
 ---
 import { FOOTER_HQ_SENTENCE, STORE_NAME } from '../lib/site';
 
+interface Props {
+  /** Replaces the on-site travel sentence when this page is a different service. */
+  note?: string;
+}
+
 /** `/aio/` already is the nationwide page, so it does not link to itself. */
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const showNationalLink = path !== '/aio';
+const { note } = Astro.props;
 ---
 
 <footer class="bg-gray-900 text-white py-6 text-center text-sm max-md:mb-20">
@@ -17,5 +23,5 @@ const showNationalLink = path !== '/aio';
     )
   }
   <p>&copy; {new Date().getFullYear()} {STORE_NAME} All Rights Reserved.</p>
-  <p class="mt-3 text-xs font-normal leading-relaxed text-gray-400">{FOOTER_HQ_SENTENCE}</p>
+  <p class="mt-3 text-xs font-normal leading-relaxed text-gray-400">{note ?? FOOTER_HQ_SENTENCE}</p>
 </footer>

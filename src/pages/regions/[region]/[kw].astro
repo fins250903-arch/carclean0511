@@ -76,6 +76,7 @@ import Blog from '../../../components/sections/Blog';
 import ContactForm from '../../../components/sections/ContactForm';
 import InquiryJump from '../../../components/sections/InquiryJump.astro';
 import FloatingCTA from '../../../components/sections/FloatingCTA';
+import { getTouyuPrefecture, touyuHokenPath } from '../../../data/touyuHoken';
 
 export async function getStaticPaths() {
   const paths: {
@@ -217,6 +218,7 @@ const adProblem = {
 };
 
 const deepTroubles = resolveAdDeepTroubles(kw.deepTroubles, regionName);
+const touyuFactoryPage = kwSlug === 'touyu-kobosi' ? getTouyuPrefecture(regionId) : undefined;
 
 /** slug から niche を解決 */
 const pageNiche: 'car' | 'truck' | 'bus' = kwSlug === 'bus-senmon' ? 'bus' : 'car';
@@ -237,6 +239,13 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
   <RegionProvider client:load regionName={regionName} displayName={displayName} niche={pageNiche} path={path}>
     <main class="min-h-screen bg-white pb-floating md:pb-20">
       <Hero regionName={regionName} displayName={displayName} niche={pageNiche} adHero={adHero} />
+      {touyuFactoryPage && (
+        <p class="bg-blue-50 px-4 py-4 text-center text-sm font-bold leading-relaxed text-blue-900 md:text-base">
+          <a href={touyuHokenPath(touyuFactoryPage.id)} class="underline">
+            {touyuFactoryPage.name}で灯油がこぼれた車をお預かりして、工場で洗う案内
+          </a>
+        </p>
+      )}
       {quickFacts && (
         <AdLpQuickFacts
           displayName={displayName}

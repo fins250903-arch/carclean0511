@@ -37,6 +37,7 @@ export function isPassengerCarChatPath(pathname: string): boolean {
   const segment = match[2];
   const nested = match[3];
   if (!segment) return true;
+  if (segment === 'touyu-hoken') return false;
   if (nested) {
     if (segment !== 'area') return false;
     return !isTruckOrBusSlug(nested);

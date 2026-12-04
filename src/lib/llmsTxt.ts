@@ -15,6 +15,7 @@ import {
 import { osakaSubRegions } from '../data/regionCustomization.ts';
 import { getRegionSubareas } from '../data/regionSubareas.ts';
 import { regions } from '../data/regions.ts';
+import { TOUYU_HOKEN_HUB_PATH } from '../data/touyuHoken.ts';
 import { regionPath } from './niche.ts';
 import {
   isIncludedInSitemap,
@@ -172,6 +173,11 @@ export function buildLlmsTxt(): string {
       '全国の出張車内クリーニング',
       '/aio',
       '全国案内。電話とLINEで相談します',
+    ),
+    mdLink(
+      '灯油こぼしのお預かり（工場で洗浄）',
+      TOUYU_HOKEN_HUB_PATH,
+      '北海道と沖縄を除く45都府県。座席と荷室の灯油。金額は写真を見てから案内します。車両保険は契約内容により、等級と免責は保険会社に確認します。',
     ),
     '',
     ...areaSection(),

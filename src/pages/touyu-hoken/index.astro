@@ -1,0 +1,86 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import TouyuButtons from '../../components/touyu/TouyuButtons.astro';
+import TouyuPageEnd from '../../components/touyu/TouyuPageEnd.astro';
+import {
+  CUSTODY_SENTENCE,
+  DIRECT_ANSWER,
+  DIRECT_QUESTION,
+  TOUYU_GROUPS,
+  TOUYU_HOKEN_HUB_PATH,
+  touyuHokenPath,
+  touyuPrefecturesInGroup,
+} from '../../data/touyuHoken';
+import { buildTouyuHokenHubJsonLd } from '../../lib/touyuHokenSchema';
+import { canonicalUrl, STORE_NAME, TEL } from '../../lib/site';
+
+const title = '灯油こぼしのお預かり｜45都府県｜車内清掃「特急便」';
+const description =
+  '北海道と沖縄を除く45都府県で、座席や荷室に灯油をこぼした車をお預かりし、自社の工場で洗ってお返しします。金額は写真を見てから無料でご案内します。車両保険は契約内容により、等級と免責は保険会社にご確認ください。';
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  keywords="灯油 こぼし 車, 車両保険 灯油, 荷室 灯油, 工場 車内洗浄"
+  canonical={canonicalUrl(TOUYU_HOKEN_HUB_PATH)}
+>
+  <JsonLd slot="head" data={buildTouyuHokenHubJsonLd()} />
+  <main class="min-h-screen bg-white pb-floating md:pb-20">
+    <header class="border-b border-gray-200 bg-white">
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+        <a href="/aio/" class="text-sm font-black text-blue-900 md:text-base">{STORE_NAME}</a>
+        <a href={`tel:${TEL}`} class="text-sm font-black text-red-600 md:text-base">{TEL}</a>
+      </div>
+    </header>
+    <nav class="bg-gray-50 px-4 py-2 text-xs font-bold text-gray-600" aria-label="パンくず">
+      <ol class="mx-auto flex max-w-5xl gap-2">
+        <li><a class="text-blue-800 underline" href="/aio/">車内清掃</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="text-gray-800">灯油こぼしのお預かり</li>
+      </ol>
+    </nav>
+    <section class="bg-blue-950 px-4 py-10 text-white">
+      <div class="mx-auto max-w-3xl">
+        <p class="text-sm font-bold text-amber-300">灯油の座席・荷室だけ</p>
+        <h1 class="mt-2 text-3xl font-black leading-tight md:text-5xl">灯油をこぼした車を、工場で洗ってお返しします</h1>
+        <p class="mt-4 text-base font-bold leading-relaxed">{CUSTODY_SENTENCE}</p>
+        <p class="mt-3 text-sm leading-relaxed text-blue-100">
+          掲載しているのは北海道と沖縄を除く45都府県です。県のページから、その県の引き取り範囲を確認できます。
+        </p>
+        <div class="mt-6">
+          <TouyuButtons section="hero_top_cta" />
+        </div>
+      </div>
+    </section>
+    <section class="bg-white px-4 py-8">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-2xl font-black leading-snug text-blue-900">{DIRECT_QUESTION}</h2>
+        <p class="answer-lead mt-3 text-base font-bold leading-relaxed text-gray-800">{DIRECT_ANSWER}</p>
+      </div>
+    </section>
+    <section class="bg-slate-50 px-4 py-10" aria-label="都道府県">
+      <div class="mx-auto max-w-5xl space-y-8">
+        {TOUYU_GROUPS.map((group) => (
+          <div>
+            <h2 class="text-xl font-black text-blue-900">{group.label}</h2>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {touyuPrefecturesInGroup(group.id).map((prefecture) => (
+                <li>
+                  <a
+                    href={touyuHokenPath(prefecture.id)}
+                    class="inline-block rounded-full border border-blue-200 bg-white px-4 py-2 text-sm font-bold text-blue-800 hover:bg-blue-700 hover:text-white"
+                  >
+                    {prefecture.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+    <TouyuPageEnd regionName="" areaLabel="灯油こぼしのお預かり" pagePath={TOUYU_HOKEN_HUB_PATH} />
+  </main>
+</MainLayout>

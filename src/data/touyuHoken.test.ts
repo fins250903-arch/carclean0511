@@ -1,0 +1,133 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { isNoindexRegionPathname } from './noindexRegions.ts';
+import {
+  TOUYU_GROUPS,
+  TOUYU_PREFECTURES,
+  TOUYU_SHARED_FAQS,
+  getTouyuPrefecture,
+  hasPrefectureTop,
+  touyuFaqsFor,
+  touyuHokenPath,
+  touyuNeighbors,
+} from './touyuHoken.ts';
+import { buildTouyuHokenJsonLd } from '../lib/touyuHokenSchema.ts';
+
+const FORBIDDEN = [
+  '円',
+  '料金表',
+  '駐車場',
+  '水道',
+  '機械式',
+  'ドアを全開',
+  '92%',
+  '満足度',
+  '口コミ',
+  'insbs',
+  '北海道',
+  '沖縄',
+  'priceRange',
+  'offers',
+];
+
+test('45 prefectures, without Hokkaido or Okinawa', () => {
+  assert.equal(TOUYU_PREFECTURES.length, 45);
+  const ids = TOUYU_PREFECTURES.map((prefecture) => prefecture.id);
+  assert.equal(new Set(ids).size, 45);
+  assert.equal(ids.includes('hokkaido'), false);
+  assert.equal(ids.includes('okinawa'), false);
+  assert.equal(getTouyuPrefecture('hokkaido'), undefined);
+  assert.equal(getTouyuPrefecture('okinawa'), undefined);
+  const grouped = TOUYU_GROUPS.reduce(
+    (sum, group) => sum + TOUYU_PREFECTURES.filter((item) => item.group === group.id).length,
+    0,
+  );
+  assert.equal(grouped, 45);
+});
+
+test('titles, headings, descriptions, leads, and pickup lines differ by prefecture', () => {
+  const fields = ['title', 'h1', 'description', 'lead', 'pickup'] as const;
+  for (const field of fields) {
+    const values = TOUYU_PREFECTURES.map((prefecture) => prefecture[field]);
+    assert.equal(new Set(values).size, 45, field);
+  }
+  for (const prefecture of TOUYU_PREFECTURES) {
+    assert.notEqual(prefecture.title, prefecture.h1);
+    assert.equal(prefecture.cities.length, 3);
+    for (const city of prefecture.cities) {
+      assert.equal(prefecture.lead.includes(city), true, `${prefecture.id} lead ${city}`);
+    }
+    const blob = [
+      prefecture.title,
+      prefecture.h1,
+      prefecture.description,
+      prefecture.lead,
+      prefecture.pickup,
+      ...prefecture.faqs.flatMap((item) => [item.q, item.a]),
+    ].join('\n');
+    for (const word of FORBIDDEN) {
+      assert.equal(blob.includes(word), false, `${prefecture.id} ${word}`);
+    }
+  }
+});
+
+test('each page links 4 to 6 real neighbors and has two local FAQs', () => {
+  const questions = new Set<string>();
+  const answers = new Set<string>();
+  for (const prefecture of TOUYU_PREFECTURES) {
+    assert.ok(prefecture.neighbors.length >= 4 && prefecture.neighbors.length <= 6, prefecture.id);
+    assert.equal(prefecture.neighbors.includes(prefecture.id), false);
+    const neighbors = touyuNeighbors(prefecture);
+    assert.equal(neighbors.length, prefecture.neighbors.length);
+    assert.equal(prefecture.faqs.length, 2);
+    for (const item of prefecture.faqs) {
+      assert.equal(questions.has(item.q), false, item.q);
+      assert.equal(answers.has(item.a), false, prefecture.id);
+      questions.add(item.q);
+      answers.add(item.a);
+    }
+    const visible = touyuFaqsFor(prefecture);
+    assert.equal(visible.length, TOUYU_SHARED_FAQS.length + 2);
+    assert.equal(new Set(visible.map((item) => item.q)).size, visible.length);
+  }
+});
+
+test('JSON-LD is self-canonical in spirit and has no price or address', () => {
+  for (const prefecture of TOUYU_PREFECTURES) {
+    const graph = buildTouyuHokenJsonLd(prefecture);
+    const serialized = JSON.stringify(graph);
+    assert.equal(serialized.includes('priceRange'), false);
+    assert.equal(serialized.includes('"offers"'), false);
+    assert.equal(serialized.includes('GeoCoordinates'), false);
+    assert.equal(serialized.includes('streetAddress'), false);
+    assert.equal(serialized.includes('postalCode'), false);
+    assert.equal(serialized.includes('latitude'), false);
+    const service = graph.find((node) => node['@type'] === 'Service');
+    const area = service?.areaServed as { name?: string };
+    assert.equal(area.name, prefecture.name);
+    const provider = service?.provider as { '@id'?: string };
+    assert.equal(provider['@id'], 'https://carinteriorcleaning.jp/#organization');
+    const faq = graph.find((node) => node['@type'] === 'FAQPage');
+    const entities = faq?.mainEntity as { name: string; acceptedAnswer: { text: string } }[];
+    const visible = touyuFaqsFor(prefecture);
+    assert.equal(entities.length, visible.length);
+    entities.forEach((entity, index) => {
+      assert.equal(entity.name, visible[index].q);
+      assert.equal(entity.acceptedAnswer.text, visible[index].a);
+    });
+    const howTo = graph.find((node) => node['@type'] === 'HowTo');
+    const steps = howTo?.step as { position: number; text: string }[];
+    assert.equal(steps.length, 6);
+    assert.equal(steps[0].position, 1);
+    assert.equal(serialized.includes(touyuHokenPath(prefecture.id).replace(/\/$/, '')), true);
+  }
+});
+
+test('Kumamoto kerosene page stays indexable while the Kumamoto top stays hidden', () => {
+  assert.equal(isNoindexRegionPathname('/regions/kumamoto/'), true);
+  assert.equal(isNoindexRegionPathname('/regions/kumamoto/touyu-kobosi/'), true);
+  assert.equal(isNoindexRegionPathname('/regions/kumamoto/touyu-hoken/'), false);
+  assert.equal(isNoindexRegionPathname('https://carinteriorcleaning.jp/regions/kumamoto/touyu-hoken/'), false);
+  assert.equal(hasPrefectureTop('kumamoto'), true);
+  assert.equal(hasPrefectureTop('aomori'), false);
+});
