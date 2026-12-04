@@ -10,8 +10,10 @@ import {
   hasPrefectureTop,
   touyuFaqsFor,
   touyuFv,
+  TOUYU_ISLAND_NOTES,
   touyuGallery,
   touyuHokenPath,
+  touyuIslandNote,
   touyuNeighbors,
 } from './touyuHoken.ts';
 import { buildTouyuHokenJsonLd } from '../lib/touyuHokenSchema.ts';
@@ -94,7 +96,8 @@ test('each page links 4 to 6 real neighbors and has two local FAQs', () => {
       answers.add(item.a);
     }
     const visible = touyuFaqsFor(prefecture);
-    assert.equal(visible.length, TOUYU_SHARED_FAQS.length + 2);
+    const island = touyuIslandNote(prefecture.id);
+    assert.equal(visible.length, TOUYU_SHARED_FAQS.length + 2 + (island ? 1 : 0));
     assert.equal(new Set(visible.map((item) => item.q)).size, visible.length);
   }
 });
@@ -129,6 +132,45 @@ test('JSON-LD is self-canonical in spirit and has no price or address', () => {
     assert.equal(steps.length, 6);
     assert.equal(steps[0].position, 1);
     assert.equal(serialized.includes(touyuHokenPath(prefecture.id).replace(/\/$/, '')), true);
+  }
+});
+
+test('bridge islands are named only where the road connection is certain', () => {
+  const allowed = new Set([
+    '淡路島',
+    '天草',
+    '周防大島',
+    '角島',
+    '倉橋島',
+    '江田島',
+    '向島',
+    '因島',
+    '生口島',
+    '大島',
+    '伯方島',
+    '大三島',
+    '平戸島',
+    '生月島',
+    '志賀島',
+    '長島',
+    '江島',
+    '大毛島',
+  ]);
+  const ferryOnly = ['佐渡', '隠岐', '小豆島', '宮島', '桜島', '屋久島', '種子島', '奄美', '五島', '対馬', '壱岐', '直島'];
+  assert.equal(touyuIslandNote('hyogo')?.namedIslands.includes('淡路島'), true);
+  assert.equal(touyuIslandNote('kumamoto')?.namedIslands.includes('天草'), true);
+  assert.equal(touyuIslandNote('yamaguchi')?.line.includes('山口県'), true);
+  const yamaguchi = getTouyuPrefecture('yamaguchi');
+  assert.equal(yamaguchi?.pickup.includes('山口県全体'), true);
+  assert.equal(yamaguchi?.pickup.includes('西部'), false);
+  for (const [id, note] of Object.entries(TOUYU_ISLAND_NOTES)) {
+    assert.equal(getTouyuPrefecture(id) !== undefined, true, id);
+    assert.equal(note.faq.a, note.line, id);
+    assert.equal(note.line.includes('橋'), true, id);
+    assert.equal(note.line.includes('船'), true, id);
+    for (const island of note.namedIslands) assert.equal(allowed.has(island), true, island);
+    for (const blocked of ferryOnly) assert.equal(note.line.includes(blocked), false, `${id} ${blocked}`);
+    assert.equal(/当新田|〒|工場の住所/.test(note.line), false, id);
   }
 });
 

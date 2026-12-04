@@ -945,7 +945,7 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     description:
       '山口市・下関市・宇部市など山口県の灯油こぼしを、お預かりして工場で洗います。金額は掲載していません。写真見積は無料です。車両保険は契約内容次第で、支払いの保証はしません。車両保険が使えない場合は、費用が高額になるためお預かりしません。',
     lead: '山口市、下関市、宇部市は県の西に街が並びます。冬が短い日でも、灯油を荷室で運んで漏れることはあります。山口県のこのページは県内からの預かりで、座席と荷室を工場で洗います。山口県のこのページは、車両保険を使って灯油を洗うご依頼だけをお預かりします。',
-    pickup: '山口県からお車を受け取ります。山口市・下関市・宇部市も、この県の範囲です。',
+    pickup: '引き取りの範囲は山口県全体です。山口市・下関市・宇部市も、この県に含まれます。',
     neighbors: ['shimane', 'hiroshima', 'fukuoka', 'ehime'],
     faqs: [
       faq(
@@ -1232,7 +1232,77 @@ export function touyuNeighbors(prefecture: TouyuPrefecture): TouyuPrefecture[] {
 }
 
 export function touyuFaqsFor(prefecture: TouyuPrefecture): TouyuFaq[] {
-  return [...TOUYU_SHARED_FAQS, ...prefecture.faqs];
+  const island = touyuIslandNote(prefecture.id);
+  return [...TOUYU_SHARED_FAQS, ...prefecture.faqs, ...(island ? [island.faq] : [])];
+}
+
+/**
+ * Islands a car can reach by bridge are inside the pickup area.
+ * Islands that require a boat are not. Names are only islands where the
+ * road connection is certain. Ferry islands are described without names.
+ */
+export type TouyuIslandNote = {
+  /** Shown with the pickup sentence. Same text as the FAQ answer. */
+  line: string;
+  /** Bridge-linked islands named on this page. Empty when none are named. */
+  namedIslands: readonly string[];
+  faq: TouyuFaq;
+};
+
+function islandNote(
+  id: string,
+  name: string,
+  namedIslands: readonly string[],
+  variant: 0 | 1 | 2,
+): [string, TouyuIslandNote] {
+  const named = namedIslands.length > 0 ? `（${namedIslands.join('、')}）` : '';
+  const line =
+    variant === 0
+      ? `${name}では、橋で車が通れる島${named}もお引き取りできます。船でしか行けない島は対応エリア外です。`
+      : variant === 1
+        ? `船でしか行けない島は、${name}の対応エリア外です。橋で車が通れる島${named}はお引き取りできます。`
+        : `${name}の引き取りには、橋で車が通れる島${named}を含みます。船が必要な島は対応エリア外です。`;
+  return [
+    id,
+    {
+      line,
+      namedIslands,
+      faq: {
+        q: `${name}の島からも、車を預かれますか？`,
+        a: line,
+      },
+    },
+  ];
+}
+
+export const TOUYU_ISLAND_NOTES: Readonly<Record<string, TouyuIslandNote>> = Object.fromEntries([
+  islandNote('hyogo', '兵庫県', ['淡路島'], 0),
+  islandNote('kumamoto', '熊本県', ['天草'], 1),
+  islandNote('yamaguchi', '山口県', ['周防大島', '角島'], 2),
+  islandNote('hiroshima', '広島県', ['倉橋島', '江田島', '向島', '因島', '生口島'], 0),
+  islandNote('ehime', '愛媛県', ['大島', '伯方島', '大三島'], 1),
+  islandNote('nagasaki', '長崎県', ['平戸島', '生月島'], 2),
+  islandNote('fukuoka', '福岡県', ['志賀島'], 0),
+  islandNote('kagoshima', '鹿児島県', ['長島'], 1),
+  islandNote('shimane', '島根県', ['江島'], 2),
+  islandNote('tokushima', '徳島県', ['大毛島'], 0),
+  islandNote('tokyo', '東京都', [], 1),
+  islandNote('niigata', '新潟県', [], 2),
+  islandNote('miyagi', '宮城県', [], 0),
+  islandNote('yamagata', '山形県', [], 1),
+  islandNote('aichi', '愛知県', [], 2),
+  islandNote('mie', '三重県', [], 0),
+  islandNote('wakayama', '和歌山県', [], 1),
+  islandNote('okayama', '岡山県', [], 2),
+  islandNote('kagawa', '香川県', [], 0),
+  islandNote('shizuoka', '静岡県', [], 1),
+  islandNote('oita', '大分県', [], 2),
+  islandNote('saga', '佐賀県', [], 0),
+  islandNote('ishikawa', '石川県', [], 1),
+]);
+
+export function touyuIslandNote(id: string): TouyuIslandNote | undefined {
+  return TOUYU_ISLAND_NOTES[id];
 }
 
 /** Work photos that read as kerosene cleaning on a phone. The circled-stain shot and the hand in peel.webp are not used. */
