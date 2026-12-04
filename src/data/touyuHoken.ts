@@ -91,11 +91,11 @@ export const TOUYU_STEPS: readonly TouyuStep[] = [
   },
   {
     name: 'ご返却',
-    text: '仕上がりを一緒に確認し、お車をお返しします。',
+    text: '仕上がりを確認し、お車をお返しします。',
   },
 ];
 
-export const TOUYU_STEP_HEADING = 'お預かりからお返しまで、工程はいくつですか？';
+export const TOUYU_STEP_HEADING = '工程目安';
 
 export const TOUYU_STEP_LEAD =
   '6工程です。所要時間は染み方で変わるため、このページには書いていません。';

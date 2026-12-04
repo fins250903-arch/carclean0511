@@ -159,7 +159,11 @@ test('JSON-LD is self-canonical in spirit and has no price or address', () => {
       assert.equal(entity.acceptedAnswer.text, visible[index].a);
     });
     const howTo = graph.find((node) => node['@type'] === 'HowTo');
+    assert.equal(howTo?.name, `${prefecture.name}で工程目安`);
     assert.equal(howTo?.description, TOUYU_STEP_LEAD);
+    assert.equal(serialized.includes('お預かりからお返しまで、工程はいくつですか？'), false);
+    assert.equal(serialized.includes('仕上がりを一緒に確認し'), false);
+    assert.equal(serialized.includes('仕上がりを確認し、お車をお返しします。'), true);
     assert.equal(String(howTo?.description).includes('等級'), false);
     const steps = howTo?.step as { position: number; text: string }[];
     assert.equal(steps.length, 6);
