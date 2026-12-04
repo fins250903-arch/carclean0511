@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { isNoindexRegionPathname } from './noindexRegions.ts';
 import {
+  TOUYU_BENEFITS,
   TOUYU_GROUPS,
   TOUYU_PREFECTURES,
   TOUYU_SHARED_FAQS,
@@ -34,6 +35,15 @@ const FORBIDDEN = [
   'priceRange',
   'offers',
 ];
+
+test('benefits stay three facts and do not mention a work space', () => {
+  assert.equal(TOUYU_BENEFITS.length, 3);
+  const text = TOUYU_BENEFITS.map((item) => `${item.title}${item.body}`).join('\n');
+  assert.equal(text.includes('作業スペース'), false);
+  assert.equal(text.includes('駐車場'), false);
+  assert.equal(text.includes('代車と入替で、ふだんの移動はそのまま'), true);
+  assert.equal(text.includes('日数'), false);
+});
 
 test('45 prefectures, without Hokkaido or Okinawa', () => {
   assert.equal(TOUYU_PREFECTURES.length, 45);
@@ -110,6 +120,8 @@ test('JSON-LD is self-canonical in spirit and has no price or address', () => {
   for (const prefecture of TOUYU_PREFECTURES) {
     const graph = buildTouyuHokenJsonLd(prefecture);
     const serialized = JSON.stringify(graph);
+    assert.equal(serialized.includes('作業スペース'), false);
+    assert.equal(serialized.includes('駐車場'), false);
     assert.equal(serialized.includes('priceRange'), false);
     assert.equal(serialized.includes('"offers"'), false);
     assert.equal(serialized.includes('GeoCoordinates'), false);
