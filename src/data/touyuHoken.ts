@@ -202,10 +202,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['iwate', 'akita', 'miyagi', 'yamagata'],
     faqs: [
       faq(
-        '八戸市や弘前市からでも、青森市と同じように預かれますか？',
-        '預かりの対象は青森県です。八戸市も弘前市も県の中なので、市が違っても範囲は同じです。受け取れる日は空きを見てご案内します。',
-      ),
-      faq(
         '雪の日にポリタンクが荷室で倒れた車も洗えますか？',
         '灯油が座席、床、荷室のどれかにかかっていれば対象です。雪の日の買い出し途中かどうかでは分けていません。灯油以外の燃料は、このページでは受けていません。',
       ),
@@ -224,10 +220,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '盛岡市、一関市、花巻市など、岩手県全域が対象です。',
     neighbors: ['aomori', 'akita', 'miyagi', 'yamagata', 'fukushima'],
     faqs: [
-      faq(
-        '一関市から盛岡市まで、灯油の染みた車を自分で運ぶ必要はありますか？',
-        'ご自身で工場まで来ていただく案内はしていません。岩手県内であれば、自社のスタッフが受け取りにうかがいます。日時は空き次第です。',
-      ),
       faq(
         '花巻市でシートの上に灯油が落ちた場合、荷室だけが対象ですか？',
         '座席も床も荷室も、灯油がかかっていればこのページの対象です。かかった場所がシートだけでも、荷室だけでも、分けてお断りしてはいません。',
@@ -248,10 +240,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['iwate', 'akita', 'yamagata', 'fukushima', 'niigata'],
     faqs: [
       faq(
-        '石巻市や大崎市は、仙台市のページとは別の預かりになりますか？',
-        '別ページには分けていません。石巻市も大崎市も宮城県なので、このページの引き取り範囲です。',
-      ),
-      faq(
         '仙台市で荷室のマットの下まで灯油が回った車は対象ですか？',
         'マットの下や床材まで染みていても、中身が灯油なら対象です。どこまで染みたかは、工場でカーペットを外したあとに確認します。',
       ),
@@ -270,10 +258,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '秋田市、横手市、大館市など、秋田県全域が対象です。',
     neighbors: ['aomori', 'iwate', 'yamagata', 'miyagi'],
     faqs: [
-      faq(
-        '横手市や大館市の山側からでも、受け取りに来てもらえますか？',
-        '秋田県の中であれば受け取りの対象です。横手市も大館市も県内です。うかがえる日時は、その週の空きを見てご連絡します。',
-      ),
       faq(
         '灯油が床に少ししか落ちていなくても、秋田県から預かれますか？',
         '量の大小では対象を分けていません。においが残る少量でも対象です。費用は状況で変わるので、電話・LINE・フォームでご相談ください。',
@@ -294,10 +278,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['akita', 'miyagi', 'fukushima', 'niigata', 'iwate'],
     faqs: [
       faq(
-        '酒田市と米沢市は、山形市と別の対応になりますか？',
-        '市ごとにページは分けていません。酒田市も米沢市も山形県なので、このページの範囲です。',
-      ),
-      faq(
         '米沢市で後部座席の下まで灯油が落ちた場合も洗えますか？',
         '後部座席の下も、灯油が届いていれば対象です。荷室だけに限りません。座席、床、荷室のどこにかかっていても対象です。',
       ),
@@ -316,10 +296,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '福島市、郡山市、いわき市など、福島県全域が対象です。',
     neighbors: ['miyagi', 'yamagata', 'niigata', 'tochigi', 'ibaraki', 'gunma'],
     faqs: [
-      faq(
-        'いわき市と郡山市は、福島市の預かりと分かれますか？',
-        '分かれていません。いわき市も郡山市も福島県です。このページ一つで県内を受けます。',
-      ),
       faq(
         '福島市で助手席の床だけに灯油が落ちた車は、荷室のメニューですか？',
         '助手席の床も対象です。荷室専用のメニューにはしていません。灯油が座席か床か荷室にあれば、このページの洗浄です。',
@@ -340,10 +316,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['tochigi', 'chiba', 'saitama', 'fukushima', 'gunma'],
     faqs: [
       faq(
-        'つくば市や日立市は、水戸市まで車を持っていく必要がありますか？',
-        '水戸市へ持ち込んでいただく手順にはしていません。つくば市も日立市も茨城県なので、スタッフが受け取りにうかがいます。',
-      ),
-      faq(
         '日立市で荷室のすき間に灯油が流れた場合も見てもらえますか？',
         'すき間へ流れていても、灯油であれば対象です。表面を拭いたあとににおいが残る場合も対象です。染みの深さは工場でカーペットを外して見ます。',
       ),
@@ -362,10 +334,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '宇都宮市、小山市、那須塩原市など、栃木県全域が対象です。',
     neighbors: ['ibaraki', 'gunma', 'saitama', 'fukushima', 'niigata'],
     faqs: [
-      faq(
-        '那須塩原市から小山まで、距離が離れていても同じ預かりですか？',
-        '同じ栃木県の預かりです。那須塩原市と小山市を別の地域としては分けていません。費用は距離ではなく染み方で変わり、電話・LINE・フォームでご相談ください。',
-      ),
       faq(
         '宇都宮市で運転席の床マットだけが灯油くさいときは対象ですか？',
         '運転席の床マットでも、原因が灯油なら対象です。荷室に限ったページではありません。マットの下まで染みていないかは、預かったあとに確認します。',
@@ -386,10 +354,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['tochigi', 'saitama', 'nagano', 'niigata', 'fukushima'],
     faqs: [
       faq(
-        '太田市と高崎市は、前橋市の預かりに含まれますか？',
-        '含まれます。太田市も高崎市も群馬県です。市が違っても、このページの引き取り範囲は県です。',
-      ),
-      faq(
         '高崎市でシートベルトの根元まで灯油が垂れた場合も洗えますか？',
         'シートベルトの根元も、灯油がかかっていれば見てほしい箇所として受けます。外せる内装は工場で外し、届いている範囲を確認してから洗います。',
       ),
@@ -408,10 +372,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: 'さいたま市、川口市、川越市など、埼玉県全域が対象です。',
     neighbors: ['gunma', 'tochigi', 'ibaraki', 'chiba', 'tokyo', 'nagano'],
     faqs: [
-      faq(
-        '川口市や川越市は、さいたま市の預かりと別ですか？',
-        '別ではありません。川口市も川越市も埼玉県なので、このページの範囲です。',
-      ),
       faq(
         'さいたま市でチャイルドシートの下に灯油が落ちた車は対象ですか？',
         'チャイルドシートの下でも、こぼれたものが灯油なら対象です。洗い方は工場で決めます。',
@@ -432,10 +392,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['ibaraki', 'saitama', 'tokyo', 'kanagawa'],
     faqs: [
       faq(
-        '船橋市と柏市は、千葉市まで持ち込むページですか？',
-        '持ち込みを指定してはいません。船橋市も柏市も千葉県なので、スタッフが受け取りにうかがう範囲です。',
-      ),
-      faq(
         '柏市でラゲッジの床下収納に灯油が入った場合も見られますか？',
         '床下収納に流れ込んでいても、灯油なら対象です。どこまで外すかは工場で判断します。',
       ),
@@ -454,10 +410,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '新宿区、八王子市、町田市など、東京都全域が対象です。',
     neighbors: ['saitama', 'chiba', 'kanagawa', 'yamanashi'],
     faqs: [
-      faq(
-        '八王子市や町田市は、23区と別の預かりですか？',
-        '別にしていません。八王子市も町田市も東京都です。区部の新宿区と同じく、このページの範囲です。',
-      ),
       faq(
         '新宿区で助手席に灯油の缶を置いたまま染みた場合も対象ですか？',
         '助手席に置いた缶から染みていても、中身が灯油なら対象です。荷室だけでないことを、このページでは最初に伝えています。',
@@ -478,10 +430,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['tokyo', 'chiba', 'saitama', 'yamanashi', 'shizuoka'],
     faqs: [
       faq(
-        '川崎市と相模原市は、横浜市の預かりに入りますか？',
-        '入ります。どちらも神奈川県です。横浜市だけのページにはしていません。',
-      ),
-      faq(
         '相模原市でセカンドシートの合わせ目に灯油が入ったときは？',
         '合わせ目に入っていても対象です。奥まで洗えるかは、預かったあとに内装を外して見ます。',
       ),
@@ -500,10 +448,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '新潟市、長岡市、上越市など、新潟県全域が対象です。',
     neighbors: ['yamagata', 'fukushima', 'gunma', 'nagano', 'toyama'],
     faqs: [
-      faq(
-        '上越市や長岡市は、新潟市まで自分で行く必要がありますか？',
-        '新潟市への持ち込みはお願いしていません。上越市も長岡市も新潟県なので、スタッフが受け取りにうかがいます。',
-      ),
       faq(
         '新潟市でスタッドレスへ履き替える日に、灯油も一緒にこぼした場合は？',
         '履き替えの日かどうかは条件にしていません。こぼれたものが灯油で、座席か床か荷室が汚れていれば対象です。',
@@ -524,10 +468,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['niigata', 'nagano', 'gifu', 'ishikawa', 'fukui'],
     faqs: [
       faq(
-        '魚津市と高岡市は、富山市と別の案内ですか？',
-        '別の案内にはしていません。魚津市も高岡市も富山県なので、このページで受けます。',
-      ),
-      faq(
         '高岡市で荷室の板の継ぎ目に灯油が染みた車は洗えますか？',
         '継ぎ目に染みていても対象です。板を外せるかは車によって違います。外す範囲は、預かった工場で見てから決めます。',
       ),
@@ -546,10 +486,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '金沢市、白山市、小松市など、石川県全域が対象です。',
     neighbors: ['toyama', 'fukui', 'gifu', 'nagano'],
     faqs: [
-      faq(
-        '白山市や小松市から、金沢市の店へ持ち込む形ですか？',
-        '持ち込み指定ではありません。白山市も小松市も石川県なので、受け取りにうかがう範囲です。',
-      ),
       faq(
         '小松市で後部の折りたたみシートに灯油がかかった場合は？',
         '折りたたみシートも座席です。灯油がかかっていれば対象に入ります。荷室の床とつながって染みていても対象です。',
@@ -570,10 +506,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['ishikawa', 'gifu', 'shiga', 'kyoto', 'toyama'],
     faqs: [
       faq(
-        '敦賀市と鯖江市は、福井市と範囲が違いますか？',
-        '範囲は同じ福井県です。敦賀市も鯖江市も、このページでお預かりします。',
-      ),
-      faq(
         '鯖江市で運転のあとにはじめて灯油臭に気づいた車も対象ですか？',
         '気づいたタイミングがあとからでも、灯油が座席か床か荷室に残っていれば対象です。走りながら落ちた場合と、駐車中に落ちた場合を、このページでは分けていません。',
       ),
@@ -592,10 +524,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '甲府市、富士吉田市、甲斐市など、山梨県全域が対象です。',
     neighbors: ['tokyo', 'kanagawa', 'shizuoka', 'nagano', 'saitama'],
     faqs: [
-      faq(
-        '富士吉田市や甲斐市は、甲府市へ運ぶ必要はありますか？',
-        '甲府市への持ち込みは必要ありません。富士吉田市も甲斐市も山梨県なので、受け取りにうかがいます。',
-      ),
       faq(
         '甲府市でスキーへ行く荷物と一緒に灯油がこぼれた場合は？',
         '同行の荷物の種類では判断しません。灯油が車の座席、床、荷室にかかっていれば対象です。',
@@ -616,10 +544,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['niigata', 'gunma', 'yamanashi', 'gifu', 'aichi', 'toyama'],
     faqs: [
       faq(
-        '松本市と上田市は、長野市の預かりに含まれますか？',
-        '含まれます。松本市も上田市も長野県です。市をまたいでも、このページの範囲は県です。',
-      ),
-      faq(
         '上田市で荷室のスペアタイヤ入れに灯油が落ちたときは？',
         'スペアタイヤの収納に落ちていても、灯油なら対象です。洗いは工場で行います。',
       ),
@@ -638,10 +562,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '岐阜市、大垣市、高山市など、岐阜県全域が対象です。',
     neighbors: ['nagano', 'toyama', 'ishikawa', 'fukui', 'aichi', 'mie'],
     faqs: [
-      faq(
-        '高山市は、岐阜市や大垣市と預かりが分かれますか？',
-        '分かれていません。高山市も岐阜県です。岐阜市・大垣市と同じページで受けます。',
-      ),
       faq(
         '大垣市で軽自動車の荷室いっぱいまで灯油が広がった場合は？',
         '軽自動車の荷室でも対象です。広がった広さでページを分けてはいません。費用は状況で変わるので、電話・LINE・フォームでご相談ください。',
@@ -662,10 +582,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['kanagawa', 'yamanashi', 'nagano', 'aichi'],
     faqs: [
       faq(
-        '浜松市と富士市は、静岡市まで車を出すページですか？',
-        '静岡市への持ち込みページではありません。浜松市も富士市も静岡県なので、受け取りにうかがいます。',
-      ),
-      faq(
         '富士市で冬以外に灯油がこぼれた車も、このページでよいですか？',
         '季節では限定していません。冬でなくても、灯油が座席・床・荷室にあれば対象です。',
       ),
@@ -684,10 +600,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '名古屋市、豊田市、岡崎市など、愛知県全域が対象です。',
     neighbors: ['gifu', 'shizuoka', 'mie', 'nagano'],
     faqs: [
-      faq(
-        '豊田市と岡崎市は、名古屋市の預かりに入りますか？',
-        '入ります。豊田市も岡崎市も愛知県です。名古屋市だけの範囲にはしていません。',
-      ),
       faq(
         '岡崎市でミニバンの3列目の下まで灯油が回った場合は？',
         '3列目の下も座席と床の範囲です。灯油が届いていれば対象です。',
@@ -708,10 +620,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['aichi', 'gifu', 'shiga', 'kyoto', 'nara', 'wakayama'],
     faqs: [
       faq(
-        '四日市市と伊勢市は、津市と別ページですか？',
-        '別ページではありません。四日市市も伊勢市も三重県なので、このページの預かりです。',
-      ),
-      faq(
         '伊勢市で漁や仕事の道具と一緒に灯油がこぼれた車は対象ですか？',
         '一緒に積んでいた道具の種類では判断しません。車の座席、床、荷室に灯油がかかっていれば対象です。',
       ),
@@ -730,10 +638,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '大津市、草津市、彦根市など、滋賀県全域が対象です。',
     neighbors: ['fukui', 'gifu', 'mie', 'kyoto'],
     faqs: [
-      faq(
-        '草津市や彦根市は、大津市の預かりと同じですか？',
-        '同じ滋賀県の預かりです。草津市も彦根市も、このページの範囲に入ります。',
-      ),
       faq(
         '彦根市で助手席と荷室の両方に灯油が飛んだ場合は？',
         '両方とも対象です。座席だけのメニュー、荷室だけのメニューには分けていません。',
@@ -754,10 +658,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['fukui', 'shiga', 'mie', 'nara', 'osaka', 'hyogo'],
     faqs: [
       faq(
-        '宇治市と福知山市は、京都市まで自分で行く必要がありますか？',
-        '京都市への持ち込みは案内していません。宇治市も福知山市も京都府なので、スタッフが受け取りにうかがいます。',
-      ),
-      faq(
         '京都市で町家の前に停めた車の荷室に灯油がこぼれた場合は？',
         '停めていた場所の種類では対象を決めていません。荷室に灯油がかかった車であれば、このページの洗浄です。',
       ),
@@ -776,10 +676,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '大阪市、堺市、東大阪市など、大阪府全域が対象です。',
     neighbors: ['kyoto', 'hyogo', 'nara', 'wakayama', 'shiga'],
     faqs: [
-      faq(
-        '堺市と東大阪市は、大阪市の預かりに含まれますか？',
-        '含まれます。堺市も東大阪市も大阪府です。大阪市だけを範囲にしたページではありません。',
-      ),
       faq(
         '東大阪市で軽ワゴンの荷室に灯油が広がった場合、座席は見なくてもよいですか？',
         '荷室が主な染みでも、においが座席に移っていれば座席も洗います。どこまでかは工場で確認します。灯油であることが対象の条件です。',
@@ -800,10 +696,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['kyoto', 'osaka', 'okayama', 'tottori', 'nara'],
     faqs: [
       faq(
-        '姫路市と尼崎市は、神戸市と別の預かりですか？',
-        '別ではありません。姫路市も尼崎市も兵庫県なので、このページの範囲です。',
-      ),
-      faq(
         '尼崎市でフロントシートのレール付近まで灯油が流れたときは？',
         'レール付近も床の一部として見ます。灯油が流れていれば対象です。金属のレールを外す必要があるかは、工場で確認します。',
       ),
@@ -822,10 +714,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '奈良市、橿原市、生駒市など、奈良県全域が対象です。',
     neighbors: ['kyoto', 'osaka', 'mie', 'wakayama', 'shiga'],
     faqs: [
-      faq(
-        '橿原市と生駒市は、奈良市まで持っていく必要はありますか？',
-        '奈良市への持ち込みは必要ありません。橿原市も生駒市も奈良県なので、受け取りにうかがいます。',
-      ),
       faq(
         '生駒市で後ろ向きシートの裏に灯油が飛び散った場合は？',
         'シートの裏も対象です。表側だけがきれいでも、裏に灯油が残っていれば洗います。',
@@ -846,10 +734,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['osaka', 'nara', 'mie', 'kyoto', 'hyogo'],
     faqs: [
       faq(
-        '田辺市と橋本市は、和歌山市の預かりと同じ範囲ですか？',
-        '同じ和歌山県の範囲です。田辺市も橋本市も、このページでお預かりします。',
-      ),
-      faq(
         '橋本市で冬ではなく、作業用の灯油が荷室に漏れた場合は？',
         '家庭の暖房か作業用かでは分けていません。液体が灯油で、車の座席・床・荷室が汚れていれば対象です。',
       ),
@@ -868,10 +752,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '鳥取市、米子市、倉吉市など、鳥取県全域が対象です。',
     neighbors: ['hyogo', 'okayama', 'shimane', 'hiroshima'],
     faqs: [
-      faq(
-        '米子市と倉吉市は、鳥取市と別の対応ですか？',
-        '別対応にはしていません。米子市も倉吉市も鳥取県なので、このページの預かりです。',
-      ),
       faq(
         '倉吉市で助手席の足元だけ灯油くさい車は、荷室が乾いていれば対象外ですか？',
         '荷室が乾いていても、足元のにおいの原因が灯油なら対象です。荷室と座席の両方が汚れている必要はありません。',
@@ -892,10 +772,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['tottori', 'hiroshima', 'yamaguchi', 'okayama'],
     faqs: [
       faq(
-        '出雲市と浜田市は、松江市の預かりに入りますか？',
-        '入ります。出雲市も浜田市も島根県です。松江市だけのページにはしていません。',
-      ),
-      faq(
         '浜田市で荷室の排水口まわりに灯油が集まった場合は？',
         '排水口のまわりも荷室の一部です。灯油が集まっていれば対象です。ゴムや穴の奥は、工場で床を外して確認します。',
       ),
@@ -914,10 +790,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '岡山市、倉敷市、津山市など、岡山県全域が対象です。',
     neighbors: ['hyogo', 'tottori', 'hiroshima', 'kagawa', 'shimane'],
     faqs: [
-      faq(
-        '倉敷市と津山市は、岡山市まで運ぶページですか？',
-        '岡山市への持ち込みを指定してはいません。倉敷市も津山市も岡山県なので、受け取りにうかがう範囲です。',
-      ),
       faq(
         '津山市で寒さの厳しい日に灯油がこぼれた車と、岡山市の車で工程は違いますか？',
         '工程は同じ6段階です。寒さで分けてはいません。違うのは、染みの深さを見たあとの洗い方の強さで、それは工場で決めます。',
@@ -938,10 +810,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['okayama', 'shimane', 'yamaguchi', 'tottori', 'ehime'],
     faqs: [
       faq(
-        '福山市と呉市は、広島市の預かりと同じですか？',
-        '同じ広島県の預かりです。福山市も呉市も、このページの範囲です。',
-      ),
-      faq(
         '呉市で荷室のサイドポケットに灯油が残っている場合は？',
         'サイドポケットに残っていても対象です。ポケットを外せるかは車によります。外した方がよいかは、工場で見てから伝えます。',
       ),
@@ -960,10 +828,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '山口市、下関市、宇部市など、山口県全域が対象です。',
     neighbors: ['shimane', 'hiroshima', 'fukuoka', 'ehime'],
     faqs: [
-      faq(
-        '下関や宇部からも預かれますか？',
-        'はい。山口県全体が範囲です。下関市も宇部市も山口市も、市が違っても受け取りにうかがいます。',
-      ),
       faq(
         'シートの表面が乾いていても、灯油のにおいが残っていれば対象ですか？',
         'はい。においの元が灯油なら対象です。乾いたあとに床の下へ移っていることがあるため、カーペットは工場で外して見ます。',
@@ -984,10 +848,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['kagawa', 'ehime', 'kochi', 'hyogo', 'okayama'],
     faqs: [
       faq(
-        '鳴門市と阿南市は、徳島市まで持ち込む形ですか？',
-        '徳島市への持ち込みは案内していません。鳴門市も阿南市も徳島県なので、受け取りにうかがいます。',
-      ),
-      faq(
         '阿南市で冬の暖房ではなく、作業の灯油がこぼれた車は対象ですか？',
         '用途が暖房か作業かでは分けません。灯油が車の座席、床、荷室にかかっていれば、このページの対象です。',
       ),
@@ -1006,10 +866,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '高松市、丸亀市、坂出市など、香川県全域が対象です。',
     neighbors: ['tokushima', 'ehime', 'okayama', 'kochi'],
     faqs: [
-      faq(
-        '丸亀市と坂出市は、高松市の預かりに含まれますか？',
-        '含まれます。丸亀市も坂出市も香川県です。高松市だけに限定してはいません。',
-      ),
       faq(
         '坂出市で荷室が小さく、灯油がすぐ座席側へ流れた場合は？',
         '荷室から座席へ流れていても対象です。流れた先がシートなら、シートも洗います。',
@@ -1030,10 +886,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['kagawa', 'tokushima', 'kochi', 'hiroshima', 'oita'],
     faqs: [
       faq(
-        '今治市と新居浜市は、松山市と別の預かりですか？',
-        '別の預かりにはしていません。今治市も新居浜市も愛媛県なので、このページの範囲です。',
-      ),
-      faq(
         '新居浜市で工場勤めの荷物と灯油が同じ荷室で漏れた場合は？',
         '他の荷物と一緒でも、灯油が車内にかかっていれば対象です。道具そのものの清掃は、このページの範囲ではありません。',
       ),
@@ -1052,10 +904,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '高知市、南国市、四万十市など、高知県全域が対象です。',
     neighbors: ['ehime', 'tokushima', 'kagawa', 'oita'],
     faqs: [
-      faq(
-        '南国市と四万十市は、高知市まで行く必要はありますか？',
-        '高知市への持ち込みは必要ありません。南国市も四万十市も高知県なので、スタッフが受け取りにうかがいます。',
-      ),
       faq(
         '四万十市で年に数回しか灯油を積まない車でも頼めますか？',
         '積む回数では判断しません。一度でも灯油が座席、床、荷室にかかっていれば、このページの対象です。',
@@ -1076,10 +924,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['saga', 'oita', 'kumamoto', 'yamaguchi', 'nagasaki'],
     faqs: [
       faq(
-        '北九州市と久留米市は、福岡市の預かりに入りますか？',
-        '入ります。北九州市も久留米市も福岡県です。福岡市だけの範囲ではありません。',
-      ),
-      faq(
         '久留米市でワンボックスの荷室いっぱいに灯油が染みた場合は？',
         'ワンボックスの広い荷室でも対象です。広さでお断りしてはいません。費用は状況で変わるので、電話・LINE・フォームでご相談ください。',
       ),
@@ -1098,10 +942,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '佐賀市、唐津市、鳥栖市など、佐賀県全域が対象です。',
     neighbors: ['fukuoka', 'nagasaki', 'kumamoto', 'oita'],
     faqs: [
-      faq(
-        '唐津市と鳥栖市は、佐賀市と別ページですか？',
-        '別ページにはしていません。唐津市も鳥栖市も佐賀県なので、このページで受けます。',
-      ),
       faq(
         '鳥栖市で荷室の段ボールの下だけ灯油で湿っていた場合は？',
         '段ボールの下だけでも、車の床に灯油が届いていれば対象です。',
@@ -1122,10 +962,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['saga', 'fukuoka', 'kumamoto', 'kagoshima'],
     faqs: [
       faq(
-        '佐世保市と諫早市は、長崎市の預かりに含まれますか？',
-        '含まれます。佐世保市も諫早市も長崎県です。長崎市だけを対象にはしていません。',
-      ),
-      faq(
         '諫早市で坂道を下ったあとに荷室の灯油が前の席へ流れた場合は？',
         '流れた先の席も対象です。坂で動いたこと自体は条件にしていません。灯油が座席と荷室のどちらに残っていても対象です。',
       ),
@@ -1144,10 +980,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '熊本市、八代市、合志市など、熊本県全域が対象です。',
     neighbors: ['fukuoka', 'oita', 'miyazaki', 'kagoshima', 'saga', 'nagasaki'],
     faqs: [
-      faq(
-        '八代市と合志市は、熊本市まで車を出す必要はありますか？',
-        '熊本市への持ち込みは必要ありません。八代市も合志市も熊本県なので、受け取りにうかがいます。',
-      ),
       faq(
         '合志市で床は乾いた色なのに、翌日も灯油のにおいがする車は？',
         '色が薄くても、においの原因が灯油なら対象です。乾いたように見えて、下のフェルトが湿っていることがあります。確認は工場で床を外して行います。',
@@ -1168,10 +1000,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['fukuoka', 'kumamoto', 'miyazaki', 'ehime', 'saga'],
     faqs: [
       faq(
-        '別府市と中津市は、大分市の預かりと同じですか？',
-        '同じ大分県の預かりです。別府市も中津市も、このページの範囲です。',
-      ),
-      faq(
         '別府市で旅行の荷物の下に灯油が染みて帰ってきた車は対象ですか？',
         '旅行中かどうかは条件にしていません。帰ったあとの車でも、座席・床・荷室に灯油が残っていれば対象です。',
       ),
@@ -1191,10 +1019,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     neighbors: ['oita', 'kumamoto', 'kagoshima', 'fukuoka'],
     faqs: [
       faq(
-        '都城市と延岡市は、宮崎市まで持っていくページですか？',
-        '宮崎市への持ち込みページではありません。都城市も延岡市も宮崎県なので、受け取りにうかがいます。',
-      ),
-      faq(
         '延岡市で夏に近い時期へ灯油がこぼれた車も洗えますか？',
         '時期では限定していません。暖かい季節でも、灯油が座席、床、荷室にあればこのページの対象です。',
       ),
@@ -1213,10 +1037,6 @@ export const TOUYU_PREFECTURES: readonly TouyuPrefecture[] = [
     pickup: '鹿児島市、霧島市、鹿屋市など、鹿児島県全域が対象です。',
     neighbors: ['kumamoto', 'miyazaki', 'oita', 'nagasaki'],
     faqs: [
-      faq(
-        '霧島市と鹿屋市は、鹿児島市の預かりに入りますか？',
-        '入ります。霧島市も鹿屋市も鹿児島県です。鹿児島市だけに限ったページではありません。',
-      ),
       faq(
         '鹿屋市で荷室の灯油と、シートに付いた別の汚れが両方ある場合は？',
         'このページで洗うのは灯油がかかった座席、床、荷室です。灯油と関係のない汚れだけを目的にした清掃は、通常の車内清掃のページへご相談ください。',

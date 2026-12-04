@@ -106,7 +106,7 @@ test('titles, headings, descriptions, leads, and pickup lines differ by prefectu
   }
 });
 
-test('each page links 4 to 6 real neighbors and has two local FAQs', () => {
+test('each page links 4 to 6 real neighbors and has one local FAQ', () => {
   const questions = new Set<string>();
   const answers = new Set<string>();
   for (const prefecture of TOUYU_PREFECTURES) {
@@ -114,7 +114,9 @@ test('each page links 4 to 6 real neighbors and has two local FAQs', () => {
     assert.equal(prefecture.neighbors.includes(prefecture.id), false);
     const neighbors = touyuNeighbors(prefecture);
     assert.equal(neighbors.length, prefecture.neighbors.length);
-    assert.equal(prefecture.faqs.length, 2);
+    assert.equal(prefecture.faqs.length, 1);
+    assert.equal(prefecture.faqs.some((item) => item.q.includes('預かりに含まれ')), false, prefecture.id);
+    assert.equal(prefecture.faqs.some((item) => item.q.includes('預かりに入り')), false, prefecture.id);
     for (const item of prefecture.faqs) {
       assert.equal(questions.has(item.q), false, item.q);
       assert.equal(answers.has(item.a), false, prefecture.id);
@@ -123,7 +125,7 @@ test('each page links 4 to 6 real neighbors and has two local FAQs', () => {
     }
     const visible = touyuFaqsFor(prefecture);
     const island = touyuIslandNote(prefecture.id);
-    assert.equal(visible.length, TOUYU_SHARED_FAQS.length + 2 + (island ? 1 : 0));
+    assert.equal(visible.length, TOUYU_SHARED_FAQS.length + prefecture.faqs.length + (island ? 1 : 0));
     assert.equal(new Set(visible.map((item) => item.q)).size, visible.length);
   }
 });
@@ -141,6 +143,8 @@ test('JSON-LD is self-canonical in spirit and has no price or address', () => {
     assert.equal(serialized.includes('保険会社に見せる見積書や写真は用意できますか？'), false);
     assert.equal(serialized.includes('どこを確認すればよいですか？'), false);
     assert.equal(serialized.includes('作業時間はどれくらいですか？'), false);
+    assert.equal(serialized.includes('預かりに含まれますか'), false);
+    assert.equal(serialized.includes('堺市と東大阪市は、大阪市の預かりに含まれますか？'), false);
     assert.equal(serialized.includes('時間の目安はこのページには載せていません'), false);
     assert.equal(serialized.includes('写真を送'), false);
     assert.equal(serialized.includes('写真で'), false);
