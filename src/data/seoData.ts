@@ -190,6 +190,21 @@ export const serviceData: ServiceItem[] = [
         name: "洗浄1席",
         price: 18000,
         description: "運転席や助手席のみなど、特定の座席に付着した嘔吐・灯油・シミ等の緊急トラブルを専門機材で集中洗浄します。"
+    },
+    {
+        name: "軽自動車 ウンチ・嘔吐 洗浄",
+        price: CAR_PRICING.lightUnchiOutoWash,
+        description: "軽自動車・軽SUV（4人乗り以下）の基本料金に、ウンチ・嘔吐の追加洗浄を含めた料金です。"
+    },
+    {
+        name: "普通車 ウンチ・嘔吐 洗浄",
+        price: CAR_PRICING.regularUnchiOutoWash,
+        description: "普通車（3・5ナンバー / 5人乗り以下）の基本料金に、ウンチ・嘔吐の追加洗浄を含めた料金です。"
+    },
+    {
+        name: "大型車・SUV・ミニバン ウンチ・嘔吐 洗浄",
+        price: CAR_PRICING.largeUnchiOutoWash,
+        description: "大型車・SUV・ミニバン（6人乗り以上）の基本料金に、ウンチ・嘔吐の追加洗浄を含めた料金です。"
     }
 ];
 

@@ -1,11 +1,18 @@
 /**
  * Published car prices. The on-page table in Pricing.astro is the source.
- * Deodorize-set prices (26,000 / 32,000 / 42,000 / 23,000 / 27,000) are not offered.
+ * *UnchiOutoWash is the whole-car price that includes ウンチ・嘔吐 追加洗浄.
+ * It is not a 消臭セット.
  */
 export const CAR_PRICING = {
   lightBasic: 24_000,
   regularBasic: 29_000,
   largeBasic: 38_000,
+  /** 軽自動車・軽SUVの基本料金＋ウンチ・嘔吐 追加洗浄 */
+  lightUnchiOutoWash: 26_000,
+  /** 普通車の基本料金＋ウンチ・嘔吐 追加洗浄 */
+  regularUnchiOutoWash: 32_000,
+  /** 大型車・SUV・ミニバンの基本料金＋ウンチ・嘔吐 追加洗浄 */
+  largeUnchiOutoWash: 42_000,
   seatSingleBasic: 18_000,
   rearSeatBasic: 22_000,
   kerosenePerSeat: 30_000,
