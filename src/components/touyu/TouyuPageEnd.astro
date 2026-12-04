@@ -4,11 +4,13 @@ import FloatingCTA from '../sections/FloatingCTA';
 import SiteFooter from '../SiteFooter.astro';
 import TouyuButtons from './TouyuButtons.astro';
 import {
-  TOUYU_BENEFITS,
   TOUYU_FOOTER_NOTE,
   TOUYU_FORM_LEAD,
   TOUYU_FORM_PLACEHOLDERS,
 } from '../../data/touyuHoken';
+
+/** Footer block only. The first-view benefit cards stay on TOUYU_BENEFITS. */
+const CONSULT_POINTS = ['においの強さ', '灯油こぼしの量', '当方で対応申請します'] as const;
 
 interface Props {
   regionName: string;
@@ -21,11 +23,11 @@ const { regionName, areaLabel, pagePath } = Astro.props;
 
 <section class="bg-blue-900 px-4 py-10 text-white" data-cta-section="footer_benefit">
   <div class="mx-auto max-w-3xl text-center">
-    <h2 class="text-2xl font-black leading-snug md:text-3xl">費用は状況で変わります</h2>
+    <h2 class="text-2xl font-black leading-snug md:text-3xl">ご相談受付中</h2>
     <p class="mt-3 text-base font-bold text-amber-200">電話・LINE・フォームでご相談ください。</p>
     <ul class="mt-4 space-y-2 text-base font-bold text-blue-50">
-      {TOUYU_BENEFITS.map((item) => (
-        <li>{item.title}</li>
+      {CONSULT_POINTS.map((point) => (
+        <li>{point}</li>
       ))}
     </ul>
     <div class="mx-auto mt-6 hidden max-w-xl md:block">

@@ -249,6 +249,12 @@ test('kerosene page templates do not ask visitors to send a photo', () => {
     assert.equal(source.includes('写真を送'), false, name);
     assert.equal(source.includes('写真で'), false, name);
   }
+  const pageEnd = readFileSync(new URL('TouyuPageEnd.astro', root), 'utf8');
+  for (const line of ['ご相談受付中', '電話・LINE・フォームでご相談ください。', 'においの強さ', '灯油こぼしの量', '当方で対応申請します']) {
+    assert.equal(pageEnd.includes(line), true, line);
+  }
+  assert.equal(pageEnd.includes('費用は状況で変わります'), false);
+  assert.equal(pageEnd.includes('代車と入替'), false);
   const shared = TOUYU_SHARED_FAQS.map((item) => `${item.q}\n${item.a}`).join('\n');
   assert.equal(shared.includes('写真を送'), false);
   assert.equal(shared.includes('写真で'), false);
