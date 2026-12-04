@@ -12,8 +12,6 @@ import {
   DIRECT_QUESTION,
   DOCS_ANSWER,
   DOCS_QUESTION,
-  INSURANCE_ONLY_ANSWER,
-  INSURANCE_ONLY_QUESTION,
   JUDGMENT_ANSWER,
   JUDGMENT_QUESTION,
   TOUYU_BENEFITS,
@@ -96,8 +94,6 @@ const island = touyuIslandNote(prefecture.id);
   <div class="mx-auto max-w-3xl">
     <h2 class="text-2xl font-black leading-snug text-blue-900 md:text-3xl">{DIRECT_QUESTION}</h2>
     <p class="answer-lead mt-3 text-base font-bold leading-relaxed text-gray-800">{DIRECT_ANSWER}</p>
-    <h2 class="mt-8 text-2xl font-black leading-snug text-blue-900">{INSURANCE_ONLY_QUESTION}</h2>
-    <p class="mt-3 rounded-2xl bg-amber-50 px-4 py-3 text-base font-bold leading-relaxed text-gray-900">{INSURANCE_ONLY_ANSWER}</p>
     <p class="mt-4 text-base leading-relaxed text-gray-700">{prefecture.lead}</p>
     <p class="mt-3 text-base leading-relaxed text-gray-800">{CUSTODY_SENTENCE}</p>
     <p class="mt-3 text-base leading-relaxed text-gray-800">{prefecture.pickup}</p>

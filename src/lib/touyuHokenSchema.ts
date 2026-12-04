@@ -1,6 +1,5 @@
 import {
   CUSTODY_SENTENCE,
-  INSURANCE_ONLY_ANSWER,
   TOUYU_HOKEN_HUB_PATH,
   TOUYU_STEPS,
   TOUYU_STEP_HEADING,
@@ -81,7 +80,7 @@ export function buildTouyuHokenJsonLd(prefecture: TouyuPrefecture): Record<strin
       '@id': `${url}#service`,
       name: `${prefecture.name}で車両保険を使う灯油こぼし洗浄`,
       serviceType: '車両保険を使う車内・荷室の灯油こぼし洗浄',
-      description: `${prefecture.description} ${CUSTODY_SENTENCE} ${INSURANCE_ONLY_ANSWER}`,
+      description: `${prefecture.description} ${CUSTODY_SENTENCE}`,
       url,
       areaServed: {
         '@type': 'AdministrativeArea',
@@ -152,7 +151,7 @@ export function buildTouyuHokenHubJsonLd(): Record<string, unknown>[] {
       url,
       name: '車両保険を使って洗う灯油こぼし｜車内清掃「特急便」',
       description:
-        '北海道と沖縄を除く45都府県で、車両保険を使って座席や荷室の灯油を工場で洗います。車両保険が使えない場合は、費用が高額になるためお預かりしません。費用は状況で変わるので、電話・LINE・フォームでご相談ください。',
+        '北海道と沖縄を除く45都府県で、車両保険を使って座席や荷室の灯油を工場で洗います。費用は状況で変わるので、電話・LINE・フォームでご相談ください。',
       inLanguage: 'ja-JP',
       breadcrumb: { '@id': `${url}#breadcrumb` },
     },

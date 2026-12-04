@@ -86,8 +86,11 @@ test('titles, headings, descriptions, leads, and pickup lines differ by prefectu
     assert.equal(/[市区町村]/.test(prefecture.description), false, prefecture.id);
     assert.equal(prefecture.title.includes('車両保険'), true, prefecture.id);
     assert.equal(prefecture.pickup.includes('全域'), true, prefecture.id);
-    assert.equal(prefecture.description.includes('お預かりしません'), true, prefecture.id);
-    assert.equal(prefecture.lead.includes('車両保険'), true, prefecture.id);
+    assert.equal(prefecture.description.includes('お預かりしません'), false, prefecture.id);
+    assert.equal(prefecture.h1.includes('車両保険を使って'), true, prefecture.id);
+    assert.equal(prefecture.lead.includes('ご依頼に限り'), false, prefecture.id);
+    assert.equal(prefecture.lead.includes('ご依頼だけ'), false, prefecture.id);
+    assert.equal(prefecture.lead.includes('お預かりしません'), false, prefecture.id);
     assert.equal(prefecture.cities.length, 3);
     for (const city of prefecture.cities) {
       assert.equal(prefecture.lead.includes(city), true, `${prefecture.id} lead ${city}`);
@@ -143,6 +146,10 @@ test('JSON-LD is self-canonical in spirit and has no price or address', () => {
     assert.equal(serialized.includes('保険会社に見せる見積書や写真は用意できますか？'), false);
     assert.equal(serialized.includes('どこを確認すればよいですか？'), false);
     assert.equal(serialized.includes('作業時間はどれくらいですか？'), false);
+    assert.equal(serialized.includes('補償が認められることはお約束できません'), false);
+    assert.equal(serialized.includes('車両保険が使えない場合も、お預かりできますか'), false);
+    assert.equal(serialized.includes('お預かりしません'), false);
+    assert.equal(serialized.includes('所要時間は染み方で変わるため、このページには書いていません'), false);
     assert.equal(serialized.includes('預かりに含まれますか'), false);
     assert.equal(serialized.includes('堺市と東大阪市は、大阪市の預かりに含まれますか？'), false);
     assert.equal(serialized.includes('時間の目安はこのページには載せていません'), false);
@@ -250,9 +257,10 @@ test('kerosene page templates do not ask visitors to send a photo', () => {
     assert.equal(source.includes('写真で'), false, name);
   }
   const pageEnd = readFileSync(new URL('TouyuPageEnd.astro', root), 'utf8');
-  for (const line of ['ご相談受付中', '電話・LINE・フォームでご相談ください。', 'においの強さ', '灯油こぼしの量', '当方で対応申請します']) {
+  for (const line of ['ご相談受付中', '電話・LINE・フォームでご相談ください。', 'においの強さ', '灯油こぼしの量', '保険申請対応します']) {
     assert.equal(pageEnd.includes(line), true, line);
   }
+  assert.equal(pageEnd.includes('当方で対応申請します'), false);
   assert.equal(pageEnd.includes('費用は状況で変わります'), false);
   assert.equal(pageEnd.includes('代車と入替'), false);
   const shared = TOUYU_SHARED_FAQS.map((item) => `${item.q}\n${item.a}`).join('\n');
