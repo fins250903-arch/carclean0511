@@ -17,7 +17,7 @@ const ready: ReserveDraft = {
   doors: 'OK',
   parking: 'NO',
   purposes: ['お見積り', 'ご依頼希望'],
-  requests: '作業できる曜日\n・写真はあとで送ります',
+  requests: '作業できる曜日\n・午前中を希望',
 };
 
 test('a normal request keeps every site check inside the LINE limit', () => {

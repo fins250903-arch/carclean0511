@@ -16,7 +16,6 @@ export const LINE_INTAKE_REPLY = [
   'お問合わせは、次のフォームから送れます。',
   RESERVE_FORM_URL,
   '送信後、LINEにてご返信いたします。今しばらくお待ちくださいませ。',
-  '写真は、このトークへ送ってください。',
 ].join('\n');
 
 /** Basic ID behind LINE_URL. Opens LINE with the provisional booking already typed. */

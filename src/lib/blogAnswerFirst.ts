@@ -532,7 +532,7 @@ function buildAnswerFirstText(facts: {
     return [
       `${topic}の対処法を、出張車内クリーニングの現場目線でまとめた解説記事です。`,
       'ご自身で対処できる範囲と、専門業者に任せた方がよい判断ラインを説明します。',
-      '判断に迷うときは、写真を送っていただければ当日中に目安をご案内します。',
+      '判断に迷うときは、電話・LINE・フォームでご相談ください。',
     ].join('');
   }
 
@@ -555,7 +555,7 @@ function buildAnswerFirstText(facts: {
     sentences.push(`${measured.join('、')}でした。`);
   }
 
-  sentences.push('同じ症状でお困りの方は、写真を送っていただければ当日中に目安をご案内します。');
+  sentences.push('同じ症状でお困りの方は、電話・LINE・フォームでご相談ください。');
 
   return sentences.join('');
 }
