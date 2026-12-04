@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { isNoindexRegionPathname } from './noindexRegions.ts';
 import {
@@ -34,6 +35,8 @@ const FORBIDDEN = [
   '沖縄',
   'priceRange',
   'offers',
+  '写真を送',
+  '写真で',
 ];
 
 test('benefits stay three facts and do not mention a work space', () => {
@@ -121,6 +124,8 @@ test('JSON-LD is self-canonical in spirit and has no price or address', () => {
     const graph = buildTouyuHokenJsonLd(prefecture);
     const serialized = JSON.stringify(graph);
     assert.equal(serialized.includes('作業スペース'), false);
+    assert.equal(serialized.includes('写真を送'), false);
+    assert.equal(serialized.includes('写真で'), false);
     assert.equal(serialized.includes('駐車場'), false);
     assert.equal(serialized.includes('priceRange'), false);
     assert.equal(serialized.includes('"offers"'), false);
@@ -209,6 +214,19 @@ test('neighboring prefectures do not share a first-view photo and crop', () => {
   }
   assert.ok(firstPhotos.size >= 4);
   assert.ok(sequences.size >= 6);
+});
+
+test('kerosene page templates do not ask visitors to send a photo', () => {
+  const root = new URL('../components/touyu/', import.meta.url);
+  for (const name of ['TouyuButtons.astro', 'TouyuHokenLp.astro', 'TouyuPageEnd.astro']) {
+    const source = readFileSync(new URL(name, root), 'utf8');
+    assert.equal(source.includes('写真を送'), false, name);
+    assert.equal(source.includes('写真で'), false, name);
+  }
+  const shared = TOUYU_SHARED_FAQS.map((item) => `${item.q}\n${item.a}`).join('\n');
+  assert.equal(shared.includes('写真を送'), false);
+  assert.equal(shared.includes('写真で'), false);
+  assert.equal(shared.includes('作業スペース'), false);
 });
 
 test('Kumamoto kerosene page stays indexable while the Kumamoto top stays hidden', () => {

@@ -1,6 +1,11 @@
 import React from 'react';
 
-export default function FloatingCTA() {
+export default function FloatingCTA({
+    lineNote = '写真で即見積',
+}: {
+    /** Small LINE label. The kerosene pages pass text that does not mention photos. */
+    lineNote?: string;
+}) {
     return (
         <>
             {/* スマホ：LINE・電話を左右に並べて表示 */}
@@ -15,7 +20,7 @@ export default function FloatingCTA() {
                     >
                         <span className="text-[10px] font-bold leading-none opacity-95">必ずお返事！</span>
                         <span className="text-[15px] font-black leading-tight text-center">LINE問合せ</span>
-                        <span className="text-[10px] font-bold leading-none opacity-90">写真で即見積</span>
+                        <span className="text-[10px] font-bold leading-none opacity-90">{lineNote}</span>
                     </a>
                     <a
                         href="tel:07084280866"

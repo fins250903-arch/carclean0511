@@ -21,7 +21,8 @@ const { regionName, areaLabel, pagePath } = Astro.props;
 
 <section class="bg-blue-900 px-4 py-10 text-white" data-cta-section="footer_benefit">
   <div class="mx-auto max-w-3xl text-center">
-    <h2 class="text-2xl font-black leading-snug md:text-3xl">写真を送れば、無料でお見積りします</h2>
+    <h2 class="text-2xl font-black leading-snug md:text-3xl">費用は状況で変わります</h2>
+    <p class="mt-3 text-base font-bold text-amber-200">電話・LINE・フォームでご相談ください。</p>
     <ul class="mt-4 space-y-2 text-base font-bold text-blue-50">
       {TOUYU_BENEFITS.map((item) => (
         <li>{item.title}</li>
@@ -43,4 +44,4 @@ const { regionName, areaLabel, pagePath } = Astro.props;
   postalTitle={TOUYU_FORM_PLACEHOLDERS.postalTitle}
 />
 <SiteFooter note={TOUYU_FOOTER_NOTE} />
-<FloatingCTA client:load />
+<FloatingCTA client:load lineNote="ご相談ください" />
