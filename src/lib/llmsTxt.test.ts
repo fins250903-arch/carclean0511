@@ -34,7 +34,7 @@ test('owner-confirmed facts, address, and published prices are present', () => {
     true,
   );
   assert.equal(text.includes(`持込費用は${yen(5_000)}です`), true);
-  assert.equal(text.includes(`1シート ${yen(CAR_PRICING.seatSingleBasic)}から`), true);
+  assert.equal(text.includes(`洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`), true);
   assert.equal(text.includes(yen(CAR_PRICING.lightBasic)), true);
   assert.equal(text.includes(yen(CAR_PRICING.regularBasic)), true);
   assert.equal(text.includes(yen(CAR_PRICING.largeBasic)), true);

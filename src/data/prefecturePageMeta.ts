@@ -64,7 +64,7 @@ export const PREFECTURE_SEO_FACTS: readonly PrefectureSeoFacts[] = [
   { id: 'fukui', name: '福井県', cities: ['福井市', '敦賀市', '鯖江市'], note: '冬の灯油こぼしに対応。' },
 ];
 
-const PRICE_LABEL = `軽${yen(CAR_PRICING.lightBasic)}〜`;
+const PRICE_LABEL = `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`;
 const POWER_SENTENCE = powerReasonDesc();
 const CLOSING = `電話${TEL}。本部は岡山。`;
 

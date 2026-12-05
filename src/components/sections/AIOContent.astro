@@ -60,7 +60,7 @@ const defaultPrice = isTruck
   ? `${yen(TRUCK_PRICING.ton2Cab)}〜`
   : isBus
     ? '応相談'
-    : `${yen(CAR_PRICING.seatSingleBasic)}〜（1シート）／軽自動車 ${yen(CAR_PRICING.lightBasic)}〜`;
+    : `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／軽自動車 ${yen(CAR_PRICING.lightBasic)}〜`;
 const comparisonPriceLine = isTruck || isBus ? defaultPrice : carComparisonPriceSummary();
 
 const aioFaqs = buildAioContentFaqs(regionName, {
@@ -144,7 +144,7 @@ const aioFaqs = buildAioContentFaqs(regionName, {
                   ) : (
                     <>
                       <span class="block text-base md:text-lg">{comparisonPriceLine}</span>
-                      <span class="block text-xs font-normal text-gray-600 mt-2">※基本洗浄＝通常清掃／消臭セット＝嘔吐・灯油・ペット臭等の脱臭込み（税込）</span>
+                      <span class="block text-xs font-normal text-gray-600 mt-2">※税込。洗浄1席と、車内全体の軽・普通・大型の基本料金です。</span>
                     </>
                   )}
                 </td>

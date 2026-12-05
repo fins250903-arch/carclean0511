@@ -1,7 +1,7 @@
 import React from 'react';
 
 export default function FloatingCTA({
-    lineNote = '写真で即見積',
+    lineNote = 'LINEで相談',
 }: {
     /** Small LINE label. The kerosene pages pass text that does not mention photos. */
     lineNote?: string;

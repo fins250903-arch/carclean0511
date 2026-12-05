@@ -241,7 +241,7 @@ export default function ReserveForm() {
           value={draft.requests}
           rows={4}
           maxLength={400}
-          placeholder={'・作業できる曜日\n・写真はあとで送ります'}
+          placeholder={'・作業できる曜日\n・午前中を希望'}
           onChange={(event) => setRequests(event.target.value)}
           onKeyDown={onRequestKeyDown}
           className="w-full rounded-xl border border-gray-200 px-4 py-3 text-base leading-relaxed outline-none focus:border-[#0066CC]"
@@ -420,7 +420,7 @@ export default function ReserveForm() {
           {sending ? 'LINEを開いています' : 'この内容をLINEで送る'}
         </button>
         <p className="text-center text-sm font-bold text-gray-600">
-          送信後も、選んだ内容はこの画面に残ります。写真は、LINEのトークへ添付できます。
+          送信後も、選んだ内容はこの画面に残ります。
         </p>
       </div>
     </form>
