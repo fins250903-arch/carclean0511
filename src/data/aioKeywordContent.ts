@@ -69,19 +69,19 @@ const EMERGENCY_PET_CHECKLIST: EmergencyChecklistRow[] = [
 ];
 
 const SMELL_CAUSE_TABLE: SmellCauseRow[] = [
-  { cause: '嘔吐・ゲロ', signal: '酸っぱい腐敗臭・吐瀉物の残り香', firstAid: '固形物除去・全窓換気・タオルで水分吸い取り', proNeeded: '4日以内のリンサー洗浄（消臭セット）' },
+  { cause: '嘔吐・ゲロ', signal: '酸っぱい腐敗臭・吐瀉物の残り香', firstAid: '固形物除去・全窓換気・タオルで水分吸い取り', proNeeded: '4日以内のリンサー洗浄' },
   { cause: 'ペット尿・便', signal: 'アンモニア臭・獣臭', firstAid: 'タオルで吸い取り・換気（スプレー禁止）', proNeeded: '酵素分解＋温水リンサー（座席1脚〜）' },
   { cause: 'タバコ・ヤニ', signal: '刺激臭・天井のベタつき', firstAid: '換気のみ（拭き取りは専門推奨）', proNeeded: '天井〜フロア丸ごと洗浄＋オゾン脱臭' },
-  { cause: '灯油こぼし', signal: '石油っぽい臭い・目・喉の痛み', firstAid: '火気厳禁・新聞紙で叩き吸い取り', proNeeded: '100cc超は専門洗浄（3万円〜/席）' },
+  { cause: '灯油こぼし', signal: '石油っぽい臭い・目・喉の痛み', firstAid: '火気厳禁・新聞紙で叩き吸い取り', proNeeded: `100cc超は専門洗浄（${yen(CAR_PRICING.kerosenePerSeat)}／席）` },
   { cause: 'カビ・湿気', signal: 'かびくさい・ジメジメした臭い', firstAid: '除湿・換気・シート表面の乾燥', proNeeded: 'リンサー除菌洗浄（沖縄・梅雨時期に多発）' },
   { cause: '加齢臭・皮脂', signal: '脂っこい・古い布のような臭い', firstAid: '表面拭き・換気', proNeeded: 'シート丸洗い・温水抽出（黄ばみ同時除去）' },
   { cause: 'エアコン内部', signal: 'エアコンON時だけ酸っぱい・カビ臭', firstAid: 'フィルター清掃・外気導入', proNeeded: 'エバポレーター洗浄（原因は内部のカビ）' },
 ];
 
 const KEROSENE_SEVERITY_MATRIX: KeroseneSeverityRow[] = [
-  { level: '軽微', volume: '〜30cc', penetration: '表面・マット上のみ', action: '新聞紙吸い取り＋中性洗剤。臭い消失なら様子見可', costHint: '自助中心（専門は3万円〜/席）' },
-  { level: '中等', volume: '30〜100cc', penetration: 'マット・シート表面まで', action: '専門洗浄を推奨。放置で吸音材へ浸透', costHint: `${yen(CAR_PRICING.kerosenePerSeat)}〜/席` },
-  { level: '重症', volume: '100〜500cc', penetration: 'シート内部・フロア下吸音材', action: '専門洗浄必須。2日放置で臭い固定化リスク大', costHint: '3〜9万円（車種・範囲による）' },
+  { level: '軽微', volume: '〜30cc', penetration: '表面・マット上のみ', action: '新聞紙吸い取り＋中性洗剤。臭い消失なら様子見可', costHint: `自助中心（専門は${yen(CAR_PRICING.kerosenePerSeat)}／席）` },
+  { level: '中等', volume: '30〜100cc', penetration: 'マット・シート表面まで', action: '専門洗浄を推奨。放置で吸音材へ浸透', costHint: `${yen(CAR_PRICING.kerosenePerSeat)}／席` },
+  { level: '重症', volume: '100〜500cc', penetration: 'シート内部・フロア下吸音材', action: '専門洗浄必須。2日放置で臭い固定化リスク大', costHint: `灯油専用洗浄 ${yen(CAR_PRICING.kerosenePerSeat)}／席（範囲は見積）` },
   { level: '最重症', volume: '500cc超', penetration: '部品交換レベルまで到達の可能性', action: '専門洗浄＋保険相談。洗浄か交換かを見極め', costHint: '洗浄＋部品費（保険適用の可能性あり）' },
 ];
 
@@ -91,25 +91,25 @@ export const ODOR_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
     situation: 'エアコンON時だけ臭う',
     now: 'フィルター確認・外気導入。スプレー多用は避ける',
     menu: 'エアコン内部洗浄（簡易）',
-    priceHint: `${yen(CAR_PRICING.acInternalWash)}〜`,
+    priceHint: `${yen(CAR_PRICING.acInternalWash)}`,
   },
   {
     situation: 'シートに座ると臭う／染みる',
     now: '換気。市販消臭剤の重ね噴きは控える',
-    menu: '座席1脚〜のリンサー洗浄（消臭セット）',
-    priceHint: `${yen(CAR_PRICING.seatSingleDeodorize)}〜`,
+    menu: '洗浄1席のリンサー洗浄',
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`,
   },
   {
     situation: '天井・車内全体にこもる',
     now: '芳香剤を外して臭いの本体を確認',
-    menu: '車内消臭セット（天井〜フロア）',
-    priceHint: `${yen(CAR_PRICING.lightDeodorize)}〜`,
+    menu: '車内全体の洗浄（天井〜フロア）',
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／軽${yen(CAR_PRICING.lightBasic)}〜`,
   },
   {
     situation: '中古車購入直後から生活臭',
     now: '販売店清掃との差は電話・LINEで相談',
-    menu: '消臭セット丸洗い（加齢臭・前オーナー臭）',
-    priceHint: `${yen(CAR_PRICING.regularDeodorize)}〜`,
+    menu: '車内全体の洗浄（加齢臭・前オーナー臭）',
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／普通${yen(CAR_PRICING.regularBasic)}〜`,
   },
   {
     situation: '軽い黄ばみ・ホコリ中心',
@@ -131,8 +131,8 @@ export const REGIONAL_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
   {
     situation: '嘔吐から24時間以内',
     now: 'こすらず除去・換気・消臭スプレー禁止',
-    menu: '嘔吐消臭セット（温水リンサー抽出）',
-    priceHint: `${yen(CAR_PRICING.lightDeodorize)}〜`,
+    menu: '洗浄1席の温水リンサー抽出',
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／軽${yen(CAR_PRICING.lightBasic)}〜`,
   },
   {
     situation: '嘔吐から4日超過',
@@ -144,37 +144,37 @@ export const REGIONAL_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
     situation: '灯油〜30cc・表面のみ',
     now: '火気厳禁・新聞紙で吸い取り',
     menu: '自助→残臭があれば専門洗浄',
-    priceHint: '専門は3万円〜/席',
+    priceHint: `専門は${yen(CAR_PRICING.kerosenePerSeat)}／席`,
   },
   {
     situation: '灯油100cc超',
     now: '火気厳禁・即連絡（フロア下浸透前）',
     menu: '灯油専用洗浄',
-    priceHint: `${yen(CAR_PRICING.kerosenePerSeat)}〜/席`,
+    priceHint: `${yen(CAR_PRICING.kerosenePerSeat)}／席`,
   },
   {
     situation: '子ども・高齢者のおもらし／おしっこ染み',
     now: 'タオルで吸い取り・香料スプレー禁止・電話かLINE',
     menu: '座席1脚〜の尿中和＋リンサー',
-    priceHint: `${yen(CAR_PRICING.seatSingleDeodorize)}〜`,
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`,
   },
   {
     situation: 'たばこヤニ・中古車のタバコ臭',
     now: '芳香剤を外して本体臭を確認（強く擦らない）',
     menu: '天井〜フロア丸洗い＋オゾン脱臭',
-    priceHint: `${yen(CAR_PRICING.regularDeodorize)}〜`,
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／普通${yen(CAR_PRICING.regularBasic)}〜`,
   },
   {
     situation: 'ペットの粗相・毛・尿臭',
     now: '固形物除去→タオル吸い取り→スプレー禁止',
     menu: '酵素分解＋座席リンサー',
-    priceHint: `${yen(CAR_PRICING.seatSingleDeodorize)}〜`,
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`,
   },
   {
     situation: '車のシートのシミ（飲みこぼし以外）',
     now: 'こすらず叩き吸い。一晩残る臭いならプロ境界',
     menu: '座席1脚〜の温水リンサー',
-    priceHint: `${yen(CAR_PRICING.seatSingleBasic)}〜`,
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`,
   },
   {
     situation: '手が離せない／運転中の急な汚れ',
@@ -208,13 +208,13 @@ export const OMORASHI_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
     situation: '渋滞中・運転中に子どもがおもらしした直後',
     now: '安全停車→タオルで吸い取り→香料スプレー禁止',
     menu: '最短即日・座席1脚の尿中和リンサー',
-    priceHint: `${yen(CAR_PRICING.seatSingleDeodorize)}〜`,
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`,
   },
   {
     situation: '乾いて黄色いシミとアンモニア臭が残る',
     now: '表面拭きで終わらせず電話・LINEで相談',
     menu: '座席1脚〜の温水リンサー抽出',
-    priceHint: `${yen(CAR_PRICING.seatSingleDeodorize)}〜`,
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`,
   },
   {
     situation: 'チャイルドシートまで汚れた',
@@ -226,7 +226,7 @@ export const OMORASHI_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
     situation: 'レンタカー・カーシェア返却前',
     now: '返却期限を電話・LINEで共有（NOC回避を優先）',
     menu: '当日〜翌日の部分洗浄＋領収書発行',
-    priceHint: `${yen(CAR_PRICING.seatSingleDeodorize)}〜`,
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`,
   },
 ];
 
@@ -245,20 +245,20 @@ export const PET_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
   {
     situation: 'ペットが助手席で粗相（尿・便）した直後',
     now: '固形物除去→タオルで吸い取り→香料スプレー禁止',
-    menu: '酵素分解＋座席リンサー（消臭セット）',
-    priceHint: `${yen(CAR_PRICING.seatSingleDeodorize)}〜`,
+    menu: '酵素分解＋洗浄1席のリンサー',
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`,
   },
   {
     situation: '乾いて見えないがアンモニア臭が残る',
     now: '汚染箇所を電話・LINEで相談（見た目判断は不可）',
     menu: '座席1脚〜の酵素＋リンサー',
-    priceHint: `${yen(CAR_PRICING.seatSingleDeodorize)}〜`,
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`,
   },
   {
     situation: '毛だらけで掃除機では取れない',
     now: '無理にブラシで擦らない（織り目に押し込む）',
     menu: '特殊ブラシ・ピンセット手作業＋リンサー',
-    priceHint: `毛追加${yen(5_000)}〜／消臭${yen(CAR_PRICING.lightDeodorize)}〜`,
+    priceHint: `ペット毛追加${yen(5_000)}`,
   },
   {
     situation: '運転中・手が離せないときの粗相',
@@ -280,19 +280,19 @@ export const TOBACCO_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
     situation: '中古車納車直後からタバコ臭い',
     now: '芳香剤を外して本体臭を確認。差は電話・LINEで相談',
     menu: '天井〜フロア丸洗い＋オゾン脱臭',
-    priceHint: `${yen(CAR_PRICING.regularDeodorize)}〜`,
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／普通${yen(CAR_PRICING.regularBasic)}〜`,
   },
   {
     situation: '天井がベタつく／ヤニが目立つ',
     now: '市販クリーナーで強く擦らない（ムラ・傷み）',
     menu: '天井重点の温水リンサー＋ヤニ分解',
-    priceHint: `${yen(CAR_PRICING.regularDeodorize)}〜`,
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／普通${yen(CAR_PRICING.regularBasic)}〜`,
   },
   {
     situation: '消臭剤・オゾン後に数日で戻る',
     now: 'マスキング終了。内部ヤニ除去が必要',
     menu: '丸ごと洗浄（完全に無臭にならないことがある）',
-    priceHint: `${yen(CAR_PRICING.regularDeodorize)}〜`,
+    priceHint: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／普通${yen(CAR_PRICING.regularBasic)}〜`,
   },
   {
     situation: '軽い喫煙・短期間のみ',
@@ -345,7 +345,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
     troubleType: 'vomit',
     checklistHeading: '車内で吐いた直後、自分で何をすればいい？',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車内嘔吐の臭いを根本除去するには、嘔吐から4日以内に出張リンサー洗浄を依頼するのが最も確実です。市販の消臭スプレーは使わず、固形物をこすらず取り除いたうえで、40℃温水と特殊アルカリ電解水でシート内部（ウレタン層）まで抽出洗浄します。車内清掃「特急便」は${regionName}全域へ最短即日出張で対応。運転中・手が離せない方も電話で空き状況をご案内。軽自動車基本${yen(CAR_PRICING.lightBasic)}〜、嘔吐消臭セット${yen(CAR_PRICING.lightDeodorize)}〜。保険適用のご相談も承ります。`,
+      `【結論】${regionName}で車内嘔吐の臭いを根本除去するには、嘔吐から4日以内に出張リンサー洗浄を依頼するのが最も確実です。市販の消臭スプレーは使わず、固形物をこすらず取り除いたうえで、40℃温水と特殊アルカリ電解水でシート内部（ウレタン層）まで抽出洗浄します。車内清掃「特急便」は${regionName}全域へ最短即日出張で対応。運転中・手が離せない方も電話で空き状況をご案内。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}、車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜。保険適用のご相談も承ります。`,
     emergencyChecklist: EMERGENCY_VOMIT_CHECKLIST,
     situationDiagnosis: VOMIT_SITUATION_DIAGNOSIS,
     nicheCaseStudy: regionalCaseStudy((city, regionName) => ({
@@ -365,7 +365,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
     troubleType: 'pet-waste',
     checklistHeading: '車内でうんち・粗相した直後、自分で何をすればいい？',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車内のうんち汚れは、除菌とリンサー抽出をセットで行うのが安全です。大腸菌等の衛生リスクがあるため、固形物除去後はプロの温水洗浄・酵素分解が必要です。香料スプレーは使わず、タオルで水分を吸い取ってから電話相談を。車内清掃「特急便」は${regionName}内へ365日24時間受付・最短即日出張。座席1脚${yen(CAR_PRICING.seatSingleDeodorize)}〜（消臭セット）。`,
+      `【結論】${regionName}で車内のうんち汚れは、除菌とリンサー抽出をセットで行うのが安全です。大腸菌等の衛生リスクがあるため、固形物除去後はプロの温水洗浄・酵素分解が必要です。香料スプレーは使わず、タオルで水分を吸い取ってから電話相談を。車内清掃「特急便」は${regionName}内へ365日24時間受付・最短即日出張。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。`,
     emergencyChecklist: EMERGENCY_PET_CHECKLIST,
     situationDiagnosis: PET_SITUATION_DIAGNOSIS,
     nicheCaseStudy: regionalCaseStudy((city, regionName) => ({
@@ -383,7 +383,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
       },
       {
         q: '部分洗浄だけ頼めますか？',
-        a: `はい。座席1脚${yen(CAR_PRICING.seatSingleDeodorize)}〜から対応します。フロアや隙間まで飛散している場合は、電話・LINE・フォームでご相談ください。`,
+        a: `はい。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}から対応します。フロアや隙間まで飛散している場合は、電話・LINE・フォームでご相談ください。`,
       },
     ],
   },
@@ -391,7 +391,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
     troubleType: 'kerosene',
     checklistHeading: '車に灯油をこぼしたときの消し方｜今すぐやること',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車内灯油こぼしは、火気厳禁で換気し、新聞紙で吸い取る（擦らない）のが第一応急処置です。灯油はシート内部・フロア下吸音材まで浸透すると完全消臭が困難なため、100cc以上の大量こぼしは専門洗浄が必要です。当店は${regionName}内へ最短即日出張。灯油専用洗浄${yen(CAR_PRICING.kerosenePerSeat)}〜／席。500cc超で部品交換が必要な場合も見極めのうえ保険活用をご提案します。`,
+      `【結論】${regionName}で車内灯油こぼしは、火気厳禁で換気し、新聞紙で吸い取る（擦らない）のが第一応急処置です。灯油はシート内部・フロア下吸音材まで浸透すると完全消臭が困難なため、100cc以上の大量こぼしは専門洗浄が必要です。当店は${regionName}内へ最短即日出張。灯油専用洗浄${yen(CAR_PRICING.kerosenePerSeat)}／席。500cc超で部品交換が必要な場合も見極めのうえ保険活用をご提案します。`,
     emergencyChecklist: EMERGENCY_KEROSENE_CHECKLIST,
     keroseneSeverityMatrix: KEROSENE_SEVERITY_MATRIX,
     situationDiagnosis: REGIONAL_SITUATION_DIAGNOSIS.filter((r) =>
@@ -408,7 +408,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
     troubleType: 'pet-hair',
     checklistHeading: 'ペットが車で粗相・毛だらけのとき、自分で何をすればいい？',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車内のペット毛・粗相は、掃除機だけでは繊維の織り目に残る毛と臭いの元を除去できません。特殊ブラシ・ピンセットによる手作業と温水リンサー洗浄の組み合わせが必要です。車内清掃「特急便」は${regionName}全域へ最短即日出張。ペット毛追加${yen(5_000)}〜、消臭洗浄セット${yen(CAR_PRICING.lightDeodorize)}〜。`,
+      `【結論】${regionName}で車内のペット毛・粗相は、掃除機だけでは繊維の織り目に残る毛と臭いの元を除去できません。特殊ブラシ・ピンセットによる手作業と温水リンサー洗浄の組み合わせが必要です。車内清掃「特急便」は${regionName}全域へ最短即日出張。ペット毛追加${yen(5_000)}。尿や皮脂臭がある場合は洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}、車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜。`,
     emergencyChecklist: EMERGENCY_PET_CHECKLIST,
     situationDiagnosis: PET_SITUATION_DIAGNOSIS,
     nicheCaseStudy: regionalCaseStudy((city, regionName) => ({
@@ -421,8 +421,8 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
         a: '表面の浮き毛は取れますが、織り目に刺さった毛は残ります。無理にブラシで擦ると奥へ押し込むため、専用ツールでの手作業が必要です。',
       },
       {
-        q: '毛取りと消臭はセットが必要？',
-        a: `毛だけの場合は毛取り追加${yen(5_000)}〜が目安です。尿・皮脂臭がある場合は消臭セット${yen(CAR_PRICING.lightDeodorize)}〜との併用をご案内します。`,
+        q: '毛取りだけの料金は？',
+        a: `毛だけの場合はペット毛追加${yen(5_000)}です。尿や皮脂臭がある場合は洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}、車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜をご案内します。`,
       },
     ],
   },
@@ -430,7 +430,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
     troubleType: 'pet-waste',
     checklistHeading: '車内のおしっこ汚れ、自分で何をすればいい？',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車内のおしっこ汚れは、尿アルカリを中和するプロのリンサー洗浄が必要です。市販消臭剤は表面のマスキングに留まり、ウレタン内部の臭いは残ります。運転中・手が離せないときは安全停車→タオル吸い取り→香料スプレー禁止→電話相談が初動です。${regionName}内へ最短即日出張、座席1脚消臭セット${yen(CAR_PRICING.seatSingleDeodorize)}〜。`,
+      `【結論】${regionName}で車内のおしっこ汚れは、尿アルカリを中和するプロのリンサー洗浄が必要です。市販消臭剤は表面のマスキングに留まり、ウレタン内部の臭いは残ります。運転中・手が離せないときは安全停車→タオル吸い取り→香料スプレー禁止→電話相談が初動です。${regionName}内へ最短即日出張、洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。`,
     emergencyChecklist: EMERGENCY_URINE_CHECKLIST,
     situationDiagnosis: OMORASHI_SITUATION_DIAGNOSIS,
     nicheCaseStudy: regionalCaseStudy((city, regionName) => ({
@@ -448,7 +448,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
       },
       {
         q: '近くの車内掃除業者に、おしっこ染みだけ頼める？',
-        a: `はい。座席1脚${yen(CAR_PRICING.seatSingleDeodorize)}〜から対応します。フロアや複数席まで飛散している場合は、電話・LINE・フォームでご相談ください。`,
+        a: `はい。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}から対応します。フロアや複数席まで飛散している場合は、電話・LINE・フォームでご相談ください。`,
       },
       {
         q: '車でおもらし・お漏らししたときも対応できますか？',
@@ -460,7 +460,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
     troubleType: 'pet-waste',
     checklistHeading: '渋滞中・運転中のおもらし｜車内の尿染み、自分で何をすればいい？',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車内のおもらし・尿染みは、早めの洗浄がシミ固定化を防ぎます。アルカリ性の尿汚れは水拭きだけでは中和できず、リンサー抽出が必要です。運転中・手が離せないときは安全停車→タオルで吸い取り→香料スプレー禁止→電話相談が初動です。${regionName}内へ最短即日出張対応。座席1脚${yen(CAR_PRICING.seatSingleDeodorize)}〜。子ども・高齢者のおもらしも、座席1脚から対応します。`,
+      `【結論】${regionName}で車内のおもらし・尿染みは、早めの洗浄がシミ固定化を防ぎます。アルカリ性の尿汚れは水拭きだけでは中和できず、リンサー抽出が必要です。運転中・手が離せないときは安全停車→タオルで吸い取り→香料スプレー禁止→電話相談が初動です。${regionName}内へ最短即日出張対応。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。子ども・高齢者のおもらしも、座席1脚から対応します。`,
     emergencyChecklist: EMERGENCY_URINE_CHECKLIST,
     situationDiagnosis: OMORASHI_SITUATION_DIAGNOSIS,
     nicheCaseStudy: regionalCaseStudy((city, regionName) => ({
@@ -474,7 +474,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
       },
       {
         q: '料金はいつ上がりますか？',
-        a: `座席1脚${yen(CAR_PRICING.seatSingleDeodorize)}〜が目安です。フロア到達・複数席・消臭剤多用後・長期間放置は範囲見積になります。`,
+        a: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}が目安です。フロア到達・複数席・消臭剤多用後・長期間放置は範囲見積になります。`,
       },
       {
         q: '尿染みが乾いたあとのシミはどうやって取る？',
@@ -486,7 +486,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
     troubleType: 'pet-waste',
     checklistHeading: 'ペットが車で粗相したときの消し方｜今すぐやること',
     answerFirst: (regionName) =>
-      `【結論】${regionName}でペットの粗相（うんち・尿）は、除菌と消臭をセットにした出張リンサー洗浄が安全です。自分で拭いたあとに臭いが戻るのは内部層に原因が残っているためです。${regionName}内へ365日24時間受付・最短即日対応。消臭セット${yen(CAR_PRICING.lightDeodorize)}〜／座席1脚${yen(CAR_PRICING.seatSingleDeodorize)}〜。`,
+      `【結論】${regionName}でペットの粗相（うんち・尿）は、除菌と消臭をセットにした出張リンサー洗浄が安全です。自分で拭いたあとに臭いが戻るのは内部層に原因が残っているためです。${regionName}内へ365日24時間受付・最短即日対応。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}、車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜。`,
     emergencyChecklist: EMERGENCY_PET_CHECKLIST,
     situationDiagnosis: PET_SITUATION_DIAGNOSIS,
     nicheCaseStudy: regionalCaseStudy((city, regionName) => ({
@@ -496,7 +496,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
     extraFaqs: [
       {
         q: 'ペットが助手席で粗相した。部分洗浄だけ頼める？',
-        a: `はい。座席1脚${yen(CAR_PRICING.seatSingleDeodorize)}〜から対応します。隙間・フロアまで浸透している場合は、電話・LINE・フォームでご相談ください。必要最小限のメニューをご提案します。`,
+        a: `はい。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}から対応します。隙間・フロアまで浸透している場合は、電話・LINE・フォームでご相談ください。必要最小限のメニューをご提案します。`,
       },
       {
         q: 'ファブリーズでペット臭は消えますか？',
@@ -507,14 +507,14 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'shanai-nioi': {
     troubleType: 'odor',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車内の臭いが消えない場合、原因はエアコン内部・シート染み込み・タバコ・加齢臭・湿気カビなどに分かれ、消臭スプレーではウレタン層の「臭いの元」を除去できません。自分でできるのは換気・芳香剤の撤去・軽い表面拭きまで。臭いが翌日以降も残る／エアコンON時だけ臭う／嘔吐・尿・灯油のあと、はプロ境界です。40℃温水リンサーで原因を物理抽出する出張洗浄が必要です。${regionName}内へ最短即日出張。消臭セット${yen(CAR_PRICING.lightDeodorize)}〜。`,
+      `【結論】${regionName}で車内の臭いが消えない場合、原因はエアコン内部・シート染み込み・タバコ・加齢臭・湿気カビなどに分かれ、消臭スプレーではウレタン層の「臭いの元」を除去できません。自分でできるのは換気・芳香剤の撤去・軽い表面拭きまで。臭いが翌日以降も残る／エアコンON時だけ臭う／嘔吐・尿・灯油のあと、はプロ境界です。40℃温水リンサーで原因を物理抽出する出張洗浄が必要です。${regionName}内へ最短即日出張。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜。`,
     smellCauseTable: SMELL_CAUSE_TABLE,
     situationDiagnosis: ODOR_SITUATION_DIAGNOSIS,
     customDefinition: (regionName) =>
       `${regionName}の車内臭い取り（消臭）とは、臭いの原因（エアコン・尿・タバコ・加齢臭・カビ等）を特定し、温水リンサー抽出でシート内部の汚れそのものを除去する出張専門サービスです。香料でごまかすマスキングではなく、原因除去が目的です。`,
     nicheCaseStudy: regionalCaseStudy((city, regionName) => ({
       title: `${regionName}・${city}｜車内の複合臭改善事例`,
-      body: `${city}で「なんとなく車内が臭く、芳香剤を外すと戻る」とのご相談。シートと天井の生活臭を中心に消臭セットを施工し、こもった臭いを改善した事例です。`,
+      body: `${city}で「なんとなく車内が臭く、芳香剤を外すと戻る」とのご相談。シートと天井の生活臭を中心に洗浄し、こもった臭いを改善した事例です。`,
     })),
     extraFaqs: [
       {
@@ -534,7 +534,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'kuruma-nioitori': {
     troubleType: 'odor',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車の臭い取りを根本から行うには、原因特定→温水リンサー抽出の2ステップが必要です。カーディテーリングの香料消臭やオゾンだけでは再発しやすく、シート内部の汚れ除去が鍵です。${regionName}内へ最短即日出張、消臭セット${yen(CAR_PRICING.lightDeodorize)}〜（所要の目安1.5〜3時間）。完全無臭を保証できないケース（長年のタバコ・猫尿など）は事前に限界をお伝えします。`,
+      `【結論】${regionName}で車の臭い取りを根本から行うには、原因特定→温水リンサー抽出の2ステップが必要です。カーディテーリングの香料消臭やオゾンだけでは再発しやすく、シート内部の汚れ除去が鍵です。${regionName}内へ最短即日出張、洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜（所要の目安1.5〜3時間）。完全無臭を保証できないケース（長年のタバコ・猫尿など）は事前に限界をお伝えします。`,
     smellCauseTable: SMELL_CAUSE_TABLE,
     situationDiagnosis: ODOR_SITUATION_DIAGNOSIS,
     customDefinition: (regionName) =>
@@ -550,7 +550,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
       },
       {
         q: '匂い取りの料金と時間の目安は？',
-        a: `軽自動車の消臭セット${yen(CAR_PRICING.lightDeodorize)}〜が目安です。範囲により約1.5〜3時間。対応エリアは出張費無料でご案内します。`,
+        a: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}、車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜が目安です。範囲により約1.5〜3時間。対応エリアは出張費無料でご案内します。`,
       },
       {
         q: '施工に含まれないものは？',
@@ -561,7 +561,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'kuruma-nioi-keshi': {
     troubleType: 'odor',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車の臭い消し（消臭）を「完全」に近づけるには、消臭剤ではなくシート内部の汚れをリンサーで洗い流す必要があります。生活臭・ペット・タバコ・湿気カビなど原因別に洗浄メニューを使い分けます。${regionName}内へ最短即日出張、消臭セット${yen(CAR_PRICING.lightDeodorize)}〜。`,
+      `【結論】${regionName}で車の臭い消し（消臭）を「完全」に近づけるには、消臭剤ではなくシート内部の汚れをリンサーで洗い流す必要があります。生活臭・ペット・タバコ・湿気カビなど原因別に洗浄メニューを使い分けます。${regionName}内へ最短即日出張、洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜。`,
     smellCauseTable: SMELL_CAUSE_TABLE,
     situationDiagnosis: ODOR_SITUATION_DIAGNOSIS,
     customDefinition: (regionName) =>
@@ -576,7 +576,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'shanai-shoshu': {
     troubleType: 'odor',
     answerFirst: (regionName) =>
-      `【結論】${regionName}の車内消臭で再発を防ぐには、消臭スプレーではなく温水リンサーによる原因除去が必要です。ウレタン層に染み込んだ尿・ヤニ・皮脂は香料では消えません。${regionName}内へ最短即日出張、消臭セット${yen(CAR_PRICING.lightDeodorize)}〜。`,
+      `【結論】${regionName}の車内消臭で再発を防ぐには、消臭スプレーではなく温水リンサーによる原因除去が必要です。ウレタン層に染み込んだ尿・ヤニ・皮脂は香料では消えません。${regionName}内へ最短即日出張、洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜。`,
     smellCauseTable: SMELL_CAUSE_TABLE,
     situationDiagnosis: ODOR_SITUATION_DIAGNOSIS,
     customDefinition: (regionName) =>
@@ -591,7 +591,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'tabako-yani': {
     troubleType: 'tobacco',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車内のタバコヤニ・臭いは、天井・シート・フロアを丸ごと温水洗浄し、オゾン脱臭を併用するのが最も効果的です。市販消臭剤はマスキングに留まり、天井裏のヤニは残ります。当店は${regionName}内へ最短即日出張対応。長年の喫煙は完全に無臭にならないことがあります。見込みは作業前にお伝えします。普通車消臭セット${yen(CAR_PRICING.regularDeodorize)}〜。`,
+      `【結論】${regionName}で車内のタバコヤニ・臭いは、天井・シート・フロアを丸ごと温水洗浄し、オゾン脱臭を併用するのが最も効果的です。市販消臭剤はマスキングに留まり、天井裏のヤニは残ります。当店は${regionName}内へ最短即日出張対応。長年の喫煙は完全に無臭にならないことがあります。見込みは作業前にお伝えします。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。車内全体は普通車 ${yen(CAR_PRICING.regularBasic)}〜。`,
     situationDiagnosis: TOBACCO_SITUATION_DIAGNOSIS,
     smellCauseTable: SMELL_CAUSE_TABLE.filter((r) =>
       ['タバコ・ヤニ', '加齢臭・皮脂', 'エアコン内部', 'カビ・湿気'].includes(r.cause),
@@ -616,7 +616,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'chuko-tabako': {
     troubleType: 'tobacco',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で中古車のタバコ臭を落とすには、オゾン・消臭剤だけでなく天井・シートの温水リンサー洗浄が必要です。喫煙歴が長い車は天井裏のヤニが原因のため、丸ごと洗浄が効果的です。${regionName}内へ最短即日出張。普通車消臭セット${yen(CAR_PRICING.regularDeodorize)}〜。完全に無臭にならないことがあります。見込みは作業前にお伝えします。`,
+      `【結論】${regionName}で中古車のタバコ臭を落とすには、オゾン・消臭剤だけでなく天井・シートの温水リンサー洗浄が必要です。喫煙歴が長い車は天井裏のヤニが原因のため、丸ごと洗浄が効果的です。${regionName}内へ最短即日出張。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。車内全体は普通車 ${yen(CAR_PRICING.regularBasic)}〜。完全に無臭にならないことがあります。見込みは作業前にお伝えします。`,
     situationDiagnosis: TOBACCO_SITUATION_DIAGNOSIS,
     customDefinition: (regionName) =>
       `${regionName}の中古車タバコ臭消しとは、蓄積したタール・ニコチンを温水抽出で除去し、オゾン脱臭で仕上げる出張専門サービスです。`,
@@ -638,13 +638,13 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'chuko-kareisyu': {
     troubleType: 'aging-odor',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で中古車の加齢臭（オールドカー臭）を改善するには、シート・天井・フロアに蓄積した皮脂・汗・菌を温水リンサーで洗い流す必要があります。消臭剤は一時的な対処に留まります。${regionName}内へ最短即日出張、普通車消臭セット${yen(CAR_PRICING.regularDeodorize)}〜。`,
+      `【結論】${regionName}で中古車の加齢臭（オールドカー臭）を改善するには、シート・天井・フロアに蓄積した皮脂・汗・菌を温水リンサーで洗い流す必要があります。消臭剤は一時的な対処に留まります。${regionName}内へ最短即日出張、洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。車内全体は普通車 ${yen(CAR_PRICING.regularBasic)}〜。`,
     situationDiagnosis: ODOR_SITUATION_DIAGNOSIS,
     customDefinition: (regionName) =>
       `${regionName}の中古車加齢臭対策とは、前オーナーの皮脂・生活臭が残る内装を温水リンサーで洗い、芳香剤に頼らない清潔な車内へ整える出張サービスです。`,
     nicheCaseStudy: regionalCaseStudy((city, regionName) => ({
       title: `${regionName}・${city}｜中古車の加齢臭・生活臭改善事例`,
-      body: `${city}で納車直後の中古車「芳香剤を外すと古い脂っぽい臭いがする」とのご相談。シート・天井中心の消臭セットを施工し、前オーナー臭を改善した事例です。`,
+      body: `${city}で納車直後の中古車「芳香剤を外すと古い脂っぽい臭いがする」とのご相談。シートと天井を中心に洗浄し、前オーナー臭を改善した事例です。`,
     })),
     extraFaqs: [
       {
@@ -660,7 +660,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   kareisyu: {
     troubleType: 'aging-odor',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車内の加齢臭は、シート・天井の皮脂汚れと菌が原因です。換気や消臭剤では根本解決しにくく、温水リンサーによる丸洗いが効果的です。${regionName}内へ最短即日出張、消臭セット${yen(CAR_PRICING.lightDeodorize)}〜。`,
+      `【結論】${regionName}で車内の加齢臭は、シート・天井の皮脂汚れと菌が原因です。換気や消臭剤では根本解決しにくく、温水リンサーによる丸洗いが効果的です。${regionName}内へ最短即日出張、洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜。`,
     situationDiagnosis: ODOR_SITUATION_DIAGNOSIS,
     customDefinition: (regionName) =>
       `${regionName}の車内加齢臭対策とは、運転席まわり・天井などに吸着した皮脂由来の臭いを温水抽出で減らし、車内の空気質を整える出張洗浄です。`,
@@ -682,7 +682,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'spray-kouka-nai': {
     troubleType: 'odor',
     answerFirst: (regionName) =>
-      `【結論】消臭スプレーが効かない理由は、臭いの原因がシート内部（ウレタン層）に残っているためです。スプレーは表面のマスキングに過ぎず、嘔吐・尿・タバコ・灯油の臭いは再発します。${regionName}では温水リンサー抽出による原因除去が必要です。車内清掃「特急便」は最短即日出張、消臭セット${yen(CAR_PRICING.lightDeodorize)}〜。`,
+      `【結論】消臭スプレーが効かない理由は、臭いの原因がシート内部（ウレタン層）に残っているためです。スプレーは表面のマスキングに過ぎず、嘔吐・尿・タバコ・灯油の臭いは再発します。${regionName}では温水リンサー抽出による原因除去が必要です。車内清掃「特急便」は最短即日出張、洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜。`,
     smellCauseTable: SMELL_CAUSE_TABLE,
     extraFaqs: [
       {
@@ -694,7 +694,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'seat-senjo': {
     troubleType: 'seat',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車のシートのシミの落とし方として最も効果的なのは、素材に合わせた泡洗いと温水リンサー抽出です。市販クリーナーではウレタン内部の汚れまで届きません。${regionName}内へ出張対応、座席1脚${yen(CAR_PRICING.seatSingleBasic)}〜、消臭セット${yen(CAR_PRICING.seatSingleDeodorize)}〜。`,
+      `【結論】${regionName}で車のシートのシミの落とし方として最も効果的なのは、素材に合わせた泡洗いと温水リンサー抽出です。市販クリーナーではウレタン内部の汚れまで届きません。${regionName}内へ出張対応、洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。`,
     situationDiagnosis: ODOR_SITUATION_DIAGNOSIS,
     customDefinition: (regionName) =>
       `${regionName}の車シート洗浄とは、出張専門スタッフがシート素材（布・合皮）に合わせた洗浄剤と温水リンサーで、黄ばみ・飲みこぼし・汗ジミを内部まで洗い流すサービスです。`,
@@ -708,33 +708,33 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
         a: '布は温水リンサー抽出が中心、合皮・本革は素材に合わせた薬剤と工程になります。現地で素材確認のうえ施工します。',
       },
       {
-        q: '軽い清掃と消臭セットの違いは？',
-        a: `見える汚れ中心なら座席1脚基本${yen(CAR_PRICING.seatSingleBasic)}〜、臭い・染み込みまでなら消臭セット${yen(CAR_PRICING.seatSingleDeodorize)}〜が目安です。`,
+        q: '洗浄1席と車内全体の違いは？',
+        a: `気になる席だけなら洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}です。車内全体は軽自動車${yen(CAR_PRICING.lightBasic)}〜、普通車${yen(CAR_PRICING.regularBasic)}〜、大型車${yen(CAR_PRICING.largeBasic)}〜です。`,
       },
     ],
   },
   'seat-cleaning': {
     troubleType: 'seat',
     answerFirst: (regionName) =>
-      `【結論】${regionName}の車シートクリーニングは、座席まるごとの温水洗浄・乾燥が基本です。皮脂・飲食汚れが臭いの原因になるため、表面拭きでは不十分なケースが多いです。${regionName}内へ最短即日出張、座席1脚${yen(CAR_PRICING.seatSingleBasic)}〜。`,
+      `【結論】${regionName}の車シートクリーニングは、座席まるごとの温水洗浄・乾燥が基本です。皮脂・飲食汚れが臭いの原因になるため、表面拭きでは不十分なケースが多いです。${regionName}内へ最短即日出張、洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。`,
     situationDiagnosis: ODOR_SITUATION_DIAGNOSIS,
     customDefinition: (regionName) =>
       `${regionName}の車シートクリーニングとは、座席の汚れ・黄ばみを出張洗浄で整え、必要に応じて消臭まで行うサービスです。`,
     extraFaqs: [
       {
         q: '1席だけ頼めますか？',
-        a: `はい。座席1脚${yen(CAR_PRICING.seatSingleBasic)}〜から対応します。臭いが強い場合は消臭セット${yen(CAR_PRICING.seatSingleDeodorize)}〜をご案内します。`,
+        a: `はい。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}から対応します。`,
       },
       {
         q: '車のシート掃除や丸洗いは業者に頼めますか？',
-        a: `はい。座席1脚 税込${yen(CAR_PRICING.seatSingleBasic)}〜から、布シートも革シートも出張で丸洗いします。表面を拭くだけでなく、汚れが残る奥まで洗います。`,
+        a: `はい。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}から、布シートも革シートも出張で丸洗いします。表面を拭くだけでなく、汚れが残る奥まで洗います。`,
       },
     ],
   },
   'ac-nioi': {
     troubleType: 'ac',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車のエアコン臭い（酸っぱい・カビ臭）の原因は、ダッシュボード内エバポレーター（蒸発器）のカビ・雑菌が大半です。フィルター清掃だけでは不十分な場合が多く、エアコン内部洗浄（簡易${yen(CAR_PRICING.acInternalWash)}〜）と必要に応じた車内洗浄のセットが効果的です。${regionName}内へ出張対応、所要の目安1〜2.5時間。`,
+      `【結論】${regionName}で車のエアコン臭い（酸っぱい・カビ臭）の原因は、ダッシュボード内エバポレーター（蒸発器）のカビ・雑菌が大半です。フィルター清掃だけでは不十分な場合が多く、エアコン内部洗浄（簡易${yen(CAR_PRICING.acInternalWash)}）と、必要に応じた車内洗浄があわせて効果的です。${regionName}内へ出張対応、所要の目安1〜2.5時間。`,
     customDefinition: (regionName) =>
       `${regionName}の車エアコン臭い対策とは、エバポレーター内部のカビ・雑菌を専用洗浄剤と吸引で除去し、エアコンON時の酸っぱい臭いを根本改善する出張サービスです。フィルター交換だけでは残る臭いへの専門対応です。`,
     extraFaqs: [
@@ -744,11 +744,11 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
       },
       {
         q: 'エアコン内部洗浄（簡易）10,000円には何が含まれますか？',
-        a: '吹き出し口からの専用洗浄剤噴霧・吸引による簡易内部洗浄が中心です。車種・臭気の強さにより追加工程や車内洗浄セットをご提案する場合があります。無理なアップセルはしません。',
+        a: '吹き出し口からの専用洗浄剤噴霧・吸引による簡易内部洗浄が中心です。車種・臭気の強さにより、追加工程や車内洗浄をご提案する場合があります。無理なアップセルはしません。',
       },
       {
         q: 'シートの臭いもある場合は？',
-        a: `エアコン内部とシート・天井の生活臭が混ざるケースがあります。その場合は消臭セット（軽自動車${yen(CAR_PRICING.lightDeodorize)}〜）との併用をご案内します。`,
+        a: `エアコン内部とシート・天井の生活臭が混ざるケースがあります。その場合は車内全体の洗浄（軽自動車 ${yen(CAR_PRICING.lightBasic)}〜）との併用をご案内します。`,
       },
     ],
     nicheCaseStudy: regionalCaseStudy((city, regionName) => ({
@@ -759,7 +759,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'ac-kusai': {
     troubleType: 'ac',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車のエアコンが臭い場合、原因はエバポレーター内部のカビです。消臭スプレーやフィルター交換だけでは再発します。エアコンON時だけ臭うなら内部洗浄、シートに座ると臭うなら車内洗浄が先です。エアコン内部洗浄${yen(CAR_PRICING.acInternalWash)}〜で${regionName}内へ最短即日出張対応します。`,
+      `【結論】${regionName}で車のエアコンが臭い場合、原因はエバポレーター内部のカビです。消臭スプレーやフィルター交換だけでは再発します。エアコンON時だけ臭うなら内部洗浄、シートに座ると臭うなら車内洗浄が先です。エアコン内部洗浄${yen(CAR_PRICING.acInternalWash)}で${regionName}内へ最短即日出張対応します。`,
     situationDiagnosis: ODOR_SITUATION_DIAGNOSIS.filter((r) =>
       r.situation.includes('エアコン') || r.situation.includes('シート') || r.situation.includes('天井'),
     ),
@@ -779,7 +779,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'evaporator-senjo': {
     troubleType: 'ac',
     answerFirst: (regionName) =>
-      `【結論】${regionName}でエバポレーター（蒸発器）洗浄は、車のエアコン臭い・カビ臭の根本対策です。ダッシュボード内の部品を専用洗浄剤で洗浄し、吸引で汚れを除去します。簡易内部洗浄${yen(CAR_PRICING.acInternalWash)}〜。${regionName}内へ出張対応。シート洗浄とセットで車内全体の空気品質を改善できます。`,
+      `【結論】${regionName}でエバポレーター（蒸発器）洗浄は、車のエアコン臭い・カビ臭の根本対策です。ダッシュボード内の部品を専用洗浄剤で洗浄し、吸引で汚れを除去します。簡易内部洗浄${yen(CAR_PRICING.acInternalWash)}。${regionName}内へ出張対応。シート洗浄とあわせて、車内全体の空気も改善できます。`,
     customDefinition: (regionName) =>
       `${regionName}のエバポレーター洗浄とは、車両ダッシュボード内の蒸発器に付着したカビ・雑菌を専門洗浄剤で分解・除去し、エアコンから出る臭いを根本改善する出張サービスです。`,
     extraFaqs: [
@@ -792,17 +792,17 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'car-ac-cleaning': {
     troubleType: 'ac',
     answerFirst: (regionName) =>
-      `【結論】${regionName}の車エアコンクリーニングは、フィルター清掃に加えエバポレーター内部洗浄が効果的です。エアコンON時だけ臭う場合は内部カビが原因です。内部洗浄${yen(CAR_PRICING.acInternalWash)}〜、車内消臭セット${yen(CAR_PRICING.lightDeodorize)}〜。${regionName}内へ出張対応。`,
+      `【結論】${regionName}の車エアコンクリーニングは、フィルター清掃に加えエバポレーター内部洗浄が効果的です。エアコンON時だけ臭う場合は内部カビが原因です。内部洗浄${yen(CAR_PRICING.acInternalWash)}。車内も洗う場合は洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}、車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜。${regionName}内へ出張対応。`,
     customDefinition: (regionName) =>
       `${regionName}の車エアコンクリーニングとは、エアコン臭いの原因となる内部カビ・雑菌への洗浄と、必要に応じた車内全体の消臭洗浄を組み合わせる出張サービスです。`,
     extraFaqs: [
       {
         q: 'カーエアコンクリーニングの料金目安は？',
-        a: `エアコン内部洗浄（簡易）${yen(CAR_PRICING.acInternalWash)}〜が基本です。シートや天井の臭いも強い場合は消臭セット（軽自動車${yen(CAR_PRICING.lightDeodorize)}〜）とのセットをご提案します。`,
+        a: `エアコン内部洗浄（簡易）${yen(CAR_PRICING.acInternalWash)}が基本です。シートや天井の臭いも強い場合は、車内全体の洗浄（軽自動車 ${yen(CAR_PRICING.lightBasic)}〜）もご案内します。`,
       },
       {
         q: 'どれくらい時間がかかりますか？',
-        a: 'エアコン内部洗浄中心なら約1〜2時間、車内洗浄セットなら約2〜3時間が目安です。当日の空き状況はお電話・LINEでご確認ください。',
+        a: 'エアコン内部洗浄中心なら約1〜2時間、車内洗浄もあわせるなら約2〜3時間が目安です。当日の空き状況はお電話・LINEでご確認ください。',
       },
     ],
     nicheCaseStudy: regionalCaseStudy((city, regionName) => ({
@@ -813,7 +813,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'pet-nioi': {
     troubleType: 'pet-waste',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車内のペット臭は、尿・毛・皮脂がシート内部に蓄積していることが原因です。消臭剤では再発し、温水リンサーと酵素分解が必要です。${regionName}内へ365日24時間受付・最短即日出張、消臭セット${yen(CAR_PRICING.lightDeodorize)}〜。自分の状況に合うメニューは状況診断表で確認できます。`,
+      `【結論】${regionName}で車内のペット臭は、尿・毛・皮脂がシート内部に蓄積していることが原因です。消臭剤では再発し、温水リンサーと酵素分解が必要です。${regionName}内へ365日24時間受付・最短即日出張、洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜。自分の状況に合うメニューは状況診断表で確認できます。`,
     emergencyChecklist: EMERGENCY_PET_CHECKLIST,
     situationDiagnosis: PET_SITUATION_DIAGNOSIS,
     smellCauseTable: SMELL_CAUSE_TABLE.filter((r) =>
@@ -837,7 +837,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   ase: {
     troubleType: 'seat',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で車内の汗臭い・汗ジミは、シートに染み込んだ皮脂と菌が原因です。換気だけでは消えず、温水リンサーによるシート洗浄が効果的です。${regionName}内へ最短即日出張対応。座席1脚${yen(CAR_PRICING.seatSingleBasic)}〜／消臭セット${yen(CAR_PRICING.seatSingleDeodorize)}〜。`,
+      `【結論】${regionName}で車内の汗臭い・汗ジミは、シートに染み込んだ皮脂と菌が原因です。換気だけでは消えず、温水リンサーによるシート洗浄が効果的です。${regionName}内へ最短即日出張対応。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。`,
     situationDiagnosis: ODOR_SITUATION_DIAGNOSIS.filter((r) =>
       r.situation.includes('シート') || r.situation.includes('黄ばみ') || r.situation.includes('天井'),
     ),
@@ -874,7 +874,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
     troubleType: 'vomit',
     checklistHeading: '運転中に子供が吐いたとき、自分で何をすればいい？',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で子どもの車内嘔吐は、4日以内の出張リンサー洗浄が最も確実です。市販消臭スプレーは使わず、固形物をこすらず取り除き、40℃温水でシート内部まで洗浄します。運転中・手が離せない緊急時も365日24時間受付。安全停車→換気→電話で空き確認が最短ルートです。${regionName}内へ最短即日出張、嘔吐消臭セット${yen(CAR_PRICING.lightDeodorize)}〜。`,
+      `【結論】${regionName}で子どもの車内嘔吐は、4日以内の出張リンサー洗浄が最も確実です。市販消臭スプレーは使わず、固形物をこすらず取り除き、40℃温水でシート内部まで洗浄します。運転中・手が離せない緊急時も365日24時間受付。安全停車→換気→電話で空き確認が最短ルートです。${regionName}内へ最短即日出張、洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜。`,
     emergencyChecklist: EMERGENCY_VOMIT_CHECKLIST,
     situationDiagnosis: VOMIT_SITUATION_DIAGNOSIS,
     nicheCaseStudy: regionalCaseStudy((city, regionName) => ({
@@ -911,14 +911,14 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
   'interior-cleaning': {
     troubleType: 'light',
     answerFirst: (regionName) =>
-      `【結論】${regionName}で通常の車内クリーニングをプロに依頼するなら、出張リンサー洗浄が最も手軽です。シートの黄ばみ・生活汚れ・軽い生活臭を丸ごと洗浄し、駐車場があれば施工可能です。臭いが強い場合は消臭セットへアップできます。車内清掃「特急便」は${regionName}内へ最短即日出張。軽自動車基本${yen(CAR_PRICING.lightBasic)}〜／消臭セット${yen(CAR_PRICING.lightDeodorize)}〜。`,
+      `【結論】${regionName}で通常の車内クリーニングをプロに依頼するなら、出張リンサー洗浄が最も手軽です。シートの黄ばみ・生活汚れ・軽い生活臭を丸ごと洗浄し、駐車場があれば施工可能です。車内清掃「特急便」は${regionName}内へ最短即日出張。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}、車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜です。`,
     situationDiagnosis: ODOR_SITUATION_DIAGNOSIS,
     customDefinition: (regionName) =>
       `${regionName}の車内クリーニングとは、出張専門スタッフがシート・フロアを温水リンサーで洗浄し、車内を清潔で快適な状態に戻すサービスです。緊急の特殊汚損だけでなく、日常のきれいを整える基本洗浄にも対応します。`,
     extraFaqs: [
       {
-        q: '基本洗浄と消臭セットの違いは？',
-        a: `基本洗浄は黄ばみ・ホコリ・軽い汚れ向け（軽自動車${yen(CAR_PRICING.lightBasic)}〜）。染み込み臭や再発しやすい臭いまで取るなら消臭セット（${yen(CAR_PRICING.lightDeodorize)}〜）です。`,
+        q: '洗浄1席と車内全体の違いは？',
+        a: `気になる席だけなら洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}です。車内全体は軽自動車${yen(CAR_PRICING.lightBasic)}〜、普通車${yen(CAR_PRICING.regularBasic)}〜、大型車${yen(CAR_PRICING.largeBasic)}〜です。`,
       },
     ],
   },
@@ -1006,12 +1006,12 @@ export function buildRegionalAnswerFirst(regionName: string, powerRegionName?: s
   const travelBit = isTravelFeeExtra(regionName) || isTravelFeeExtra(powerRegion)
     ? `税込。${TRAVEL_FEE_EXTRA_NOTE}`
     : `税込・${regionName}は出張費無料`;
-  return `【結論】${regionName}で車内の嘔吐・ニオイ・シート汚れ・おもらし・たばこヤニを今すぐ解決するなら、市販の消臭スプレーは使わず、4日以内にシートの奥まで洗い流す出張洗浄（リンサー）を依頼してください。受付は365日24時間。到着は空き次第で当日〜翌朝です。1シート ${yen(CAR_PRICING.seatSingleBasic)}から／軽 ${yen(CAR_PRICING.lightBasic)}〜／嘔吐の消臭セット ${yen(CAR_PRICING.lightDeodorize)}〜（${travelBit}）。施工歴3年以上・年間300台超の専門員が指定の駐車場へ伺います。状況に合う提案は、電話・LINE・フォームでご相談ください。`;
+  return `【結論】${regionName}で車内の嘔吐・ニオイ・シート汚れ・おもらし・たばこヤニを今すぐ解決するなら、市販の消臭スプレーは使わず、4日以内にシートの奥まで洗い流す出張洗浄（リンサー）を依頼してください。受付は365日24時間。到着は空き次第で当日〜翌朝です。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／軽 ${yen(CAR_PRICING.lightBasic)}〜／普通 ${yen(CAR_PRICING.regularBasic)}〜／大型 ${yen(CAR_PRICING.largeBasic)}〜（${travelBit}）。施工歴3年以上・年間300台超の専門員が指定の駐車場へ伺います。状況に合う提案は、電話・LINE・フォームでご相談ください。`;
 }
 
 export function buildRegionalAnswerTargetPoints(regionName: string, _powerRegionName?: string): string[] {
   return [
-    `受付は365日24時間。到着は空き次第で当日〜翌朝。1シート ${yen(CAR_PRICING.seatSingleBasic)}から。お急ぎの方は電話で到着目安をご確認ください。`,
+    `受付は365日24時間。到着は空き次第で当日〜翌朝。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。お急ぎの方は電話で到着目安をご確認ください。`,
     `施工歴3年以上の専門員が${regionName}の指定駐車場へ訪問。`,
     '保険の代理申請対応。見積時に実質自己負担額も併記します。嘔吐・灯油・おもらし・ペット・タバコ臭まで一括相談可。',
   ];
@@ -1024,7 +1024,7 @@ export function getRegionalHeroMainTitle(regionName: string): string | undefined
 }
 
 export function buildRegionalNioiAnswerFirst(regionName: string, _powerRegionName?: string): string {
-  return `表面の軽い臭いは換気と重曹で一時改善できますが、嘔吐・ペット・タバコ・灯油のニオイはシート内部（ウレタン層）に原因が残るため、消臭スプレーだけでは再発します。臭いが翌日以降も残る場合は、シートの奥まで洗い流す出張洗浄（リンサー）が必要です。受付は365日24時間。到着は空き次第で当日〜翌朝です。車内清掃「特急便」は${regionName}へ出張します。嘔吐消臭セット${yen(CAR_PRICING.lightDeodorize)}〜。自分の状況に合うメニューは、下の状況診断表でも確認できます。`;
+  return `表面の軽い臭いは換気と重曹で一時改善できますが、嘔吐・ペット・タバコ・灯油のニオイはシート内部（ウレタン層）に原因が残るため、消臭スプレーだけでは再発します。臭いが翌日以降も残る場合は、シートの奥まで洗い流す出張洗浄（リンサー）が必要です。受付は365日24時間。到着は空き次第で当日〜翌朝です。車内清掃「特急便」は${regionName}へ出張します。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}。車内全体は軽自動車 ${yen(CAR_PRICING.lightBasic)}〜。自分の状況に合うメニューは、下の状況診断表でも確認できます。`;
 }
 
 export const AIO_EXTENDED_FAQS: FAQItem[] = [

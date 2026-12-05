@@ -12,7 +12,7 @@ import {
 } from './prefecturePageMeta.ts';
 import { TEL } from '../lib/site.ts';
 
-const PRICE = `軽${yen(CAR_PRICING.lightBasic)}〜`;
+const PRICE = `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`;
 
 test('one copy record per prefecture, in regions.ts order', () => {
   assert.equal(prefectureCopyCoversRegions(), true);

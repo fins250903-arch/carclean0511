@@ -118,7 +118,7 @@ export function resolveBatch3FirstView(
   return null;
 }
 
-const seatPrice = `座席1脚 税込${yen(CAR_PRICING.seatSingleBasic)}〜`;
+const seatPrice = `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`;
 
 function ozoneFaq(): FAQItem {
   return {
