@@ -15,7 +15,7 @@ export default function FloatingCTA() {
                     >
                         <span className="text-[10px] font-bold leading-none opacity-95">必ずお返事！</span>
                         <span className="text-[15px] font-black leading-tight text-center">LINE問合せ</span>
-                        <span className="text-[10px] font-bold leading-none opacity-90">写真で即見積</span>
+                        <span className="text-[10px] font-bold leading-none opacity-90">LINEで相談</span>
                     </a>
                     <a
                         href="tel:07084280866"

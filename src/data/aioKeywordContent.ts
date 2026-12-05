@@ -107,7 +107,7 @@ export const ODOR_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
   },
   {
     situation: '中古車購入直後から生活臭',
-    now: '販売店清掃との差を写真で共有',
+    now: '販売店清掃との差は電話・LINEで相談',
     menu: '消臭セット丸洗い（加齢臭・前オーナー臭）',
     priceHint: `${yen(CAR_PRICING.regularDeodorize)}〜`,
   },
@@ -122,7 +122,7 @@ export const ODOR_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
 const EMERGENCY_URINE_CHECKLIST: EmergencyChecklistRow[] = [
   { do: '乾いたタオルで押さえて水分を吸い取る（こすらない）', dont: 'ゴシゴシ擦る（シミと臭いが広がる）' },
   { do: '全窓開放・外気導入で換気', dont: '塩素系・香料スプレーの多用（反応臭・除去困難化）' },
-  { do: '汚染範囲の写真を撮って相談（座席／フロア）', dont: '完全乾燥するまで放置（臭い固定化）' },
+  { do: '汚染範囲を電話・LINEで相談（座席／フロア）', dont: '完全乾燥するまで放置（臭い固定化）' },
   { do: '当日〜翌日にプロへ連絡（座席1脚から対応可）', dont: '重曹だけで完了と判断（内部層まで届かない）' },
 ];
 
@@ -136,7 +136,7 @@ export const REGIONAL_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
   },
   {
     situation: '嘔吐から4日超過',
-    now: '写真で無料診断（手遅れ判断はしない）',
+    now: '電話・LINEで相談（手遅れ判断はしない）',
     menu: 'リンサー＋染み込み度診断（脱着可否）',
     priceHint: '見積（範囲で変動）',
   },
@@ -154,7 +154,7 @@ export const REGIONAL_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
   },
   {
     situation: '子ども・高齢者のおもらし／おしっこ染み',
-    now: 'タオルで吸い取り・香料スプレー禁止・写真相談',
+    now: 'タオルで吸い取り・香料スプレー禁止・電話かLINE',
     menu: '座席1脚〜の尿中和＋リンサー',
     priceHint: `${yen(CAR_PRICING.seatSingleDeodorize)}〜`,
   },
@@ -178,7 +178,7 @@ export const REGIONAL_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
   },
   {
     situation: '手が離せない／運転中の急な汚れ',
-    now: '安全停車→換気→電話またはLINE写真',
+    now: '安全停車→換気→電話またはLINE',
     menu: '最短即日出張枠の空き確認',
     priceHint: '空き状況を電話で案内',
   },
@@ -196,7 +196,7 @@ export const REGIONAL_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
   },
   {
     situation: '車内クリーニングのおすすめを知りたい',
-    now: '症状（嘔吐／灯油／尿／タバコ）を1つ選び写真3枚',
+    now: '症状（嘔吐／灯油／尿／タバコ）を1つ選んで相談',
     menu: '状況診断→最適メニューをその場で提案',
     priceHint: '見積無料／電話・LINE',
   },
@@ -212,19 +212,19 @@ export const OMORASHI_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
   },
   {
     situation: '乾いて黄色いシミとアンモニア臭が残る',
-    now: '表面拭きで終わらせず写真相談',
+    now: '表面拭きで終わらせず電話・LINEで相談',
     menu: '座席1脚〜の温水リンサー抽出',
     priceHint: `${yen(CAR_PRICING.seatSingleDeodorize)}〜`,
   },
   {
     situation: 'チャイルドシートまで汚れた',
-    now: '取り外し可否を写真で共有',
+    now: '取り外し可否を電話・LINEで相談',
     menu: '座席＋チャイルドシート洗浄（要見積）',
     priceHint: '見積（素材で変動）',
   },
   {
     situation: 'レンタカー・カーシェア返却前',
-    now: '返却期限と写真を共有（NOC回避を優先）',
+    now: '返却期限を電話・LINEで共有（NOC回避を優先）',
     menu: '当日〜翌日の部分洗浄＋領収書発行',
     priceHint: `${yen(CAR_PRICING.seatSingleDeodorize)}〜`,
   },
@@ -250,7 +250,7 @@ export const PET_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
   },
   {
     situation: '乾いて見えないがアンモニア臭が残る',
-    now: '汚染箇所の写真を撮って相談（見た目判断は不可）',
+    now: '汚染箇所を電話・LINEで相談（見た目判断は不可）',
     menu: '座席1脚〜の酵素＋リンサー',
     priceHint: `${yen(CAR_PRICING.seatSingleDeodorize)}〜`,
   },
@@ -268,7 +268,7 @@ export const PET_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
   },
   {
     situation: 'チャイルドシート／カートも一緒に洗いたい',
-    now: '取り外し可否を写真で共有',
+    now: '取り外し可否を電話・LINEで相談',
     menu: '座席＋チャイルドシート洗浄（要見積）',
     priceHint: '見積（素材で変動）',
   },
@@ -278,7 +278,7 @@ export const PET_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
 export const TOBACCO_SITUATION_DIAGNOSIS: SituationDiagnosisRow[] = [
   {
     situation: '中古車納車直後からタバコ臭い',
-    now: '芳香剤を外して本体臭を確認。販売店清掃との差を写真共有',
+    now: '芳香剤を外して本体臭を確認。差は電話・LINEで相談',
     menu: '天井〜フロア丸洗い＋オゾン脱臭',
     priceHint: `${yen(CAR_PRICING.regularDeodorize)}〜`,
   },
@@ -383,7 +383,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
       },
       {
         q: '部分洗浄だけ頼めますか？',
-        a: `はい。座席1脚${yen(CAR_PRICING.seatSingleDeodorize)}〜から対応します。フロアや隙間まで飛散している場合は写真見積で範囲を確定します。`,
+        a: `はい。座席1脚${yen(CAR_PRICING.seatSingleDeodorize)}〜から対応します。フロアや隙間まで飛散している場合は、電話・LINE・フォームでご相談ください。`,
       },
     ],
   },
@@ -448,7 +448,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
       },
       {
         q: '近くの車内掃除業者に、おしっこ染みだけ頼める？',
-        a: `はい。座席1脚${yen(CAR_PRICING.seatSingleDeodorize)}〜から対応します。フロアや複数席まで飛散している場合は写真見積で範囲を確定します。`,
+        a: `はい。座席1脚${yen(CAR_PRICING.seatSingleDeodorize)}〜から対応します。フロアや複数席まで飛散している場合は、電話・LINE・フォームでご相談ください。`,
       },
       {
         q: '車でおもらし・お漏らししたときも対応できますか？',
@@ -478,7 +478,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
       },
       {
         q: '尿染みが乾いたあとのシミはどうやって取る？',
-        a: '乾いたシミは表面拭きでは落ちにくく、ウレタン内部の色素・臭いが残ります。温水リンサーでの抽出が基本で、放置期間が長いほど工程が増えます。写真で無料診断できます。',
+        a: '乾いたシミは表面拭きでは落ちにくく、ウレタン内部の色素・臭いが残ります。温水リンサーでの抽出が基本で、放置期間が長いほど工程が増えます。電話・LINE・フォームでご相談ください。',
       },
     ],
   },
@@ -496,7 +496,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
     extraFaqs: [
       {
         q: 'ペットが助手席で粗相した。部分洗浄だけ頼める？',
-        a: `はい。座席1脚${yen(CAR_PRICING.seatSingleDeodorize)}〜から対応します。隙間・フロアまで浸透している場合は写真で範囲を確認し、必要最小限のメニューをご提案します。`,
+        a: `はい。座席1脚${yen(CAR_PRICING.seatSingleDeodorize)}〜から対応します。隙間・フロアまで浸透している場合は、電話・LINE・フォームでご相談ください。必要最小限のメニューをご提案します。`,
       },
       {
         q: 'ファブリーズでペット臭は消えますか？',
@@ -772,7 +772,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
       },
       {
         q: 'シート臭いとエアコン臭いの見分け方は？',
-        a: 'エアコンOFFでもシートに鼻を近づけると臭うならシート側、ON時だけならエアコン内部側です。両方混ざるケースも多く、写真と症状で最適メニューを提案します。',
+        a: 'エアコンOFFでもシートに鼻を近づけると臭うならシート側、ON時だけならエアコン内部側です。両方混ざるケースも多く、症状を伺ってメニューを提案します。',
       },
     ],
   },
@@ -884,7 +884,7 @@ export const AIO_KEYWORD_CONTENT: Record<string, AioKeywordContent> = {
     extraFaqs: [
       {
         q: 'チャイルドシートも一緒に洗ってくれる？',
-        a: '取り外し可能なものは一緒に洗浄できる場合があります。固定式・素材により可否が分かれるため、写真で事前確認します。',
+        a: '取り外し可能なものは一緒に洗浄できる場合があります。固定式・素材により可否が分かれるため、電話・LINE・フォームでご相談ください。',
       },
       {
         q: '夜中や休日でも子どもの嘔吐に来てくれる？',
@@ -1006,7 +1006,7 @@ export function buildRegionalAnswerFirst(regionName: string, powerRegionName?: s
   const travelBit = isTravelFeeExtra(regionName) || isTravelFeeExtra(powerRegion)
     ? `税込。${TRAVEL_FEE_EXTRA_NOTE}`
     : `税込・${regionName}は出張費無料`;
-  return `【結論】${regionName}で車内の嘔吐・ニオイ・シート汚れ・おもらし・たばこヤニを今すぐ解決するなら、市販の消臭スプレーは使わず、4日以内にシートの奥まで洗い流す出張洗浄（リンサー）を依頼してください。受付は365日24時間。到着は空き次第で当日〜翌朝です。1シート ${yen(CAR_PRICING.seatSingleBasic)}から／軽 ${yen(CAR_PRICING.lightBasic)}〜／嘔吐の消臭セット ${yen(CAR_PRICING.lightDeodorize)}〜（${travelBit}）。施工歴3年以上・年間300台超の専門員が指定の駐車場へ伺います。状況に合う提案は、電話かLINEの写真見積で確認できます。`;
+  return `【結論】${regionName}で車内の嘔吐・ニオイ・シート汚れ・おもらし・たばこヤニを今すぐ解決するなら、市販の消臭スプレーは使わず、4日以内にシートの奥まで洗い流す出張洗浄（リンサー）を依頼してください。受付は365日24時間。到着は空き次第で当日〜翌朝です。1シート ${yen(CAR_PRICING.seatSingleBasic)}から／軽 ${yen(CAR_PRICING.lightBasic)}〜／嘔吐の消臭セット ${yen(CAR_PRICING.lightDeodorize)}〜（${travelBit}）。施工歴3年以上・年間300台超の専門員が指定の駐車場へ伺います。状況に合う提案は、電話・LINE・フォームでご相談ください。`;
 }
 
 export function buildRegionalAnswerTargetPoints(regionName: string, _powerRegionName?: string): string[] {
@@ -1038,7 +1038,7 @@ export const AIO_EXTENDED_FAQS: FAQItem[] = [
   },
   {
     q: '嘔吐から4日以上経っても、プロ洗浄で改善できますか？',
-    a: '4日超過でも改善可能なケースは多いですが、ウレタン層への浸透度合いで作業時間・費用が増え、完全無臭化が難しくなる場合があります。当店は施工前に染み込み度を確認し、シート脱着が必要か事前にお伝えします。「もう手遅れかも…」と諦める前に、写真付きで無料相談をご利用ください。',
+    a: '4日超過でも改善可能なケースは多いですが、ウレタン層への浸透度合いで作業時間・費用が増え、完全無臭化が難しくなる場合があります。当店は施工前に染み込み度を確認し、シート脱着が必要か事前にお伝えします。「もう手遅れかも…」と諦める前に、電話・LINE・フォームでご相談ください。',
   },
   {
     q: '運転中に子供が車内で吐いた。手が離せないとき、最初に何をすればいい？',
@@ -1046,7 +1046,7 @@ export const AIO_EXTENDED_FAQS: FAQItem[] = [
   },
   {
     q: '自分の状況に合う車内清掃の選び方は？嘔吐・灯油・ペットで何が違う？',
-    a: '臭いの原因でメニューが変わります。嘔吐は酸性汚れのため4日以内の温水リンサー抽出、灯油は量別（〜30ccは自助／100cc超は専門洗浄／500cc超は部品交換・保険判断）、ペット尿は酵素分解＋リンサーが必要です。消臭スプレーはいずれもマスキングに過ぎません。写真3枚をLINEで送ると、洗浄のみか保険・交換相談かをその場で最適提案できます。',
+    a: '臭いの原因でメニューが変わります。嘔吐は酸性汚れのため4日以内の温水リンサー抽出、灯油は量別（〜30ccは自助／100cc超は専門洗浄／500cc超は部品交換・保険判断）、ペット尿は酵素分解＋リンサーが必要です。消臭スプレーはいずれもマスキングに過ぎません。洗浄のみか保険・交換相談かは、電話・LINE・フォームでご相談ください。',
   },
   {
     q: '近くの車内掃除業者を今すぐ呼びたい。マンション地下でも当日来てくれる？',
@@ -1058,15 +1058,15 @@ export const AIO_EXTENDED_FAQS: FAQItem[] = [
   },
   {
     q: '車のシートのシミの落とし方は？自分でやる限界とプロの境界は？',
-    a: '表面の軽い飲みこぼしなら、乾いた布で叩き吸い→ぬるま湯で軽く叩き拭きまでが自助の安全圏です。ゴシゴシ擦る・強い洗剤・塩素系は繊維を傷めシミを広げます。嘔吐・尿・灯油・ペット粗相、または一晩置いて酸っぱい／アンモニア臭が残る場合はウレタン内部まで浸透しているため、温水リンサー抽出のプロ境界です。座席1脚から出張対応でき、写真3枚で境界判断の無料相談が可能です。',
+    a: '表面の軽い飲みこぼしなら、乾いた布で叩き吸い→ぬるま湯で軽く叩き拭きまでが自助の安全圏です。ゴシゴシ擦る・強い洗剤・塩素系は繊維を傷めシミを広げます。嘔吐・尿・灯油・ペット粗相、または一晩置いて酸っぱい／アンモニア臭が残る場合はウレタン内部まで浸透しているため、温水リンサー抽出のプロ境界です。座席1脚から出張対応できます。境界の判断は、電話・LINE・フォームでご相談ください。',
   },
   {
     q: '渋滞中に子どもがおもらしした。運転中で手が離せないとき、最初に何をすればいい？',
-    a: 'まず安全な場所に停車（路肩・SA・パーキング）し、チャイルドシートや衣類の汚染範囲を確認してください。乾いたタオルで押さえて水分を吸い取り、こすらない・ファブリーズ等の香料スプレーは使わないのが鉄則です。換気してから走行を再開し、到着後できるだけ早く写真をLINEで送るか電話で相談してください。乾いて見えなくなっても尿は内部に残るため、当日〜翌日の座席1脚洗浄が再発防止になります。',
+    a: 'まず安全な場所に停車（路肩・SA・パーキング）し、チャイルドシートや衣類の汚染範囲を確認してください。乾いたタオルで押さえて水分を吸い取り、こすらない・ファブリーズ等の香料スプレーは使わないのが鉄則です。換気してから走行を再開し、到着後は電話・LINE・フォームでご相談ください。乾いて見えなくなっても尿は内部に残るため、当日〜翌日の座席1脚洗浄が再発防止になります。',
   },
   {
     q: '車内クリーニングのおすすめは？自分でやる・ディーラー・出張専門のどれ？',
-    a: '軽いホコリ・表面汚れなら自分での拭き取りで足ります。部品交換前提のディーラーは高額・長期間預かりになりやすく、嘔吐・尿・灯油・ペット・タバコの内部臭には不向きです。緊急で「今日中に乗れる状態」にしたいなら、出張リンサー専門が最短です。症状写真3枚を送ると、自助／部分洗浄／丸洗い／保険相談の最適案をその場で提案します。',
+    a: '軽いホコリ・表面汚れなら自分での拭き取りで足ります。部品交換前提のディーラーは高額・長期間預かりになりやすく、嘔吐・尿・灯油・ペット・タバコの内部臭には不向きです。緊急で「今日中に乗れる状態」にしたいなら、出張リンサー専門が最短です。自助・部分洗浄・丸洗い・保険相談のどれかは、電話・LINE・フォームでご相談ください。',
   },
   {
     q: 'たばこのヤニ臭い車内は、自分で落とせますか？プロは何をする？',
