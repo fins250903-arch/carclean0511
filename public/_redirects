@@ -185,6 +185,11 @@
 # rules so it counts against the static-redirect budget, not the dynamic one.
 /aio https://carinteriorcleaning.jp/aio/ 301
 
+# `/touyu-hoken` is the same page as `/touyu-hoken/`. html_handling would
+# answer the slashless URL with a relative 307. This static 301 stays above
+# the pattern rules, same as `/aio`.
+/touyu-hoken https://carinteriorcleaning.jp/touyu-hoken/ 301
+
 # Ads Editor often requests region URLs without a trailing slash. Cloudflare's
 # html_handling would answer those with a relative 307; an absolute 301 is stable.
 # These pattern rules must stay last: Cloudflare counts every rule after the first

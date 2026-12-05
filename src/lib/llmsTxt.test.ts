@@ -11,6 +11,7 @@ import { regions } from '../data/regions.ts';
 import { generateRegionMetadata } from './seo.ts';
 import { regionPath } from './niche.ts';
 import { isIncludedInSitemap, loadRedirectSources } from './sitemapPolicy.ts';
+import { TOUYU_HOKEN_HUB_PATH, TOUYU_PREFECTURES, touyuHokenPath } from '../data/touyuHoken.ts';
 import { canonicalUrl, LINE_URL, OPERATOR, STORE_NAME, TEL } from './site.ts';
 import { buildLlmsTxt, listKeptCityPages } from './llmsTxt.ts';
 
@@ -20,7 +21,7 @@ test('llms.txt follows the llmstxt.org outline and stays short', () => {
   assert.match(text, new RegExp(`^# ${STORE_NAME}\\n\\n> `));
   assert.equal(text.endsWith('\n'), true);
   const lineCount = text.trimEnd().split('\n').length;
-  assert.ok(lineCount < 180, `expected well under 200 lines, got ${lineCount}`);
+  assert.ok(lineCount < 240, `expected the touyu list plus the short outline, got ${lineCount}`);
   assert.equal(text.includes('## ページ'), true);
   assert.equal(text.includes('## 都道府県別のページ'), true);
   assert.equal(text.includes('## ブログ'), true);
@@ -76,8 +77,9 @@ test('page links start with /aio/, then prefecture LPs, then /blog/', () => {
     assert.equal(text.slice(carAt, busAt).includes('###'), false, region.id);
   }
 
-  assert.equal(text.includes('/regions/kumamoto'), false);
-  assert.equal(text.includes('熊本'), false);
+  assert.equal(text.includes('](https://carinteriorcleaning.jp/regions/kumamoto/)'), false);
+  assert.equal(text.includes('https://carinteriorcleaning.jp/regions/kumamoto-truck/'), false);
+  assert.equal(text.includes('https://carinteriorcleaning.jp/regions/kumamoto-bus/'), false);
 });
 
 test('主な市区ページ lists kept self-canonical city pages only', () => {
@@ -99,7 +101,7 @@ test('主な市区ページ lists kept self-canonical city pages only', () => {
   );
 
   const sources = loadRedirectSources();
-  const block = text.split('## 主な市区ページ\n\n')[1]?.split('\n## ブログ')[0] ?? '';
+  const block = text.split('## 主な市区ページ\n\n')[1]?.split('\n## ')[0] ?? '';
   const lines = block.trim().split('\n').filter((line) => line.length > 0);
   assert.equal(lines.length, expected.length);
   assert.equal(text.indexOf('## 主な市区ページ') > text.lastIndexOf('### '), true);
@@ -136,10 +138,35 @@ test('主な市区ページ lists kept self-canonical city pages only', () => {
     '/regions/fukuoka/area/chikuho/',
     '/regions/fukuoka/area/fukuoka-city-bus/',
     '/regions/miyagi/area/sendai/',
-    '/regions/kumamoto/',
   ]) {
     assert.equal(text.includes(dropped), false, dropped);
   }
+});
+
+test('灯油こぼし（車両保険）lists the hub and every prefecture page', () => {
+  const heading = '## 灯油こぼし（車両保険・工場お預かり）';
+  assert.equal(text.split(heading).length, 2);
+  const block = text.split(`${heading}\n\n`)[1]?.split('\n## ')[0] ?? '';
+  assert.equal(
+    block.startsWith(
+      `出張の灯油洗浄（1席${yen(CAR_PRICING.kerosenePerSeat)}）とは別です。車両保険を使う場合のみ、代車と入れ替えてお車をお預かりします。車両保険を使わない場合は、お預かり洗浄はおすすめしません。`,
+    ),
+    true,
+  );
+  assert.equal(block.includes(canonicalUrl(TOUYU_HOKEN_HUB_PATH)), true);
+  assert.equal(TOUYU_PREFECTURES.length, 45);
+  const linkLines = block.split('\n').filter((line) => line.startsWith('- ['));
+  assert.equal(linkLines.length, 46);
+  for (const line of linkLines) assert.equal(line.includes('円'), false, line);
+  for (const prefecture of TOUYU_PREFECTURES) {
+    assert.equal(block.includes(canonicalUrl(touyuHokenPath(prefecture.id))), true, prefecture.id);
+  }
+  assert.equal(block.includes('北海道'), false);
+  assert.equal(block.includes('沖縄'), false);
+  const outside = text.replace(block, '');
+  assert.equal(outside.includes('熊本'), false);
+  assert.equal(outside.includes('/regions/kumamoto'), false);
+  assert.equal(text.indexOf(heading) < text.indexOf('## ブログ'), true);
 });
 
 test('bus price matches the visible pricing table', () => {

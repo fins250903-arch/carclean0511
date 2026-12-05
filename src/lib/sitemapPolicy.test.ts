@@ -181,6 +181,38 @@ test('/aio without a slash is a static 301 and does not drop /aio/ from the site
   );
 });
 
+test('/touyu-hoken without a slash is a static 301 and does not drop the hub from the sitemap', () => {
+  const redirects = readFileSync(new URL('../../public/_redirects', import.meta.url), 'utf8');
+  const lines = redirects
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'));
+  const rule = lines.findIndex((line) => line.startsWith('/touyu-hoken '));
+  const firstPattern = lines.findIndex((line) => {
+    const source = line.split(/\s+/)[0] ?? '';
+    return source.includes(':') || source.includes('*');
+  });
+  assert.equal(lines[rule], '/touyu-hoken https://carinteriorcleaning.jp/touyu-hoken/ 301');
+  assert.equal(rule < firstPattern, true);
+
+  const sources = loadRedirectSources();
+  assert.equal(sources.has('/touyu-hoken/'), false);
+  assert.equal(
+    isRedirectedSitemapUrl('https://carinteriorcleaning.jp/touyu-hoken/', sources),
+    false,
+  );
+  assert.equal(
+    isIncludedInSitemap('https://carinteriorcleaning.jp/touyu-hoken/', sources),
+    true,
+  );
+  assert.equal(
+    collectRedirectSources(
+      '/touyu-hoken https://carinteriorcleaning.jp/touyu-hoken/ 301\n/aio https://carinteriorcleaning.jp/aio/ 301\n/ /aio/ 301\n',
+    ).size,
+    1,
+  );
+});
+
 test('blog lastmod uses the later of date and updatedDate', () => {
   assert.equal(
     contentLastmod('date: 2026-02-22\nupdatedDate: 2026-10-26\n'),

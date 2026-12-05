@@ -2,7 +2,7 @@
 import { FOOTER_HQ_SENTENCE, STORE_NAME } from '../lib/site';
 
 interface Props {
-  /** Replaces the on-site travel sentence when this page is a different service. */
+  /** Service note. Shown above the Okayama headquarters line, which stays last. */
   note?: string;
 }
 
@@ -23,5 +23,6 @@ const { note } = Astro.props;
     )
   }
   <p>&copy; {new Date().getFullYear()} {STORE_NAME} All Rights Reserved.</p>
-  <p class="mt-3 text-xs font-normal leading-relaxed text-gray-400">{note ?? FOOTER_HQ_SENTENCE}</p>
+  {note && <p class="mt-3 text-xs font-normal leading-relaxed text-gray-400">{note}</p>}
+  <p class="mt-3 text-xs font-normal leading-relaxed text-gray-400">{FOOTER_HQ_SENTENCE}</p>
 </footer>

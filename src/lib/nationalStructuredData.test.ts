@@ -5,7 +5,7 @@ import { filterIndexableRegions } from '../data/noindexRegions.ts';
 import { regions } from '../data/regions.ts';
 import { mentionsJapanesePlace } from './placeNames.ts';
 import { buildArticleJsonLd } from './blogSeo.ts';
-import { buildNationalJsonLd, buildNationalPageFaqs } from './nationalStructuredData.ts';
+import { buildNationalJsonLd, buildNationalPageFaqs, NATIONAL_TOUYU_FAQ } from './nationalStructuredData.ts';
 import { buildOperatorPostalAddress, ORGANIZATION_LOGO_URL } from './structuredDataConstants.ts';
 import { OPERATOR, STORE_NAME, SITE_URL } from './site.ts';
 import { generateJsonLd } from './seo.ts';
@@ -75,6 +75,7 @@ test('national JSON-LD areaServed lists indexable prefectures and other fields o
   );
   assert.equal(area.some((item) => item.name.includes('熊本')), false);
   assert.equal(area.length, served.length);
+  assert.equal(area.length, 23);
 
   const withoutArea = JSON.parse(JSON.stringify(graph)) as Array<Record<string, unknown>>;
   const businessCopy = withoutArea.find((node) => node['@type'] === 'LocalBusiness');
@@ -121,6 +122,13 @@ test('national FAQPage matches the visible /aio/ FAQ and owner facts', () => {
   );
   assert.equal(visible.includes('5,000円'), true);
   assert.equal(mentionsJapanesePlace(visible), false);
+
+  const touyu = faqs.filter((faq) => faq.q === NATIONAL_TOUYU_FAQ.q);
+  assert.equal(touyu.length, 1);
+  assert.equal(touyu[0].a, NATIONAL_TOUYU_FAQ.a);
+  assert.equal(touyu[0].a.includes('45'), false);
+  assert.equal(touyu[0].a.includes('都府県'), false);
+  assert.equal(touyu[0].a.includes('熊本'), false);
 });
 
 test('region FAQPage does not pick up nationwide-only FAQ items', () => {

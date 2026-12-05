@@ -15,6 +15,20 @@ export const LOANER_LINE = '代車と入替で、お車をお預かり';
 export const CUSTODY_SENTENCE =
   '代車と入れ替えてお車をお預かりします。自社の施工スタッフが受け取り、自社の工場で座席と荷室を洗ってからお返しします。';
 
+/**
+ * Owner-confirmed limit for the factory-custody service.
+ * Softer than a refusal: custody is not recommended without 車両保険.
+ */
+export const INSURANCE_ONLY_SENTENCE =
+  '車両保険を使う場合のみ、代車と入れ替えてお車をお預かりします。車両保険を使わない場合は、お預かり洗浄はおすすめしません。';
+
+export const INSURANCE_ONLY_QUESTION = '車両保険を使わない場合も、お預かり洗浄はおすすめですか？';
+
+export const TOUYU_HOURS_QUESTION = '受付はいつできますか？';
+
+/** No arrival time. When a crew can come is not stated. */
+export const TOUYU_HOURS_ANSWER = '受付は365日24時間です。';
+
 export const DIRECT_QUESTION = '車内や荷室に灯油をこぼしたら、車両保険は使えますか？';
 
 export const DIRECT_ANSWER =
@@ -38,6 +52,7 @@ export type TouyuFaq = { q: string; a: string };
 
 export const TOUYU_SHARED_FAQS: readonly TouyuFaq[] = [
   { q: DIRECT_QUESTION, a: DIRECT_ANSWER },
+  { q: INSURANCE_ONLY_QUESTION, a: INSURANCE_ONLY_SENTENCE },
   { q: COST_QUESTION, a: COST_ANSWER },
   { q: DOCS_QUESTION, a: DOCS_ANSWER },
   { q: JUDGMENT_QUESTION, a: JUDGMENT_ANSWER },
@@ -53,6 +68,7 @@ export const TOUYU_SHARED_FAQS: readonly TouyuFaq[] = [
     q: '灯油のにおいが強い車に、このあと乗ってもよいですか？',
     a: 'においが強いあいだは、気分が悪くなることがあります。火のそばには置かないでください。ご自身で落とす手順はご案内していません。洗いは、お預かりした工場で行います。',
   },
+  { q: TOUYU_HOURS_QUESTION, a: TOUYU_HOURS_ANSWER },
 ];
 
 export type TouyuStep = { name: string; text: string };
@@ -1060,6 +1076,11 @@ export function touyuNeighbors(prefecture: TouyuPrefecture): TouyuPrefecture[] {
 export function touyuFaqsFor(prefecture: TouyuPrefecture): TouyuFaq[] {
   const island = touyuIslandNote(prefecture.id);
   return [...TOUYU_SHARED_FAQS, ...prefecture.faqs, ...(island ? [island.faq] : [])];
+}
+
+/** Hub FAQ. Same strings as the visible list on /touyu-hoken/. */
+export function touyuHubFaqs(): TouyuFaq[] {
+  return [...TOUYU_SHARED_FAQS];
 }
 
 /**

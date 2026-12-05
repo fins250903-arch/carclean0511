@@ -7,6 +7,7 @@ import {
   TOUYU_FOOTER_NOTE,
   TOUYU_FORM_LEAD,
   TOUYU_FORM_PLACEHOLDERS,
+  TOUYU_HOURS_ANSWER,
 } from '../../data/touyuHoken';
 
 /** Footer block only. The first-view benefit cards stay on TOUYU_BENEFITS. */
@@ -25,6 +26,7 @@ const { regionName, areaLabel, pagePath } = Astro.props;
   <div class="mx-auto max-w-3xl text-center">
     <h2 class="text-2xl font-black leading-snug md:text-3xl">ご相談受付中</h2>
     <p class="mt-3 text-base font-bold text-amber-200">電話・LINE・フォームでご相談ください。</p>
+    <p class="mt-2 text-sm font-bold text-blue-50">{TOUYU_HOURS_ANSWER}</p>
     <ul class="mt-4 space-y-2 text-base font-bold text-blue-50">
       {CONSULT_POINTS.map((point) => (
         <li>{point}</li>
