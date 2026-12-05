@@ -19,7 +19,7 @@ export function buildBlogFaqs(
     const timeBit = answer.workTime ? `作業時間は${answer.workTime}でした` : '所要時間は現車確認後にご案内します';
     faqs.push({
       q: `${place}で${topic}の出張清掃はいくらですか？`,
-      a: `${priceBit}。${timeBit}。写真を送っていただければ当日中に目安をお返しします。`,
+      a: `${priceBit}。${timeBit}。電話・LINE・フォームでご相談ください。`,
     });
 
     if (answer.method) {
@@ -41,7 +41,7 @@ export function buildBlogFaqs(
   } else {
     faqs.push({
       q: `${topic}は自分で完全に消せますか？`,
-      a: `軽微な表面汚れなら応急処置で改善することもあります。シート内部まで染み込んだ汚れや、翌日以降も残る臭いは家庭用品では取り切れないことが多いです。判断に迷うときは写真送付で当日中に目安をご案内します。`,
+      a: `軽微な表面汚れなら応急処置で改善することもあります。シート内部まで染み込んだ汚れや、翌日以降も残る臭いは家庭用品では取り切れないことが多いです。判断に迷うときは、電話・LINE・フォームでご相談ください。`,
     });
     faqs.push({
       q: `専門業者に頼む目安はいつですか？`,
@@ -51,7 +51,7 @@ export function buildBlogFaqs(
 
   faqs.push({
     q: '支払い方法と見積もりの流れは？',
-    a: '写真またはお電話で当日中に目安をご案内し、ご納得後に施工します。お支払いは現金 / クレジットカードです。追加で高額な費用を請求することはありません。',
+    a: '電話・LINE・フォームでご相談ください。ご納得後に施工します。お支払いは現金 / クレジットカードです。追加で高額な費用を請求することはありません。',
   });
 
   return faqs;
@@ -85,8 +85,8 @@ export function buildBlogHowToJsonLd(input: {
     {
       '@type': 'HowToStep',
       position: 1,
-      name: '写真で見積もり',
-      text: '汚れの写真をLINEまたはメールで送り、当日中に費用の目安を確認します。',
+      name: 'ご相談',
+      text: '電話・LINE・フォームで状況を伺い、費用の目安を確認します。',
     },
     {
       '@type': 'HowToStep',

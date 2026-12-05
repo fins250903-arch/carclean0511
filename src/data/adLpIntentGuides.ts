@@ -205,7 +205,7 @@ export const AD_LP_INTENT_GUIDES: Record<string, IntentGuideBlock> = {
       {
         label: '自分で拭いたあと',
         detail: '臭いが残ることが多い',
-        hint: '写真で相談',
+        hint: '電話・LINEで相談',
       },
     ],
   },
@@ -227,7 +227,7 @@ export const AD_LP_INTENT_GUIDES: Record<string, IntentGuideBlock> = {
       {
         label: '消臭剤を多用済み',
         detail: '反応臭・除去工程が増える場合あり',
-        hint: '写真診断推奨',
+        hint: '電話・LINEで相談',
       },
       {
         label: '猫尿・長期間放置',
@@ -243,7 +243,7 @@ export const AD_LP_INTENT_GUIDES: Record<string, IntentGuideBlock> = {
     rows: [
       { label: 'タオルで押さえて吸水', detail: 'こすって広げない', hint: '当日〜翌日連絡が理想' },
       { label: '換気（外気導入）', detail: '塩素系・香料スプレー多用', hint: '反応臭に注意' },
-      { label: '写真を撮って相談', detail: '完全乾燥して放置', hint: '座席1脚〜対応可' },
+      { label: '電話・LINEで相談', detail: '完全乾燥して放置', hint: '座席1脚〜対応可' },
     ],
   },
   'interior-cleaning': {
