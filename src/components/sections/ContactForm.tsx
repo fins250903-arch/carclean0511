@@ -23,10 +23,20 @@ export default function ContactForm({
   regionName = '',
   areaLabel = '',
   pagePath = '',
+  lead,
+  phonePlaceholder = '例：090-1234-5678',
+  postalPlaceholder = '例：530-0001',
+  postalTitle = '郵便番号は7桁で入力してください。例：123-4567 または 1234567',
 }: {
   regionName?: string;
   areaLabel?: string;
   pagePath?: string;
+  /** Replaces the postal-code explanation on pages that are not an on-site visit. */
+  lead?: string;
+  /** Example text only. Defaults keep the regional LP samples. */
+  phonePlaceholder?: string;
+  postalPlaceholder?: string;
+  postalTitle?: string;
 }) {
   const ids = inquiryDomIds();
   const areaText = visibleArea(areaLabel, regionName);
@@ -57,7 +67,9 @@ export default function ContactForm({
 
   const location = 'inquiry_bottom';
   const heading = '無料相談・お見積もり';
-  const lead = 'すべての項目が必須です。返信のためメールアドレスを、出張できるかの確認のため郵便番号を入力してください。';
+  const leadText =
+    lead ??
+    'すべての項目が必須です。返信のためメールアドレスを、出張できるかの確認のため郵便番号を入力してください。';
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -115,7 +127,7 @@ export default function ContactForm({
         <h2 id={ids.title} className="text-2xl font-black text-gray-900 md:text-3xl">
           {heading}
         </h2>
-        <p className="mt-2 text-base leading-relaxed text-gray-700">{lead}</p>
+        <p className="mt-2 text-base leading-relaxed text-gray-700">{leadText}</p>
         <p className="mt-3 rounded-xl bg-white px-4 py-3 text-sm font-bold leading-relaxed text-gray-900">
           このページの地域：{areaText}
           <span className="mt-1 block font-medium text-gray-600">
@@ -228,7 +240,7 @@ export default function ContactForm({
                 aria-required="true"
                 aria-invalid={errors.phone ? 'true' : 'false'}
                 aria-describedby={errors.phone ? ids.phoneError : undefined}
-                placeholder="例：090-1234-5678"
+                placeholder={phonePlaceholder}
                 className="w-full min-h-12 scroll-mb-32 rounded-xl border border-gray-300 bg-white px-4 py-3 text-base text-gray-900 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               />
               {errors.phone ? (
@@ -284,10 +296,10 @@ export default function ContactForm({
                 required
                 aria-required="true"
                 pattern={INQUIRY_POSTAL_PATTERN}
-                title="郵便番号は7桁で入力してください。例：123-4567 または 1234567"
+                title={postalTitle}
                 aria-invalid={errors.postal ? 'true' : 'false'}
                 aria-describedby={errors.postal ? ids.postalError : undefined}
-                placeholder="例：530-0001"
+                placeholder={postalPlaceholder}
                 className="w-full min-h-12 scroll-mb-32 rounded-xl border border-gray-300 bg-white px-4 py-3 text-base text-gray-900 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               />
               {errors.postal ? (

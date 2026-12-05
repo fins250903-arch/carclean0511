@@ -41,5 +41,9 @@ export function isNoindexRegionPathname(pathnameOrUrl: string): boolean {
   const pathname = pathnameOrUrl.includes('://')
     ? new URL(pathnameOrUrl).pathname
     : pathnameOrUrl;
+  const withSlash = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  // The Kumamoto region tree stays noindex. This factory-pickup page is a
+  // separate offer and remains indexable.
+  if (withSlash === '/regions/kumamoto/touyu-hoken/') return false;
   return NOINDEX_REGION_PATH.test(pathname);
 }

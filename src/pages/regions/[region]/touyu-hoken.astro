@@ -1,0 +1,44 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import JsonLd from '../../../components/seo/JsonLd.astro';
+import HeroImagePreload from '../../../components/seo/HeroImagePreload.astro';
+import TouyuHokenLp from '../../../components/touyu/TouyuHokenLp.astro';
+import {
+  TOUYU_PREFECTURES,
+  touyuFv,
+  touyuHokenPath,
+  type TouyuPrefecture,
+} from '../../../data/touyuHoken';
+import { buildTouyuHokenJsonLd } from '../../../lib/touyuHokenSchema';
+import { canonicalUrl } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return TOUYU_PREFECTURES.map((prefecture) => ({
+    params: { region: prefecture.id },
+    props: { prefecture },
+  }));
+}
+
+interface Props {
+  prefecture: TouyuPrefecture;
+}
+
+const { prefecture } = Astro.props;
+const path = touyuHokenPath(prefecture.id);
+const fv = touyuFv(prefecture);
+const keywords = `${prefecture.name} 灯油 こぼし, ${prefecture.cities[0]} 灯油 車, 車両保険 灯油, 荷室 灯油`;
+---
+
+<MainLayout
+  title={prefecture.title}
+  description={prefecture.description}
+  keywords={keywords}
+  canonical={canonicalUrl(path)}
+  ogImage={fv.src}
+>
+  <JsonLd slot="head" data={buildTouyuHokenJsonLd(prefecture)} />
+  <HeroImagePreload slot="head" src={fv.src} />
+  <main class="min-h-screen bg-white pb-floating md:pb-20">
+    <TouyuHokenLp prefecture={prefecture} />
+  </main>
+</MainLayout>
