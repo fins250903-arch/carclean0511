@@ -60,6 +60,7 @@ import { CAR_PRICING, travelFeeAreaLabel, yen } from '../../data/pricingConstant
 import { chibaTruckFirstView } from '../../data/adLpBatch1FirstView';
 import { osakaTruckFirstView } from '../../data/adLpBatch3FirstView';
 import { isNoindexRegionId } from '../../data/noindexRegions';
+import { getTouyuPrefecture, touyuHokenPath } from '../../data/touyuHoken';
 
 // React Components
 import { RegionProvider } from '../../lib/RegionContext';
@@ -140,6 +141,8 @@ const heroMainTitle = isTruck
     ? `${displayName}の出張バス車内清掃`
     : getRegionalHeroMainTitle(regionName);
 const voiceLine = !isTruck && !isBus ? buildVoiceEmergencyLine(displayName) : undefined;
+const touyuTop =
+  !isTruck && !isBus && regionId && !noindex ? getTouyuPrefecture(regionId) : undefined;
 
 ---
 
@@ -226,6 +229,13 @@ const voiceLine = !isTruck && !isBus ? buildVoiceEmergencyLine(displayName) : un
       <Targets />
       <AreaCoverage regionName={regionName} />
       <AreaConcernNav regionId={regionId ?? ''} regionName={regionName} />
+      {touyuTop && (
+        <p class="bg-white px-6 pb-8 text-center text-sm font-bold">
+          <a href={touyuHokenPath(touyuTop.id)} class="text-blue-800 underline">
+            灯油をこぼした（車両保険を使う）方はこちら
+          </a>
+        </p>
+      )}
       <Flow niche={niche} regionName={regionName} />
       <Profile displayName={displayName} />
       <Expertise />

@@ -31,7 +31,7 @@ export function normalizePathname(input: string): string {
 /**
  * Source paths in `public/_redirects` that send visitors somewhere else.
  * Pattern rules (`:region`) are not real pages. A rule whose destination is
- * the same path (`/aio` → `/aio/`) only adds a trailing slash, so the page
+ * the same path (`/aio` → `/aio/`, `/touyu-hoken` → `/touyu-hoken/`) only adds a trailing slash, so the page
  * stays in the sitemap. `/` is included because it redirects to `/aio/`.
  * `/aio/` and live prefecture LPs such as `/regions/osaka/` stay in the sitemap.
  */

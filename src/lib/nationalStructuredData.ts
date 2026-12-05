@@ -35,6 +35,15 @@ const NATIONAL_CONTACT_FAQ: FAQItem = {
   a: `電話番号 ${TEL} とLINEは全国共通です。どの地域からでも同じ窓口でご案内します。`,
 };
 
+/**
+ * One /aio/ FAQ for the factory-custody kerosene service.
+ * Do not add prefecture counts or Kumamoto. areaServed stays the indexable set.
+ */
+export const NATIONAL_TOUYU_FAQ: FAQItem = {
+  q: '灯油を車内にこぼしたとき、車両保険は使えますか？',
+  a: '灯油を車内にこぼした場合、車両保険を使うときは、代車と入れ替えて工場でお預かり洗浄できます。保険会社への申請の書類や連絡はすべて代行します。',
+};
+
 function applyNationalConfirmedFacts(faqs: FAQItem[]): FAQItem[] {
   const adjusted = faqs.map((faq) => {
     if (faq.q.includes('水道や電源')) {
@@ -60,12 +69,14 @@ function applyNationalConfirmedFacts(faqs: FAQItem[]): FAQItem[] {
 
 /** FAQ items rendered on /aio/. FAQPage JSON-LD must use this same list. */
 export function buildNationalPageFaqs(): FAQItem[] {
-  return applyNationalConfirmedFacts(buildDisplayedFaqs({
+  const faqs = applyNationalConfirmedFacts(buildDisplayedFaqs({
     niche: 'car',
     regionName: NATIONAL_LABEL,
     extraFaqs: buildAioContentFaqs(NATIONAL_LABEL),
     omitPlaceNames: true,
   }));
+  if (faqs.some((faq) => faq.q === NATIONAL_TOUYU_FAQ.q)) return faqs;
+  return [...faqs, NATIONAL_TOUYU_FAQ];
 }
 
 /** AI-search landing page. `/` stays the Osaka LP entry. */

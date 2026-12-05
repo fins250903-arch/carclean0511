@@ -42,6 +42,7 @@ const NATIONAL_QUESTIONS = [
   '市販の消臭スプレーと何が違うのですか？',
   '受付は何時でもできますか？',
   '電話番号とLINEは、どの地域からでも同じですか？',
+  '灯油を車内にこぼしたとき、車両保険は使えますか？',
 ];
 
 function faqPairs(faqs: { q: string; a: string }[]) {
@@ -158,7 +159,7 @@ test('keyword LP extended FAQs do not diverge from the shorter visible extras', 
   assert.deepEqual(faqPairs(extended), faqPairs(visible));
 });
 
-test('nationwide /aio/ FAQ questions stay unchanged', () => {
+test('nationwide /aio/ FAQ questions stay the published list plus the touyu insurance question', () => {
   const faqs = buildNationalPageFaqs();
   assert.deepEqual(faqs.map((faq) => faq.q), NATIONAL_QUESTIONS);
   const joined = faqs.map((faq) => faq.a).join('\n');

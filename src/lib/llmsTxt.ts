@@ -15,7 +15,12 @@ import {
 import { osakaSubRegions } from '../data/regionCustomization.ts';
 import { getRegionSubareas } from '../data/regionSubareas.ts';
 import { regions } from '../data/regions.ts';
-import { TOUYU_HOKEN_HUB_PATH } from '../data/touyuHoken.ts';
+import {
+  INSURANCE_ONLY_SENTENCE,
+  TOUYU_HOKEN_HUB_PATH,
+  TOUYU_PREFECTURES,
+  touyuHokenPath,
+} from '../data/touyuHoken.ts';
 import { regionPath } from './niche.ts';
 import {
   isIncludedInSitemap,
@@ -123,6 +128,31 @@ export function listKeptCityPages(
   return pages;
 }
 
+/**
+ * Factory custody when the customer uses 車両保険.
+ * Separate from the on-site kerosene wash priced above (1席 30,000円).
+ * URLs come from TOUYU_PREFECTURES, including the indexable Kumamoto page.
+ */
+function touyuInsuranceSection(): string[] {
+  const lines = [
+    '## 灯油こぼし（車両保険・工場お預かり）',
+    '',
+    `出張の灯油洗浄（1席${yen(CAR_PRICING.kerosenePerSeat)}）とは別です。${INSURANCE_ONLY_SENTENCE}`,
+    '',
+    mdLink('灯油こぼしのお預かり', TOUYU_HOKEN_HUB_PATH),
+  ];
+  for (const prefecture of TOUYU_PREFECTURES) {
+    lines.push(
+      mdLink(
+        `${prefecture.name}の灯油こぼし（車両保険・工場お預かり）`,
+        touyuHokenPath(prefecture.id),
+      ),
+    );
+  }
+  lines.push('');
+  return lines;
+}
+
 function citySection(): string[] {
   const pages = listKeptCityPages();
   if (pages.length === 0) return [];
@@ -177,11 +207,12 @@ export function buildLlmsTxt(): string {
     mdLink(
       '灯油こぼしのお預かり（工場で洗浄）',
       TOUYU_HOKEN_HUB_PATH,
-      '北海道と沖縄を除く45都府県。車両保険を使って座席と荷室の灯油を工場で洗います。費用は状況で変わるので、電話・LINE・フォームで相談します。等級と免責は保険会社に確認します。',
+      INSURANCE_ONLY_SENTENCE,
     ),
     '',
     ...areaSection(),
     ...citySection(),
+    ...touyuInsuranceSection(),
     '## ブログ',
     '',
     mdLink('施工実例ブログ', '/blog', '出張車内クリーニングの施工実例'),

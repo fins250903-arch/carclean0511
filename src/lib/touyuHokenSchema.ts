@@ -1,11 +1,14 @@
 import {
   CUSTODY_SENTENCE,
+  INSURANCE_ONLY_SENTENCE,
   TOUYU_HOKEN_HUB_PATH,
+  TOUYU_PREFECTURES,
   TOUYU_STEPS,
   TOUYU_STEP_HEADING,
   TOUYU_STEP_LEAD,
   touyuFaqsFor,
   touyuHokenPath,
+  touyuHubFaqs,
   type TouyuPrefecture,
 } from '../data/touyuHoken.ts';
 import { ORGANIZATION_LOGO_URL } from './structuredDataConstants.ts';
@@ -58,7 +61,7 @@ export function buildTouyuHokenJsonLd(prefecture: TouyuPrefecture): Record<strin
         {
           '@type': 'ListItem',
           position: 1,
-          name: '車内清掃の案内',
+          name: '車内清掃',
           item: canonicalUrl('/aio/'),
         },
         {
@@ -80,7 +83,7 @@ export function buildTouyuHokenJsonLd(prefecture: TouyuPrefecture): Record<strin
       '@id': `${url}#service`,
       name: `${prefecture.name}で車両保険を使う灯油こぼし洗浄`,
       serviceType: '車両保険を使う車内・荷室の灯油こぼし洗浄',
-      description: `${prefecture.description} ${CUSTODY_SENTENCE}`,
+      description: `${prefecture.description} ${CUSTODY_SENTENCE} ${INSURANCE_ONLY_SENTENCE}`,
       url,
       areaServed: {
         '@type': 'AdministrativeArea',
@@ -91,14 +94,7 @@ export function buildTouyuHokenJsonLd(prefecture: TouyuPrefecture): Record<strin
     {
       '@type': 'FAQPage',
       '@id': `${url}#faq`,
-      mainEntity: faqs.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.a,
-        },
-      })),
+      mainEntity: faqEntities(faqs),
     },
     {
       '@type': 'HowTo',
@@ -116,8 +112,20 @@ export function buildTouyuHokenJsonLd(prefecture: TouyuPrefecture): Record<strin
   ];
 }
 
+function faqEntities(faqs: { q: string; a: string }[]): Record<string, unknown>[] {
+  return faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  }));
+}
+
 export function buildTouyuHokenHubJsonLd(): Record<string, unknown>[] {
   const url = canonicalUrl(TOUYU_HOKEN_HUB_PATH);
+  const faqs = touyuHubFaqs();
   return [
     {
       '@type': 'Organization',
@@ -134,7 +142,7 @@ export function buildTouyuHokenHubJsonLd(): Record<string, unknown>[] {
         {
           '@type': 'ListItem',
           position: 1,
-          name: '車内清掃の案内',
+          name: '車内清掃',
           item: canonicalUrl('/aio/'),
         },
         {
@@ -150,10 +158,41 @@ export function buildTouyuHokenHubJsonLd(): Record<string, unknown>[] {
       '@id': `${url}#webpage`,
       url,
       name: '車両保険を使って洗う灯油こぼし｜車内清掃「特急便」',
-      description:
-        '北海道と沖縄を除く45都府県で、車両保険を使って座席や荷室の灯油を工場で洗います。費用は状況で変わるので、電話・LINE・フォームでご相談ください。',
+      description: `北海道と沖縄を除く45都府県で、車両保険を使って座席や荷室の灯油を工場で洗います。費用は状況で変わるので、電話・LINE・フォームでご相談ください。 ${INSURANCE_ONLY_SENTENCE}`,
       inLanguage: 'ja-JP',
       breadcrumb: { '@id': `${url}#breadcrumb` },
+      about: { '@id': `${url}#service` },
+      mainEntity: { '@id': `${url}#list` },
+    },
+    {
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: '車両保険を使って洗う灯油こぼし',
+      serviceType: '車両保険を使う車内・荷室の灯油こぼし洗浄',
+      description: `${CUSTODY_SENTENCE} ${INSURANCE_ONLY_SENTENCE}`,
+      url,
+      areaServed: TOUYU_PREFECTURES.map((prefecture) => ({
+        '@type': 'AdministrativeArea',
+        name: prefecture.name,
+      })),
+      provider: { '@id': ORGANIZATION_ID },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: faqEntities(faqs),
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${url}#list`,
+      name: '灯油こぼしのお預かり',
+      numberOfItems: TOUYU_PREFECTURES.length,
+      itemListElement: TOUYU_PREFECTURES.map((prefecture, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: prefecture.name,
+        url: canonicalUrl(touyuHokenPath(prefecture.id)),
+      })),
     },
   ];
 }

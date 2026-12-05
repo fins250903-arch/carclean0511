@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { isNoindexRegionPathname } from './noindexRegions.ts';
+import { filterIndexableRegions, isNoindexRegionPathname } from './noindexRegions.ts';
+import { regions } from './regions.ts';
 import {
+  INSURANCE_ONLY_SENTENCE,
   TOUYU_BENEFITS,
   TOUYU_GROUPS,
+  TOUYU_HOURS_ANSWER,
   TOUYU_PREFECTURES,
   TOUYU_SHARED_FAQS,
   TOUYU_STEP_LEAD,
@@ -15,10 +18,12 @@ import {
   TOUYU_ISLAND_NOTES,
   touyuGallery,
   touyuHokenPath,
+  touyuHubFaqs,
   touyuIslandNote,
   touyuNeighbors,
 } from './touyuHoken.ts';
-import { buildTouyuHokenJsonLd } from '../lib/touyuHokenSchema.ts';
+import { buildTouyuHokenHubJsonLd, buildTouyuHokenJsonLd } from '../lib/touyuHokenSchema.ts';
+import { FOOTER_HQ_SENTENCE } from '../lib/site.ts';
 
 const FORBIDDEN = [
   '円',
@@ -180,6 +185,13 @@ test('JSON-LD is self-canonical in spirit and has no price or address', () => {
     assert.equal(howTo?.description, TOUYU_STEP_LEAD);
     assert.equal(serialized.includes('お預かりからお返しまで、工程はいくつですか？'), false);
     assert.equal(serialized.includes('仕上がりを一緒に確認し'), false);
+    assert.equal(serialized.includes(INSURANCE_ONLY_SENTENCE), true);
+    assert.equal(serialized.includes(TOUYU_HOURS_ANSWER), true);
+    assert.equal(serialized.includes('到着'), false);
+    assert.equal(serialized.includes('円'), false);
+    const crumbs = graph.find((node) => node['@type'] === 'BreadcrumbList');
+    const crumbNames = (crumbs?.itemListElement as { name: string }[]).map((item) => item.name);
+    assert.deepEqual(crumbNames, ['車内清掃', '灯油こぼしのお預かり', prefecture.name]);
     assert.equal(serialized.includes('仕上がりを確認し、お車をお返しします。'), true);
     assert.equal(String(howTo?.description).includes('等級'), false);
     const steps = howTo?.step as { position: number; text: string }[];
@@ -257,9 +269,17 @@ test('kerosene page templates do not ask visitors to send a photo', () => {
     assert.equal(source.includes('写真で'), false, name);
   }
   const pageEnd = readFileSync(new URL('TouyuPageEnd.astro', root), 'utf8');
-  for (const line of ['ご相談受付中', '電話・LINE・フォームでご相談ください。', 'においの強さ', '灯油こぼしの量', '保険申請対応します']) {
+  for (const line of ['ご相談受付中', '電話・LINE・フォームでご相談ください。', 'においの強さ', '灯油こぼしの量', '保険申請対応します', 'TOUYU_HOURS_ANSWER']) {
     assert.equal(pageEnd.includes(line), true, line);
   }
+  assert.equal(TOUYU_HOURS_ANSWER, '受付は365日24時間です。');
+  assert.equal(pageEnd.includes('到着'), false);
+  const footer = readFileSync(new URL('../components/SiteFooter.astro', import.meta.url), 'utf8');
+  const noteAt = footer.indexOf('{note &&');
+  const hqAt = footer.lastIndexOf('{FOOTER_HQ_SENTENCE}');
+  assert.ok(noteAt !== -1 && hqAt > noteAt);
+  assert.equal(footer.includes('note ??'), false);
+  assert.equal(FOOTER_HQ_SENTENCE, '本部は岡山、各地域へは現地の専門プロのスタッフが出張対応しています。');
   assert.equal(pageEnd.includes('当方で対応申請します'), false);
   assert.equal(pageEnd.includes('費用は状況で変わります'), false);
   assert.equal(pageEnd.includes('代車と入替'), false);
@@ -267,6 +287,57 @@ test('kerosene page templates do not ask visitors to send a photo', () => {
   assert.equal(shared.includes('写真を送'), false);
   assert.equal(shared.includes('写真で'), false);
   assert.equal(shared.includes('作業スペース'), false);
+});
+
+test('hub JSON-LD lists 45 prefectures and matches the shared FAQ, with no price', () => {
+  const graph = buildTouyuHokenHubJsonLd();
+  const serialized = JSON.stringify(graph);
+  assert.equal(serialized.includes('円'), false);
+  assert.equal(serialized.includes('"offers"'), false);
+  assert.equal(serialized.includes('priceRange'), false);
+  assert.equal(serialized.includes('到着'), false);
+  assert.equal(serialized.includes(INSURANCE_ONLY_SENTENCE), true);
+  assert.equal(serialized.includes(TOUYU_HOURS_ANSWER), true);
+
+  const service = graph.find((node) => node['@type'] === 'Service');
+  const areas = service?.areaServed as { '@type': string; name: string }[];
+  assert.deepEqual(
+    areas,
+    TOUYU_PREFECTURES.map((prefecture) => ({ '@type': 'AdministrativeArea', name: prefecture.name })),
+  );
+  assert.equal((service?.provider as { '@id': string })['@id'], 'https://carinteriorcleaning.jp/#organization');
+  assert.equal(areas.some((area) => area.name === '北海道' || area.name === '沖縄県'), false);
+
+  const faq = graph.find((node) => node['@type'] === 'FAQPage');
+  const entities = faq?.mainEntity as { name: string; acceptedAnswer: { text: string } }[];
+  const visible = touyuHubFaqs();
+  assert.deepEqual(
+    entities.map((entity) => ({ q: entity.name, a: entity.acceptedAnswer.text })),
+    visible.map((item) => ({ q: item.q, a: item.a })),
+  );
+
+  const list = graph.find((node) => node['@type'] === 'ItemList');
+  const items = list?.itemListElement as { position: number; name: string; url: string }[];
+  assert.equal(items.length, 45);
+  items.forEach((item, index) => {
+    assert.equal(item.position, index + 1);
+    assert.equal(item.name, TOUYU_PREFECTURES[index].name);
+    assert.equal(item.url, `https://carinteriorcleaning.jp${touyuHokenPath(TOUYU_PREFECTURES[index].id)}`);
+  });
+
+  const crumbs = graph.find((node) => node['@type'] === 'BreadcrumbList');
+  const crumbNames = (crumbs?.itemListElement as { name: string }[]).map((item) => item.name);
+  assert.deepEqual(crumbNames, ['車内清掃', '灯油こぼしのお預かり']);
+});
+
+test('indexable region tops that also have a touyu page are 22', () => {
+  const ids = filterIndexableRegions(regions)
+    .filter((region) => getTouyuPrefecture(region.id))
+    .map((region) => region.id);
+  assert.equal(ids.length, 22);
+  assert.equal(ids.includes('kumamoto'), false);
+  assert.equal(ids.includes('okinawa'), false);
+  assert.equal(ids.includes('osaka'), true);
 });
 
 test('Kumamoto kerosene page stays indexable while the Kumamoto top stays hidden', () => {
