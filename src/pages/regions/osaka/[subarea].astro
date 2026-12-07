@@ -66,6 +66,7 @@ import {
 } from '../../../data/aioKeywordContent';
 import { getOsakaSubareaFvImage } from '../../../data/fvImageMap';
 import { parentRegionHref } from '../../../lib/childNavLinks';
+import { truckPageBenefit } from '../../../data/pricingConstants';
 
 const REGION_NAME = '大阪府';
 
@@ -99,6 +100,7 @@ const { subareaId, displayName, niche, path } = Astro.props as {
 
 const isTruck = niche === 'truck';
 const isBus = niche === 'bus';
+const pageBenefit = isTruck ? truckPageBenefit() : undefined;
 const keptCar = !isTruck && !isBus && isKeptArea('osaka', subareaId);
 const areaEvidence = keptCar
   ? evidenceForArea('osaka', subareaId)
@@ -180,6 +182,7 @@ const subareaFv = getOsakaSubareaFvImage(subareaId, niche);
         niche={niche}
         mainTitle={heroMainTitle}
         fvImage={subareaFv}
+        ctaBenefit={pageBenefit}
       />
       <AdLpQuickFacts
         displayName={`${displayName}（大阪府）`}
@@ -202,7 +205,7 @@ const subareaFv = getOsakaSubareaFvImage(subareaId, niche);
       <Problem regionName={REGION_NAME} displayName={`${displayName}（大阪府）`} niche={niche} />
       <Pricing regionName={REGION_NAME} niche={niche} />
       <CancelPolicy />
-      <CTA />
+      <CTA benefit={pageBenefit} niche={niche} />
       <QuestionnaireTestimonials
         client:visible
         displayName={`${displayName}（大阪府）`}
@@ -221,11 +224,11 @@ const subareaFv = getOsakaSubareaFvImage(subareaId, niche);
         showAioExtensions={!isTruck}
         showInlineFaq={false}
       />
-      <RegionAIContent regionName={REGION_NAME} displayName={`${displayName}（大阪府）`} />
+      <RegionAIContent regionName={REGION_NAME} displayName={`${displayName}（大阪府）`} niche={niche} />
       <Solution regionName={REGION_NAME} displayName={`${displayName}（大阪府）`} niche={niche} />
       <Comparison displayName={`${displayName}（大阪府）`} />
       <Campaign displayName={`${displayName}（大阪府）`} />
-      <Reasons displayName={`${displayName}（大阪府）`} regionName={REGION_NAME} />
+      <Reasons displayName={`${displayName}（大阪府）`} regionName={REGION_NAME} niche={niche} />
       <Benefits />
       <Roadmap displayName={`${displayName}（大阪府）`} />
       <RegionalAchievements
@@ -263,7 +266,7 @@ const subareaFv = getOsakaSubareaFvImage(subareaId, niche);
         areaLabel={subareaLabel}
         pagePath={path}
       />
-      <Closing regionName={REGION_NAME} displayName={`${displayName}（大阪府）`} niche={niche} path={path}>
+      <Closing regionName={REGION_NAME} displayName={`${displayName}（大阪府）`} niche={niche} path={path} benefit={pageBenefit}>
         <OperatorInfo regionName={REGION_NAME} displayName={`${displayName}（大阪府）`} />
       </Closing>
       <FloatingCTA client:load />

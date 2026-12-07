@@ -1,20 +1,29 @@
 ---
 import { getRegionalPost } from '../../lib/getRegionalPost';
+import { busTwoSeatPriceLabel, truckCabPriceSummary } from '../../data/pricingConstants';
 import LpImage from '../ui/LpImage.astro';
 import Fold from '../ui/Fold.astro';
 
 interface Props {
   regionName: string;
   displayName: string;
+  niche?: 'car' | 'truck' | 'bus';
   /** Used when this region has no local post. Does not change region pages that have one. */
   neutralSummary?: string;
   fold?: boolean;
 }
 
-const { regionName, displayName, neutralSummary, fold = false } = Astro.props;
+const { regionName, displayName, niche = 'car', neutralSummary, fold = false } = Astro.props;
 const post = getRegionalPost(regionName);
 const summary = post?.aiSummary ?? neutralSummary;
-const specs = post?.specs;
+const vehiclePrice = niche === 'truck'
+  ? `${truckCabPriceSummary()}（税込・車内洗浄）`
+  : niche === 'bus'
+    ? busTwoSeatPriceLabel()
+    : null;
+const specs = post?.specs?.map((spec) =>
+  spec.label === '目安料金' && vehiclePrice ? { ...spec, value: vehiclePrice } : spec,
+);
 
 if (!summary || (post && !specs)) {
     return null;

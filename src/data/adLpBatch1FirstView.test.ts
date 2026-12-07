@@ -42,9 +42,11 @@ test('first-view prices use the approved ladder and hide the 26,000 yen set', ()
   const main = carFirstViewPriceMain();
   const classes = carFirstViewPriceClasses();
   assert.equal(main, `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`);
-  assert.equal(classes.includes(yen(CAR_PRICING.lightBasic)), true);
-  assert.equal(classes.includes(yen(CAR_PRICING.regularBasic)), true);
-  assert.equal(classes.includes(yen(CAR_PRICING.largeBasic)), true);
+  assert.equal(
+    classes,
+    `軽${yen(CAR_PRICING.lightBasic)}〜・普通${yen(CAR_PRICING.regularBasic)}〜・大型${yen(CAR_PRICING.largeBasic)}〜`,
+  );
+  assert.equal(classes.includes(' / '), false);
   assert.equal(main.includes('26,000'), false);
   assert.equal(classes.includes('26,000'), false);
   assert.equal(firstViewPriceOmitsDeodorizeSet('消臭セット 26,000円〜'), true);

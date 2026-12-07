@@ -1,6 +1,6 @@
 ---
 import { LINE_URL, TEL } from '../../lib/site';
-import { CAR_PRICING, TRUCK_PRICING, yen } from '../../data/pricingConstants';
+import { busTwoSeatPriceLabel, carFirstViewPriceClasses, carMainPriceLabel, truckCabPriceSummary } from '../../data/pricingConstants';
 
 interface Props {
   displayName: string;
@@ -29,10 +29,10 @@ const resolvedIntent = intentLabel
 
 const resolvedPrice = priceLabel
   ?? (niche === 'truck'
-    ? `2tキャビン ${yen(TRUCK_PRICING.ton2Cab)}〜`
+    ? truckCabPriceSummary()
     : niche === 'bus'
-      ? '2連席1区画 22,000円〜'
-      : `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／軽自動車 ${yen(CAR_PRICING.lightBasic)}〜`);
+      ? busTwoSeatPriceLabel()
+      : `${carMainPriceLabel()}／${carFirstViewPriceClasses()}`);
 
 const resolvedWork = durationLabel
   ? (durationLabel.startsWith('作業') || durationLabel.startsWith('1区画') ? durationLabel : `作業 ${durationLabel}`)

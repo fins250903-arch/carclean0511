@@ -1,13 +1,24 @@
 ---
 import { LINE_URL, TEL, INSTAGRAM_URL } from '../../lib/site';
-import { carFirstViewPriceClasses, carFirstViewPriceMain } from '../../data/pricingConstants';
+import {
+  busTwoSeatPriceLabel,
+  carFirstViewPriceClasses,
+  carFirstViewPriceMain,
+  truckCabPriceSummary,
+} from '../../data/pricingConstants';
 
 interface Props {
   /** Keyword benefit. Repeated from the first view and the footer. */
   benefit?: string;
+  niche?: 'car' | 'truck' | 'bus';
 }
 
-const { benefit } = Astro.props;
+const { benefit, niche = 'car' } = Astro.props;
+const priceLine = niche === 'truck'
+  ? `${truckCabPriceSummary()}（税込・車内洗浄）`
+  : niche === 'bus'
+    ? busTwoSeatPriceLabel()
+    : `${carFirstViewPriceMain()}｜${carFirstViewPriceClasses()}（税込）`;
 ---
 
 <section class="py-10 bg-blue-900 bg-gradient-to-br from-blue-900 to-blue-800 text-white" data-cta-section="main_cta">
@@ -21,7 +32,7 @@ const { benefit } = Astro.props;
             )}
         </h2>
         <p class="text-lg md:text-xl mb-3 text-amber-200 font-black">
-            {carFirstViewPriceMain()}｜{carFirstViewPriceClasses()}（税込）
+            {priceLine}
         </p>
         <p class="text-xl mb-8 text-yellow-200 font-bold">
             抗菌コート無料も実施中です。

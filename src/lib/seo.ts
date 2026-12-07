@@ -103,7 +103,7 @@ import { rewriteArrivalFaq } from '@/lib/arrivalGuidance';
 import { powerFlowDesc, rewriteFaqForRegion } from '@/lib/powerPolicy';
 import { mentionsJapanesePlace } from '@/lib/placeNames';
 import { getPrefecturePageCopy } from '@/data/prefecturePageMeta';
-import { CAR_PRICING, isTravelFeeExtra, rewriteTravelFeeText, TRAVEL_FEE_EXTRA_NOTE, TRUCK_PRICING, yen } from '@/data/pricingConstants';
+import { BUS_TWO_SEAT_FROM, CAR_PRICING, isTravelFeeExtra, rewriteTravelFeeText, TRAVEL_FEE_EXTRA_NOTE, TRUCK_PRICING, yen } from '@/data/pricingConstants';
 
 import {
     AUTHOR,
@@ -725,7 +725,7 @@ export const generateJsonLd = (regionName: string, path: string = '', regionOver
         priceRange: isTruck
           ? `¥${TRUCK_PRICING.ton2Cab.toLocaleString('ja-JP')}〜`
           : isBus
-            ? '応相談'
+            ? `¥${BUS_TWO_SEAT_FROM.toLocaleString('ja-JP')}〜`
             : `¥${CAR_PRICING.seatSingleBasic.toLocaleString('ja-JP')}〜`,
 
         paymentAccepted: [...OPERATOR.paymentAccepted],
@@ -852,7 +852,9 @@ export const generateJsonLd = (regionName: string, path: string = '', regionOver
 
             price: isTruck
               ? String(TRUCK_PRICING.ton2Cab)
-              : String(CAR_PRICING.seatSingleBasic),
+              : isBus
+                ? String(BUS_TWO_SEAT_FROM)
+                : String(CAR_PRICING.seatSingleBasic),
 
             priceSpecification: {
 
@@ -860,7 +862,9 @@ export const generateJsonLd = (regionName: string, path: string = '', regionOver
 
                 minPrice: isTruck
                   ? String(TRUCK_PRICING.ton2Cab)
-                  : String(CAR_PRICING.seatSingleBasic),
+                  : isBus
+                    ? String(BUS_TWO_SEAT_FROM)
+                    : String(CAR_PRICING.seatSingleBasic),
 
                 priceCurrency: 'JPY',
 
@@ -1082,7 +1086,7 @@ export const generateJsonLd = (regionName: string, path: string = '', regionOver
             value: isTruck
               ? String(TRUCK_PRICING.ton2Cab)
               : isBus
-                ? String(CAR_PRICING.seatSingleBasic)
+                ? String(BUS_TWO_SEAT_FROM)
                 : String(CAR_PRICING.seatSingleBasic),
 
         },

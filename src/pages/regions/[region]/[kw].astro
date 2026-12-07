@@ -67,7 +67,7 @@ import CancelPolicy from '../../../components/sections/CancelPolicy.astro';
 import { getAdLpQuickFacts } from '../../../data/adLpQuickFacts';
 import AdLpIntentGuide from '../../../components/sections/AdLpIntentGuide.astro';
 import { getAdLpIntentGuide, isNonEmergencyTroubleType } from '../../../data/adLpIntentGuides';
-import { CAR_PRICING, carFirstViewPriceClasses, carFirstViewPriceMain, carFirstViewPriceSub, firstViewPriceOmitsDeodorizeSet, isTravelFeeExtra, travelFeeAreaLabel, yen } from '../../../data/pricingConstants';
+import { CAR_PRICING, CAR_UNCHI_OUTO_WASH_ASIDE, busTwoSeatPriceLabel, carFirstViewPriceClasses, carFirstViewPriceMain, carFirstViewPriceSub, carUnchiOutoWashPrices, firstViewPriceOmitsDeodorizeSet, isTravelFeeExtra, travelFeeAreaLabel, yen } from '../../../data/pricingConstants';
 
 import { RegionProvider } from '../../../lib/RegionContext';
 import QuestionnaireTestimonials from '../../../components/sections/QuestionnaireTestimonials';
@@ -186,13 +186,15 @@ const kwSpecificForFirstView =
   kwSpecificPrice && !kwPriceIsSeatLike && !firstViewPriceOmitsDeodorizeSet(kwSpecificPrice)
     ? kwSpecificPrice
     : null;
-const kwPriceHookMain = isBusKw ? (kwSpecificPrice ?? 'バス座席洗浄 応相談') : seatHookMain;
+const kwPriceHookMain = isBusKw ? (kwSpecificPrice ?? busTwoSeatPriceLabel()) : seatHookMain;
 const kwPriceHookSub = isBusKw
   ? `${displayName}へ出張対応｜税込見積`
   : [kwSpecificForFirstView, carFirstViewPriceSub(displayName, regionName)].filter(Boolean).join('｜');
 const quickFactsPriceLabel = isBusKw
-  ? (kwSpecificPrice ?? 'バス座席洗浄 応相談')
+  ? (kwSpecificPrice ?? busTwoSeatPriceLabel())
   : [seatHookMain, carFirstViewPriceClasses(), kwSpecificForFirstView].filter(Boolean).join('／');
+/** Osaka vomit page only: one extra whole-car wash line, and a shorter note. */
+const isOsakaVomit = regionId === 'osaka' && kwSlug === 'vomit-cleaning';
 
 const adHero = {
   subtitle: fvHero?.subtitle ?? kw.heroSubtitle(displayName, regionName),
@@ -205,7 +207,15 @@ const adHero = {
   fvImage: kw.fvImage,
   priceHookMain: kwPriceHookMain,
   priceHookSub: kwPriceHookSub,
-  priceHookNote: '※症状・範囲により変動。作業前に見積提示。電話・LINE・フォームでご相談ください',
+  priceHookNote: isOsakaVomit
+    ? '24時間365日受付・発電機あり（コンセント不要）｜※症状・範囲により変動。作業前に見積提示'
+    : '※症状・範囲により変動。作業前に見積提示。電話・LINE・フォームでご相談ください',
+  ...(isOsakaVomit
+    ? {
+        priceHookDetail: carUnchiOutoWashPrices(),
+        priceHookDetailAside: CAR_UNCHI_OUTO_WASH_ASIDE,
+      }
+    : {}),
   ctaBenefit: adFv?.benefit,
 };
 
@@ -277,7 +287,7 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
       <Problem regionName={regionName} displayName={displayName} niche={pageNiche} adProblem={adProblem} />
       <Pricing regionName={regionName} niche={pageNiche} />
       <CancelPolicy />
-      <CTA benefit={adFv?.benefit} />
+      <CTA benefit={adFv?.benefit} niche={pageNiche} />
       <QuestionnaireTestimonials
         client:visible
         displayName={displayName}
@@ -304,11 +314,11 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
       {aioKw?.nicheCaseStudy && (
         <NicheCaseStudy block={aioKw.nicheCaseStudy(regionName)} fold />
       )}
-      <RegionAIContent regionName={regionName} displayName={displayName} fold />
+      <RegionAIContent regionName={regionName} displayName={displayName} niche={pageNiche} fold />
       <Solution regionName={regionName} displayName={displayName} niche={pageNiche} fold />
       <Comparison displayName={displayName} fold />
       <Campaign displayName={displayName} />
-      <Reasons displayName={displayName} regionName={regionName} fold />
+      <Reasons displayName={displayName} regionName={regionName} niche={pageNiche} fold />
       <Benefits />
       <Roadmap displayName={displayName} fold />
       <RegionalAchievements
