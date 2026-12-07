@@ -66,7 +66,7 @@ import {
 } from '../../../data/aioKeywordContent';
 import { getOsakaSubareaFvImage } from '../../../data/fvImageMap';
 import { parentRegionHref } from '../../../lib/childNavLinks';
-import { truckPageBenefit } from '../../../data/pricingConstants';
+import { CAR_ATTENDANCE_LINE, truckPageBenefit } from '../../../data/pricingConstants';
 
 const REGION_NAME = '大阪府';
 
@@ -101,6 +101,7 @@ const { subareaId, displayName, niche, path } = Astro.props as {
 const isTruck = niche === 'truck';
 const isBus = niche === 'bus';
 const pageBenefit = isTruck ? truckPageBenefit() : undefined;
+const attendanceLine = !isTruck && !isBus ? CAR_ATTENDANCE_LINE : undefined;
 const keptCar = !isTruck && !isBus && isKeptArea('osaka', subareaId);
 const areaEvidence = keptCar
   ? evidenceForArea('osaka', subareaId)
@@ -182,7 +183,7 @@ const subareaFv = getOsakaSubareaFvImage(subareaId, niche);
         niche={niche}
         mainTitle={heroMainTitle}
         fvImage={subareaFv}
-        ctaBenefit={pageBenefit}
+        ctaBenefit={pageBenefit ?? attendanceLine}
       />
       <AdLpQuickFacts
         displayName={`${displayName}（大阪府）`}
@@ -205,7 +206,7 @@ const subareaFv = getOsakaSubareaFvImage(subareaId, niche);
       <Problem regionName={REGION_NAME} displayName={`${displayName}（大阪府）`} niche={niche} />
       <Pricing regionName={REGION_NAME} niche={niche} />
       <CancelPolicy />
-      <CTA benefit={pageBenefit} niche={niche} />
+      <CTA benefit={pageBenefit} attendanceLine={attendanceLine} niche={niche} />
       <QuestionnaireTestimonials
         client:visible
         displayName={`${displayName}（大阪府）`}
@@ -266,7 +267,7 @@ const subareaFv = getOsakaSubareaFvImage(subareaId, niche);
         areaLabel={subareaLabel}
         pagePath={path}
       />
-      <Closing regionName={REGION_NAME} displayName={`${displayName}（大阪府）`} niche={niche} path={path} benefit={pageBenefit}>
+      <Closing regionName={REGION_NAME} displayName={`${displayName}（大阪府）`} niche={niche} path={path} benefit={pageBenefit} attendanceLine={attendanceLine}>
         <OperatorInfo regionName={REGION_NAME} displayName={`${displayName}（大阪府）`} />
       </Closing>
       <FloatingCTA client:load />

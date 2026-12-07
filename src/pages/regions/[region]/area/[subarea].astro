@@ -14,7 +14,7 @@ import { buildRegionSeoOverrides } from '../../../../lib/regionStructuredData';
 import JsonLd from '../../../../components/seo/JsonLd.astro';
 import HeroImagePreload from '../../../../components/seo/HeroImagePreload.astro';
 import type { ServiceNiche } from '../../../../lib/niche';
-import { travelFeeAreaLabel, truckPageBenefit } from '../../../../data/pricingConstants';
+import { CAR_ATTENDANCE_LINE, travelFeeAreaLabel, truckPageBenefit } from '../../../../data/pricingConstants';
 import { STORE_NAME } from '../../../../lib/site';
 import { areaRedirectTarget, isKeptArea } from '../../../../data/consolidationPolicy';
 import { evidenceForArea } from '../../../../lib/keptPageEvidence';
@@ -113,6 +113,7 @@ const {
 const isTruck = niche === 'truck';
 const isBus = niche === 'bus';
 const pageBenefit = isTruck ? truckPageBenefit() : undefined;
+const attendanceLine = !isTruck && !isBus ? CAR_ATTENDANCE_LINE : undefined;
 const keptCar = !isTruck && !isBus && isKeptArea(regionId, subareaId);
 const areaEvidence = keptCar
   ? evidenceForArea(regionId, subareaId)
@@ -173,7 +174,7 @@ const noindex = isNoindexRegionId(regionId);
         niche={niche}
         mainTitle={heroMainTitle}
         fvImage={subareaFv}
-        ctaBenefit={pageBenefit}
+        ctaBenefit={pageBenefit ?? attendanceLine}
       />
       <AdLpQuickFacts
         displayName={subareaLabel}
@@ -196,7 +197,7 @@ const noindex = isNoindexRegionId(regionId);
       <Problem regionName={regionName} displayName={subareaLabel} niche={niche} />
       <Pricing regionName={regionName} niche={niche} />
       <CancelPolicy />
-      <CTA benefit={pageBenefit} niche={niche} />
+      <CTA benefit={pageBenefit} attendanceLine={attendanceLine} niche={niche} />
       <QuestionnaireTestimonials client:visible displayName={subareaLabel} onlyIds={areaEvidence.testimonialIds} />
       {!isTruck && !isBus && (
         <KeywordAioExtras situationDiagnosis={REGIONAL_SITUATION_DIAGNOSIS} />
@@ -252,7 +253,7 @@ const noindex = isNoindexRegionId(regionId);
         areaLabel={subareaLabel}
         pagePath={path}
       />
-      <Closing regionName={regionName} displayName={subareaLabel} niche={niche} path={path} benefit={pageBenefit}>
+      <Closing regionName={regionName} displayName={subareaLabel} niche={niche} path={path} benefit={pageBenefit} attendanceLine={attendanceLine}>
         <OperatorInfo regionName={regionName} displayName={subareaLabel} />
       </Closing>
       <FloatingCTA client:load />

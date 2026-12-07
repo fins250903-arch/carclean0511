@@ -89,6 +89,16 @@ export function truckPageBenefit(existing?: string): string {
   return `${existing}${sep}${TRUCK_SPILL_BED_BENEFIT}`;
 }
 
+/** Passenger-car regional pages only. Not for truck, bus, or touyu-hoken. */
+export const CAR_ATTENDANCE_LINE = '作業中、お客様の立ち会いは不要です。';
+
+/** Append the attendance line once. Does not invent a benefit when none exists. */
+export function withCarAttendance(existing: string): string {
+  if (existing.includes(CAR_ATTENDANCE_LINE)) return existing;
+  const sep = /[。！？]$/.test(existing) ? '' : '。';
+  return `${existing}${sep}${CAR_ATTENDANCE_LINE}`;
+}
+
 export function carFirstViewPriceSub(displayName?: string, regionName?: string): string {
   const classes = carFirstViewPriceClasses();
   if (isTravelFeeExtra(regionName ?? displayName)) return `${classes}｜税込`;
