@@ -67,7 +67,7 @@ import CancelPolicy from '../../../components/sections/CancelPolicy.astro';
 import { getAdLpQuickFacts } from '../../../data/adLpQuickFacts';
 import AdLpIntentGuide from '../../../components/sections/AdLpIntentGuide.astro';
 import { getAdLpIntentGuide, isNonEmergencyTroubleType } from '../../../data/adLpIntentGuides';
-import { CAR_PRICING, CAR_UNCHI_OUTO_WASH_ASIDE, busTwoSeatPriceLabel, carFirstViewPriceClasses, carFirstViewPriceMain, carFirstViewPriceSub, carUnchiOutoWashPrices, firstViewPriceOmitsDeodorizeSet, isTravelFeeExtra, travelFeeAreaLabel, yen } from '../../../data/pricingConstants';
+import { CAR_ATTENDANCE_LINE, CAR_PRICING, CAR_UNCHI_OUTO_WASH_ASIDE, busTwoSeatPriceLabel, carFirstViewPriceClasses, carFirstViewPriceMain, carFirstViewPriceSub, carUnchiOutoWashPrices, firstViewPriceOmitsDeodorizeSet, isTravelFeeExtra, travelFeeAreaLabel, withCarAttendance, yen } from '../../../data/pricingConstants';
 
 import { RegionProvider } from '../../../lib/RegionContext';
 import QuestionnaireTestimonials from '../../../components/sections/QuestionnaireTestimonials';
@@ -195,6 +195,8 @@ const quickFactsPriceLabel = isBusKw
   : [seatHookMain, carFirstViewPriceClasses(), kwSpecificForFirstView].filter(Boolean).join('／');
 /** Osaka vomit page only: one extra whole-car wash line, and a shorter note. */
 const isOsakaVomit = regionId === 'osaka' && kwSlug === 'vomit-cleaning';
+const keywordBenefit = !isBusKw && adFv?.benefit ? withCarAttendance(adFv.benefit) : adFv?.benefit;
+const attendanceLine = !isBusKw && !adFv?.benefit ? CAR_ATTENDANCE_LINE : undefined;
 
 const adHero = {
   subtitle: fvHero?.subtitle ?? kw.heroSubtitle(displayName, regionName),
@@ -216,7 +218,7 @@ const adHero = {
         priceHookDetailAside: CAR_UNCHI_OUTO_WASH_ASIDE,
       }
     : {}),
-  ctaBenefit: adFv?.benefit,
+  ctaBenefit: keywordBenefit ?? attendanceLine,
 };
 
 const adProblem = {
@@ -287,7 +289,7 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
       <Problem regionName={regionName} displayName={displayName} niche={pageNiche} adProblem={adProblem} />
       <Pricing regionName={regionName} niche={pageNiche} />
       <CancelPolicy />
-      <CTA benefit={adFv?.benefit} niche={pageNiche} />
+      <CTA benefit={keywordBenefit} attendanceLine={attendanceLine} niche={pageNiche} />
       <QuestionnaireTestimonials
         client:visible
         displayName={displayName}
@@ -355,7 +357,7 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
         areaLabel={displayName}
         pagePath={path}
       />
-      <Closing regionName={regionName} displayName={displayName} niche={pageNiche} path={path} benefit={adFv?.benefit}>
+      <Closing regionName={regionName} displayName={displayName} niche={pageNiche} path={path} benefit={keywordBenefit} attendanceLine={attendanceLine}>
         <OperatorInfo regionName={regionName} displayName={displayName} />
       </Closing>
       <FloatingCTA client:load />

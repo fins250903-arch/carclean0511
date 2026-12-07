@@ -56,7 +56,7 @@ import RegionExplainerArticles from '../../components/sections/RegionExplainerAr
 import AreaConcernNav from '../../components/sections/AreaConcernNav.astro';
 import AdLpQuickFacts from '../../components/sections/AdLpQuickFacts.astro';
 import CancelPolicy from '../../components/sections/CancelPolicy.astro';
-import { carFirstViewPriceClasses, carMainPriceLabel, travelFeeAreaLabel, truckPageBenefit } from '../../data/pricingConstants';
+import { CAR_ATTENDANCE_LINE, carFirstViewPriceClasses, carMainPriceLabel, travelFeeAreaLabel, truckPageBenefit } from '../../data/pricingConstants';
 import { chibaTruckFirstView } from '../../data/adLpBatch1FirstView';
 import { osakaTruckFirstView } from '../../data/adLpBatch3FirstView';
 import { isNoindexRegionId } from '../../data/noindexRegions';
@@ -142,6 +142,7 @@ const heroMainTitle = isTruck
     : getRegionalHeroMainTitle(regionName);
 const voiceLine = !isTruck && !isBus ? buildVoiceEmergencyLine(displayName) : undefined;
 const pageBenefit = isTruck ? truckPageBenefit(truckFv?.benefit) : undefined;
+const attendanceLine = !isTruck && !isBus ? CAR_ATTENDANCE_LINE : undefined;
 const touyuTop =
   !isTruck && !isBus && regionId && !noindex ? getTouyuPrefecture(regionId) : undefined;
 
@@ -181,7 +182,7 @@ const touyuTop =
           priceHookNote: truckFv.priceHookNote,
           ctaBenefit: pageBenefit,
         } : undefined}
-        ctaBenefit={pageBenefit}
+        ctaBenefit={pageBenefit ?? attendanceLine}
       />
       <AdLpQuickFacts
         displayName={displayName}
@@ -205,7 +206,7 @@ const touyuTop =
       <Problem regionName={regionName} displayName={displayName} niche={niche} />
       <Pricing regionName={regionName} niche={niche} />
       <CancelPolicy />
-      <CTA benefit={pageBenefit} niche={niche} />
+      <CTA benefit={pageBenefit} attendanceLine={attendanceLine} niche={niche} />
       <QuestionnaireTestimonials client:visible displayName={displayName} />
       {!isTruck && !isBus && (
         <KeywordAioExtras situationDiagnosis={REGIONAL_SITUATION_DIAGNOSIS} />
@@ -260,7 +261,7 @@ const touyuTop =
         areaLabel={displayName}
         pagePath={path}
       />
-      <Closing regionName={regionName} displayName={displayName} niche={niche} path={path} benefit={pageBenefit}>
+      <Closing regionName={regionName} displayName={displayName} niche={niche} path={path} benefit={pageBenefit} attendanceLine={attendanceLine}>
         <OperatorInfo regionName={regionName} displayName={displayName} />
       </Closing>
       <FloatingCTA client:load />

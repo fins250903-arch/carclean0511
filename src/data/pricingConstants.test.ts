@@ -5,6 +5,7 @@ import {
   CAR_PRICING,
   CAR_UNCHI_OUTO_WASH_ASIDE,
   TRUCK_PRICING,
+  CAR_ATTENDANCE_LINE,
   TRUCK_SPILL_BED_BENEFIT,
   busTwoSeatPriceLabel,
   carFirstViewPriceClasses,
@@ -13,6 +14,7 @@ import {
   carUnchiOutoWashPrices,
   truckCabPriceSummary,
   truckPageBenefit,
+  withCarAttendance,
   yen,
 } from './pricingConstants.ts';
 
@@ -61,4 +63,14 @@ test('truck and bus summaries use the published table, and the truck benefit is 
     `トラックの臭いを、キャビンごと洗って消します。${TRUCK_SPILL_BED_BENEFIT}`,
   );
   assert.equal(truckPageBenefit(TRUCK_SPILL_BED_BENEFIT), TRUCK_SPILL_BED_BENEFIT);
+});
+
+test('passenger-car attendance line is appended once and is not the truck line', () => {
+  assert.equal(CAR_ATTENDANCE_LINE, '作業中、お客様の立ち会いは不要です。');
+  assert.equal(
+    withCarAttendance('車内で吐いた臭いを、その日のうちに洗い流します。'),
+    `車内で吐いた臭いを、その日のうちに洗い流します。${CAR_ATTENDANCE_LINE}`,
+  );
+  assert.equal(withCarAttendance(CAR_ATTENDANCE_LINE), CAR_ATTENDANCE_LINE);
+  assert.equal(CAR_ATTENDANCE_LINE.includes(TRUCK_SPILL_BED_BENEFIT), false);
 });
