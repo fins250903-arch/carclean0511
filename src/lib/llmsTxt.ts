@@ -6,6 +6,7 @@ import {
 } from '../data/consolidationPolicy.ts';
 import { filterIndexableRegions } from '../data/noindexRegions.ts';
 import {
+  BUS_TWO_SEAT_FROM,
   CAR_PRICING,
   isTravelFeeExtra,
   TRAVEL_FEE_EXTRA_NOTE,
@@ -44,9 +45,6 @@ import {
  */
 const NATIONAL_POWER_WORDING =
   '外部電源持込可能（別途費用）、コンセントの無いところでも作業可能です';
-
-/** Visible bus table in Pricing.astro: 2連席 1区画（基本）. */
-const BUS_TWO_SEAT_FROM = 22_000;
 
 /** Visible option row in Pricing.astro. Same amount as the national FAQ. */
 const POWER_BRING_IN_FEE = 5_000;

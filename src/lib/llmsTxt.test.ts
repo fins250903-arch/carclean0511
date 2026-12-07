@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { filterIndexableRegions } from '../data/noindexRegions.ts';
 import {
+  BUS_TWO_SEAT_FROM,
   CAR_PRICING,
   TRUCK_PRICING,
   yen,
@@ -174,8 +175,7 @@ test('bus price matches the visible pricing table', () => {
     new URL('../components/sections/Pricing.astro', import.meta.url),
     'utf8',
   );
-  const busBlock = pricing.split('2連席 1区画（基本）')[1]?.slice(0, 600) ?? '';
-  const price = busBlock.match(/(\d{2},\d{3})/)?.[1];
-  assert.equal(price, '22,000');
-  assert.equal(text.includes(`2連席1区画 ${price}円〜`), true);
+  const busBlock = pricing.split('2連席 1区画（基本）')[1]?.slice(0, 800) ?? '';
+  assert.equal(busBlock.includes('BUS_TWO_SEAT_FROM'), true);
+  assert.equal(text.includes(`2連席1区画 ${yen(BUS_TWO_SEAT_FROM)}〜`), true);
 });

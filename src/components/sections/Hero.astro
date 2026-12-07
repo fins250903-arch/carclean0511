@@ -5,6 +5,7 @@ import LpImage from '../ui/LpImage.astro';
 import {
   TRUCK_PRICING,
   yen,
+  busTwoSeatPriceLabel,
   carFvPriceHookMain,
   carFvPriceHookSub,
 } from '../../data/pricingConstants';
@@ -21,6 +22,10 @@ interface AdHeroOverrides {
   priceHookMain?: string;
   priceHookSub?: string;
   priceHookNote?: string;
+  /** One extra price line between the sub line and the note. */
+  priceHookDetail?: string;
+  /** Smaller text on the same detail line. */
+  priceHookDetailAside?: string;
   /** Benefit repeated next to the first phone button. */
   ctaBenefit?: string;
 }
@@ -34,9 +39,20 @@ interface Props {
   mainTitle?: string;
   /** Override FV image only (Osaka subarea etc.) without switching to keyword adHero layout */
   fvImage?: string;
+  /** Benefit next to the first phone button when the page has no adHero. */
+  ctaBenefit?: string;
 }
 
-const { regionName, displayName, niche = 'car', adHero, mainTitle, fvImage: fvImageProp } = Astro.props;
+const {
+  regionName,
+  displayName,
+  niche = 'car',
+  adHero,
+  mainTitle,
+  fvImage: fvImageProp,
+  ctaBenefit: ctaBenefitProp,
+} = Astro.props;
+const ctaBenefit = adHero?.ctaBenefit ?? ctaBenefitProp;
 const resolvedMainTitle = adHero?.mainTitle ?? mainTitle;
 const isTruck = niche === 'truck';
 const isBus = niche === 'bus';
@@ -54,18 +70,20 @@ const fvImage =
 
 /** FV価格フック（広告CTR・クリック動機用）。車LPは常に「洗浄1席 18,000円」を主表示 */
 const priceHookMain = adHero?.priceHookMain ?? (isTruck
-  ? `2tキャビン ${yen(TRUCK_PRICING.ton2Cab)}〜`
+  ? `2t ${yen(TRUCK_PRICING.ton2Cab)}`
   : isBus
-    ? `バス座席洗浄 応相談`
+    ? busTwoSeatPriceLabel()
     : carFvPriceHookMain());
 const priceHookSub = adHero?.priceHookSub ?? (isTruck
-  ? `4t合計 ${yen(TRUCK_PRICING.ton4Total)}〜｜税込`
+  ? `4t ${yen(TRUCK_PRICING.ton4Cab)} / 10t ${yen(TRUCK_PRICING.ton10Cab)}（税込・車内洗浄）`
   : isBus
     ? `運行スケジュールに合わせた出張対応｜税込見積`
     : carFvPriceHookSub(undefined, regionName));
 const priceHookNote = adHero?.priceHookNote ?? (isTruck || isBus
   ? '※現車確認後に確定／追加費用は作業前にご説明'
   : '※税込。車種・範囲により変動します。');
+const priceHookDetail = adHero?.priceHookDetail;
+const priceHookDetailAside = adHero?.priceHookDetailAside;
 
 const fvAlt = adHero
   ? `${displayName}｜${adHero.highlightLine1} ${adHero.highlightLine2}の施工イメージ`
@@ -185,6 +203,14 @@ const gapTight = 'mb-2 max-md:mb-1 sm:mb-2';
                 <p class="mt-1 text-[0.95rem] font-bold leading-snug text-blue-50 sm:mt-1.5 sm:text-base md:text-lg">
                     {priceHookSub}
                 </p>
+                {priceHookDetail && (
+                    <p class="mt-1 text-[0.95rem] font-bold leading-snug text-blue-50 sm:text-base md:text-lg">
+                        {priceHookDetail}
+                        {priceHookDetailAside && (
+                            <span class="ml-1 text-[11px] font-medium text-blue-100/90 sm:text-xs">{priceHookDetailAside}</span>
+                        )}
+                    </p>
+                )}
                 <p class="mt-0.5 text-[11px] font-medium leading-snug text-blue-100/90 sm:mt-1 sm:text-xs md:text-sm">
                     {priceHookNote}
                 </p>
@@ -192,9 +218,9 @@ const gapTight = 'mb-2 max-md:mb-1 sm:mb-2';
 
             {/* 6. トップCTA — 料金の直後。キャンペーンより上に置き、スマホ1画面に電話を残す */}
             <div class:list={[gap, 'w-full max-w-xl']} data-cta-section="hero_top_cta">
-                {adHero?.ctaBenefit && (
+                {ctaBenefit && (
                     <p class="mb-2 text-center text-sm font-black leading-snug text-blue-900 sm:text-base md:text-lg">
-                        {adHero.ctaBenefit}
+                        {ctaBenefit}
                     </p>
                 )}
                 <div class="flex flex-col gap-2 md:gap-3">

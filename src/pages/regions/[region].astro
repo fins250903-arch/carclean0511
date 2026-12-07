@@ -56,7 +56,7 @@ import RegionExplainerArticles from '../../components/sections/RegionExplainerAr
 import AreaConcernNav from '../../components/sections/AreaConcernNav.astro';
 import AdLpQuickFacts from '../../components/sections/AdLpQuickFacts.astro';
 import CancelPolicy from '../../components/sections/CancelPolicy.astro';
-import { CAR_PRICING, travelFeeAreaLabel, yen } from '../../data/pricingConstants';
+import { carFirstViewPriceClasses, carMainPriceLabel, travelFeeAreaLabel, truckPageBenefit } from '../../data/pricingConstants';
 import { chibaTruckFirstView } from '../../data/adLpBatch1FirstView';
 import { osakaTruckFirstView } from '../../data/adLpBatch3FirstView';
 import { isNoindexRegionId } from '../../data/noindexRegions';
@@ -141,6 +141,7 @@ const heroMainTitle = isTruck
     ? `${displayName}の出張バス車内清掃`
     : getRegionalHeroMainTitle(regionName);
 const voiceLine = !isTruck && !isBus ? buildVoiceEmergencyLine(displayName) : undefined;
+const pageBenefit = isTruck ? truckPageBenefit(truckFv?.benefit) : undefined;
 const touyuTop =
   !isTruck && !isBus && regionId && !noindex ? getTouyuPrefecture(regionId) : undefined;
 
@@ -178,14 +179,15 @@ const touyuTop =
           priceHookMain: truckFv.priceHookMain,
           priceHookSub: truckFv.priceHookSub,
           priceHookNote: truckFv.priceHookNote,
-          ctaBenefit: truckFv.benefit,
+          ctaBenefit: pageBenefit,
         } : undefined}
+        ctaBenefit={pageBenefit}
       />
       <AdLpQuickFacts
         displayName={displayName}
         niche={niche}
         intentLabel={isTruck ? '出張トラックキャビン清掃' : isBus ? '出張バス車内清掃' : '出張車内清掃'}
-        priceLabel={isTruck || isBus ? undefined : `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／軽自動車 ${yen(CAR_PRICING.lightBasic)}〜`}
+        priceLabel={isTruck || isBus ? undefined : `${carMainPriceLabel()}／${carFirstViewPriceClasses()}`}
         durationLabel={isBus ? '1区画 約1.5〜2.5時間' : '作業 1.5〜3時間'}
         areaLabel={travelFeeAreaLabel(displayName, regionName)}
       />
@@ -203,7 +205,7 @@ const touyuTop =
       <Problem regionName={regionName} displayName={displayName} niche={niche} />
       <Pricing regionName={regionName} niche={niche} />
       <CancelPolicy />
-      <CTA benefit={truckFv?.benefit} />
+      <CTA benefit={pageBenefit} niche={niche} />
       <QuestionnaireTestimonials client:visible displayName={displayName} />
       {!isTruck && !isBus && (
         <KeywordAioExtras situationDiagnosis={REGIONAL_SITUATION_DIAGNOSIS} />
@@ -218,11 +220,11 @@ const touyuTop =
         showAioExtensions={!isTruck}
         showInlineFaq={false}
       />
-      <RegionAIContent regionName={regionName} displayName={displayName} />
+      <RegionAIContent regionName={regionName} displayName={displayName} niche={niche} />
       <Solution regionName={regionName} displayName={displayName} niche={niche} />
       <Comparison displayName={displayName} />
       <Campaign displayName={displayName} />
-      <Reasons displayName={displayName} regionName={regionName} />
+      <Reasons displayName={displayName} regionName={regionName} niche={niche} />
       <Benefits />
       <Roadmap displayName={displayName} />
       <RegionalAchievements regionName={regionName} displayName={displayName} niche={niche} />
@@ -258,7 +260,7 @@ const touyuTop =
         areaLabel={displayName}
         pagePath={path}
       />
-      <Closing regionName={regionName} displayName={displayName} niche={niche} path={path} benefit={truckFv?.benefit}>
+      <Closing regionName={regionName} displayName={displayName} niche={niche} path={path} benefit={pageBenefit}>
         <OperatorInfo regionName={regionName} displayName={displayName} />
       </Closing>
       <FloatingCTA client:load />

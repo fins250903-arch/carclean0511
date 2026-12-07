@@ -1,6 +1,6 @@
 ---
 import { buildMobileInteriorCleaningDefinition, formatContentFreshnessJa } from '../../lib/structuredDataConstants';
-import { CAR_PRICING, TRUCK_PRICING, carComparisonPriceSummary, yen } from '../../data/pricingConstants';
+import { CAR_PRICING, busTwoSeatPriceLabel, carComparisonPriceSummary, truckCabPriceSummary, yen } from '../../data/pricingConstants';
 import { buildAioContentFaqs } from '../../data/aioKeywordContent';
 import type { FAQItem } from '../../data/seoData';
 import Fold from '../ui/Fold.astro';
@@ -57,9 +57,9 @@ const sectionTitle = isTruck
 
 const serviceTarget = isTruck ? "大型トラック・バス" : "普通車（シート等）";
 const defaultPrice = isTruck
-  ? `${yen(TRUCK_PRICING.ton2Cab)}〜`
+  ? `${truckCabPriceSummary()}（税込・車内洗浄）`
   : isBus
-    ? '応相談'
+    ? busTwoSeatPriceLabel()
     : `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／軽自動車 ${yen(CAR_PRICING.lightBasic)}〜`;
 const comparisonPriceLine = isTruck || isBus ? defaultPrice : carComparisonPriceSummary();
 

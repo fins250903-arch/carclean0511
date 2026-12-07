@@ -33,6 +33,12 @@ export const TRUCK_PRICING = {
   ton10Total: 47_000,
 } as const;
 
+/** Visible bus table in Pricing.astro: 2連席 1区画（基本）. */
+export const BUS_TWO_SEAT_FROM = 22_000;
+
+/** Owner-approved truck benefit. Same words on the first view, middle CTA, and footer. */
+export const TRUCK_SPILL_BED_BENEFIT = '砂や汁こぼし、ベッドの汚れも対応';
+
 export function yen(amount: number): string {
   return `${amount.toLocaleString('ja-JP')}円`;
 }
@@ -56,7 +62,31 @@ export function carFirstViewPriceMain(): string {
 }
 
 export function carFirstViewPriceClasses(): string {
-  return `軽${yen(CAR_PRICING.lightBasic)} / 普通${yen(CAR_PRICING.regularBasic)} / 大型${yen(CAR_PRICING.largeBasic)}`;
+  return `軽${yen(CAR_PRICING.lightBasic)}〜・普通${yen(CAR_PRICING.regularBasic)}〜・大型${yen(CAR_PRICING.largeBasic)}〜`;
+}
+
+/** Whole-car ウンチ・嘔吐 wash. Amounts are the published totals, not a 消臭セット. */
+export function carUnchiOutoWashPrices(): string {
+  return `ウンチ・嘔吐 洗浄：軽${yen(CAR_PRICING.lightUnchiOutoWash)}・普通${yen(CAR_PRICING.regularUnchiOutoWash)}・大型${yen(CAR_PRICING.largeUnchiOutoWash)}`;
+}
+
+export const CAR_UNCHI_OUTO_WASH_ASIDE = '（基本料金＋追加洗浄料金）';
+
+/** Cab wash only. 4t and 10t sleeper beds are extra (see TRUCK_PRICING.*Bed). */
+export function truckCabPriceSummary(): string {
+  return `2t ${yen(TRUCK_PRICING.ton2Cab)} / 4t ${yen(TRUCK_PRICING.ton4Cab)} / 10t ${yen(TRUCK_PRICING.ton10Cab)}`;
+}
+
+export function busTwoSeatPriceLabel(): string {
+  return `2連席1区画 ${yen(BUS_TWO_SEAT_FROM)}〜`;
+}
+
+/** Keep an existing truck benefit, and add the spill/bed line once. */
+export function truckPageBenefit(existing?: string): string {
+  if (!existing) return TRUCK_SPILL_BED_BENEFIT;
+  if (existing.includes(TRUCK_SPILL_BED_BENEFIT)) return existing;
+  const sep = /[。！？]$/.test(existing) ? '' : '。';
+  return `${existing}${sep}${TRUCK_SPILL_BED_BENEFIT}`;
 }
 
 export function carFirstViewPriceSub(displayName?: string, regionName?: string): string {
@@ -107,11 +137,7 @@ export function rewriteTravelFeeText(text: string, regionName?: string): string 
 }
 
 export function carFvPriceHookSub(displayName?: string, regionName?: string): string {
-  if (isTravelFeeExtra(regionName ?? displayName)) {
-    return `軽自動車 ${yen(CAR_PRICING.lightBasic)}〜｜税込`;
-  }
-  const area = displayName ? `${displayName}へ出張費エリア無料` : '税込・出張費エリア無料';
-  return `軽自動車 ${yen(CAR_PRICING.lightBasic)}〜｜${area}`;
+  return carFirstViewPriceSub(displayName, regionName);
 }
 
 /** AIO comparison table — published wash prices (tax included). Lead with one seat. */
