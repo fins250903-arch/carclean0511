@@ -16,9 +16,11 @@ interface Props {
   niche?: 'car' | 'truck' | 'bus';
   /** Optional. Ad keyword pages leave this off so the price table stays open. */
   fold?: boolean;
+  /** Omit the LINE banner under the table. The prices stay. */
+  hideCtaBanner?: boolean;
 }
 
-const { regionName, niche = 'car', fold = false } = Astro.props;
+const { regionName, niche = 'car', fold = false, hideCtaBanner = false } = Astro.props;
 const isTruck = niche === 'truck';
 const isBus = niche === 'bus';
 const travelExtra = isTravelFeeExtra(regionName);
@@ -489,6 +491,7 @@ const truckRows = [
         </div>
 
         {/* ===== CTA バナー ===== */}
+        {!hideCtaBanner && (
         <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-5 md:p-16 text-white shadow-2xl relative overflow-hidden" data-cta-section="pricing_cta">
             <div class="relative z-10 text-center">
                 <h3 class="text-2xl md:text-4xl font-black mb-4">【{regionName}のお客様へ】</h3>
@@ -510,6 +513,7 @@ const truckRows = [
             <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl pointer-events-none"></div>
         </div>
+        )}
         </Fold>
     </div>
 </section>

@@ -77,6 +77,7 @@ import ContactForm from '../../../components/sections/ContactForm';
 import InquiryJump from '../../../components/sections/InquiryJump.astro';
 import FloatingCTA from '../../../components/sections/FloatingCTA';
 import { getTouyuPrefecture, touyuHokenPath } from '../../../data/touyuHoken';
+import { isShortCtaLp } from '../../../data/shortCtaLp';
 
 export async function getStaticPaths() {
   const paths: {
@@ -235,6 +236,7 @@ const touyuFactoryPage = kwSlug === 'touyu-kobosi' ? getTouyuPrefecture(regionId
 
 /** slug から niche を解決 */
 const pageNiche: 'car' | 'truck' | 'bus' = kwSlug === 'bus-senmon' ? 'bus' : 'car';
+const shortLp = isShortCtaLp(regionId, kwSlug);
 const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
 ---
 
@@ -266,17 +268,20 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
           priceLabel={quickFactsPriceLabel}
           durationLabel={quickFacts.durationLabel}
           areaLabel={isTravelFeeExtra(regionName) ? travelFeeAreaLabel(displayName, regionName) : quickFacts.areaLabel(displayName)}
+          hideCta={shortLp}
         />
       )}
-      <InquiryJump />
+      {!shortLp && <InquiryJump />}
       {answerFirst && (
-        <AnswerTarget text={answerFirst} voiceLine={voiceLine} />
+        <AnswerTarget text={answerFirst} voiceLine={voiceLine} fold={shortLp} hideCta={shortLp} />
       )}
       {intentGuide && <AdLpIntentGuide block={intentGuide} fold />}
       <TroubleSympathy
         displayName={displayName}
         deepTroubles={deepTroubles}
         troubleType={aioKw?.troubleType}
+        fold={shortLp}
+        hideCta={shortLp}
       />
       {aioKw?.emergencyChecklist && (
         <EmergencyChecklist
@@ -286,8 +291,8 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
           fold
         />
       )}
-      <Problem regionName={regionName} displayName={displayName} niche={pageNiche} adProblem={adProblem} />
-      <Pricing regionName={regionName} niche={pageNiche} />
+      <Problem regionName={regionName} displayName={displayName} niche={pageNiche} adProblem={adProblem} fold={shortLp} />
+      <Pricing regionName={regionName} niche={pageNiche} hideCtaBanner={shortLp} />
       <CancelPolicy />
       <CTA benefit={keywordBenefit} attendanceLine={attendanceLine} niche={pageNiche} />
       <QuestionnaireTestimonials
@@ -319,9 +324,9 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
       <RegionAIContent regionName={regionName} displayName={displayName} niche={pageNiche} fold />
       <Solution regionName={regionName} displayName={displayName} niche={pageNiche} fold />
       <Comparison displayName={displayName} fold />
-      <Campaign displayName={displayName} />
+      <Campaign displayName={displayName} fold={shortLp} hideCta={shortLp} />
       <Reasons displayName={displayName} regionName={regionName} niche={pageNiche} fold />
-      <Benefits />
+      <Benefits fold={shortLp} />
       <Roadmap displayName={displayName} fold />
       <RegionalAchievements
         regionName={regionName}
@@ -351,12 +356,22 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
         <a href={parentRegionHref(regionId, 'car')} class="text-primary font-bold underline">{regionName}のページへ</a>
       </p>
       <KeywordMutualLinks regionId={regionId} regionName={regionName} currentSlug={kwSlug} fold />
-      <ContactForm
-        client:load
-        regionName={regionName}
-        areaLabel={displayName}
-        pagePath={path}
-      />
+      {shortLp ? (
+        <ContactForm
+          client:load
+          regionName={regionName}
+          areaLabel={displayName}
+          pagePath={path}
+          hideContactButtons
+        />
+      ) : (
+        <ContactForm
+          client:load
+          regionName={regionName}
+          areaLabel={displayName}
+          pagePath={path}
+        />
+      )}
       <Closing regionName={regionName} displayName={displayName} niche={pageNiche} path={path} benefit={keywordBenefit} attendanceLine={attendanceLine}>
         <OperatorInfo regionName={regionName} displayName={displayName} />
       </Closing>

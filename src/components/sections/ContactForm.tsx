@@ -27,6 +27,7 @@ export default function ContactForm({
   phonePlaceholder = '例：090-1234-5678',
   postalPlaceholder = '例：530-0001',
   postalTitle = '郵便番号は7桁で入力してください。例：123-4567 または 1234567',
+  hideContactButtons = false,
 }: {
   regionName?: string;
   areaLabel?: string;
@@ -37,6 +38,8 @@ export default function ContactForm({
   phonePlaceholder?: string;
   postalPlaceholder?: string;
   postalTitle?: string;
+  /** Keep the form. Omit the phone and LINE buttons above it. */
+  hideContactButtons?: boolean;
 }) {
   const ids = inquiryDomIds();
   const areaText = visibleArea(areaLabel, regionName);
@@ -135,6 +138,7 @@ export default function ContactForm({
           </span>
         </p>
 
+        {!hideContactButtons && (
         <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
           <a
             href={`tel:${TEL}`}
@@ -153,6 +157,7 @@ export default function ContactForm({
             LINE問合せ
           </a>
         </div>
+        )}
 
         {phase === 'success' ? (
           <p

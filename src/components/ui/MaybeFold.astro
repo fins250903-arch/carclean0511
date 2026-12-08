@@ -1,0 +1,27 @@
+---
+/**
+ * When fold is false, children render with no extra wrapper.
+ * When fold is true, children sit in a closed details element.
+ */
+interface Props {
+  fold?: boolean;
+  summary: string;
+}
+
+const { fold = false, summary } = Astro.props;
+---
+
+{fold ? (
+  <div class="lp-folded">
+    <details class="lp-fold">
+      <summary class="lp-fold-summary">
+        <h2 class="text-xl font-bold">{summary}</h2>
+      </summary>
+      <div class="lp-fold-panel">
+        <slot />
+      </div>
+    </details>
+  </div>
+) : (
+  <slot />
+)}

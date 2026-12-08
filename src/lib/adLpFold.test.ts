@@ -13,7 +13,7 @@ const fold = read('../components/ui/Fold.astro');
 test('ad keyword LPs collapse long sections and leave the first view open', () => {
   for (const marker of [
     '<AdLpIntentGuide block={intentGuide} fold />',
-    '<Pricing regionName={regionName} niche={pageNiche} />',
+    '<Pricing regionName={regionName} niche={pageNiche} hideCtaBanner={shortLp} />',
     '<KeywordAioExtras',
     '<AIOContent',
     '<Comparison displayName={displayName} fold />',
@@ -30,10 +30,10 @@ test('ad keyword LPs collapse long sections and leave the first view open', () =
   const pricing = keywordPage.match(/<Pricing\b[^]*?\/>/);
   assert.ok(hero && problem && pricing);
   assert.equal(hero[0].includes('fold'), false);
-  assert.equal(problem[0].includes('fold'), false);
+  assert.equal(problem[0].includes('fold={shortLp}'), true);
   assert.equal(pricing[0].includes('fold'), false);
   assert.equal(keywordPage.includes('<CancelPolicy />'), true);
-  assert.equal(keywordPage.includes('<Benefits />'), true);
+  assert.equal(keywordPage.includes('<Benefits fold={shortLp} />'), true);
 });
 
 test('folded FAQ answers stay in the HTML and region pages stay expanded', () => {

@@ -1,13 +1,18 @@
 ---
 import { LINE_URL, TEL } from '../../lib/site';
+import MaybeFold from '../ui/MaybeFold.astro';
 
 interface Props {
   displayName: string;
+  fold?: boolean;
+  /** Omit phone and LINE. The coat offer stays in the folded text. */
+  hideCta?: boolean;
 }
 
-const { displayName } = Astro.props;
+const { displayName, fold = false, hideCta = false } = Astro.props;
 ---
 
+<MaybeFold fold={fold} summary={`${displayName}WEBキャンペーン`}>
 <section class="py-8 bg-accent/10 border-y-4 border-accent" data-cta-section="campaign_mid_cta">
     <div class="container mx-auto px-8 text-center">
         <h2 class="text-3xl md:text-5xl font-black text-red-600 mb-4 drop-shadow-sm bg-white/80 inline-block px-4 py-2 rounded-lg">
@@ -23,6 +28,7 @@ const { displayName } = Astro.props;
             <p class="text-gray-700 font-bold mb-6">
                 クリーニング後のきれいな状態を長持ちさせ、菌の繁殖を抑えます。
             </p>
+            {!hideCta && (
             <div class="flex flex-col sm:flex-row justify-center gap-3 max-w-2xl mx-auto">
                 <a
                     href={LINE_URL}
@@ -39,6 +45,8 @@ const { displayName } = Astro.props;
                     電話で空き確認 {TEL}
                 </a>
             </div>
+            )}
         </div>
     </div>
 </section>
+</MaybeFold>
