@@ -1,7 +1,16 @@
 ---
 import LpImage from '../ui/LpImage.astro';
+import MaybeFold from '../ui/MaybeFold.astro';
+
+interface Props {
+  /** Closed details. Default pages stay expanded. */
+  fold?: boolean;
+}
+
+const { fold = false } = Astro.props;
 ---
 
+<MaybeFold fold={fold} summary="きれいな車内と、心の平穏を取り戻しませんか！">
 <section class="py-20 relative overflow-hidden bg-blue-900">
     <div class="absolute inset-0 z-0">
         <LpImage
@@ -34,3 +43,4 @@ import LpImage from '../ui/LpImage.astro';
         </div>
     </div>
 </section>
+</MaybeFold>

@@ -2,6 +2,7 @@
 import { STORE_NAME } from '../../lib/site';
 import { IMG513 } from '../../lib/assets513';
 import LpImage from '../ui/LpImage.astro';
+import MaybeFold from '../ui/MaybeFold.astro';
 
 interface AdProblemOverrides {
   header: string;
@@ -17,9 +18,11 @@ interface Props {
   displayName: string;
   niche?: 'car' | 'truck' | 'bus';
   adProblem?: AdProblemOverrides;
+  /** Closed details. Default pages stay expanded. */
+  fold?: boolean;
 }
 
-const { regionName, displayName, niche = 'car', adProblem } = Astro.props;
+const { regionName, displayName, niche = 'car', adProblem, fold = false } = Astro.props;
 const isTruck = niche === 'truck';
 const isBus = niche === 'bus';
 
@@ -39,6 +42,7 @@ const empathyImage = adProblem?.empathyImage ?? (isTruck ? "/images/truck-cabin-
 const empathyAlt = adProblem?.empathyAlt ?? (isTruck ? "トラックキャビンの汚れと解決後の対比" : "車内シートのペット臭・汚れのイメージ（施工事例）");
 ---
 
+<MaybeFold fold={fold} summary={header}>
 <section class="py-10 bg-gray-50">
     <div class="container mx-auto px-8">
         <div class="text-center mb-8">
@@ -99,3 +103,4 @@ const empathyAlt = adProblem?.empathyAlt ?? (isTruck ? "トラックキャビン
         </div>
     </div>
 </section>
+</MaybeFold>
