@@ -4,7 +4,7 @@
  * string or hash so a phone number or email in the URL cannot be sent.
  */
 
-const INQUIRY_LOCATION = /^inquiry_[a-z0-9_]{1,24}$/;
+const INQUIRY_LOCATION = /^(?:inquiry_[a-z0-9_]{1,24}|reserve_form)$/;
 
 export function inquiryPagePath(pagePath: string): string {
   const trimmed = pagePath.trim();

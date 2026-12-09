@@ -4,9 +4,20 @@
  */
 
 import { fitLineNote, lineProvisionalUrl } from '@/lib/chatContactButtons';
+import { INQUIRY_SUBJECT, submitInquiry, type SubmitResult } from '@/lib/inquiryForm';
 import { LINE_OA_ID } from '@/lib/site';
 
 export const RESERVE_THANKS = 'LINEにてご返信いたします。今しばらくお待ちくださいませ。';
+
+/** Identifies this page inside the FormSubmit message. Not part of the LINE note. */
+export const RESERVE_FORM_LINE = 'フォーム: /reserve/（予約ページ）';
+
+export const RESERVE_PAGE_PATH = '/reserve/';
+
+export const RESERVE_FORM_LOCATION = 'reserve_form';
+
+/** Shown only after FormSubmit accepts the same payload. Hidden when the send fails. */
+export const RESERVE_EMAIL_COPY = '同じ内容を、問い合わせのメールにも控えとして残しました。';
 
 export const VEHICLE_CLASSES = [
   { id: 'kei', label: '軽自動車' },
@@ -311,6 +322,45 @@ export function reservePayload(draft: ReserveDraft): Record<string, string> {
     お水: blank(draft.water),
     ドア全開: blank(draft.doors),
     作業車駐車: blank(draft.parking),
+  };
+}
+
+/**
+ * Same keys as reservePayload. The subject matches the regional inquiry,
+ * and the request field starts with the page line so the inbox shows which form it was.
+ */
+export function reserveInquiryPayload(draft: ReserveDraft): Record<string, string> {
+  const payload = reservePayload(draft);
+  return {
+    ...payload,
+    _subject: INQUIRY_SUBJECT,
+    その他ご要望: `${RESERVE_FORM_LINE}\n${payload['その他ご要望']}`,
+  };
+}
+
+export function submitReserveInquiry(
+  draft: ReserveDraft,
+  fetchImpl?: (input: string, init?: RequestInit) => Promise<Response>,
+): Promise<SubmitResult> {
+  return submitInquiry(reserveInquiryPayload(draft), fetchImpl ? { fetchImpl } : {});
+}
+
+/** LINE handoff stays either way. The email-copy sentence is only for a delivered FormSubmit post. */
+export function reserveReceipt(emailed: boolean, draft: ReserveDraft): {
+  note: string;
+  lineUrl: string;
+  emailed: boolean;
+  showLineButton: true;
+  showEmailCopy: boolean;
+  emailCopyText: string;
+} {
+  return {
+    note: buildReserveNote(draft),
+    lineUrl: reserveLineUrl(draft),
+    emailed,
+    showLineButton: true,
+    showEmailCopy: emailed,
+    emailCopyText: emailed ? RESERVE_EMAIL_COPY : '',
   };
 }
 

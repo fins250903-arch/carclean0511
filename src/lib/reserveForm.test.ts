@@ -1,6 +1,23 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { AREA_OPTIONS, SOIL_OPTIONS, buildReserveNote, reserveLineUrl, validateReserve, type ReserveDraft } from './reserveForm.ts';
+import { INQUIRY_ENDPOINT, INQUIRY_SUBJECT } from './inquiryForm.ts';
+import { inquirySubmitEvent } from './inquiryTracking.ts';
+import {
+  AREA_OPTIONS,
+  RESERVE_EMAIL_COPY,
+  RESERVE_FORM_LINE,
+  RESERVE_FORM_LOCATION,
+  RESERVE_PAGE_PATH,
+  SOIL_OPTIONS,
+  buildReserveNote,
+  reserveInquiryPayload,
+  reserveLineUrl,
+  reservePayload,
+  reserveReceipt,
+  submitReserveInquiry,
+  validateReserve,
+  type ReserveDraft,
+} from './reserveForm.ts';
 
 const ready: ReserveDraft = {
   vehicleClass: 'sedan',
@@ -136,4 +153,68 @@ test('only a name and phone are required', () => {
   assert.equal(typeof missing.name, 'string');
   assert.equal(typeof missing.phone, 'string');
   assert.equal(missing.vehicleClass, undefined);
+});
+
+test('the reserve post keeps reservePayload fields and uses the shared FormSubmit subject', () => {
+  const base = reservePayload(ready);
+  const sent = reserveInquiryPayload(ready);
+  assert.deepEqual(Object.keys(sent), Object.keys(base));
+  assert.equal(sent._subject, INQUIRY_SUBJECT);
+  assert.equal(sent._subject, '【車内清掃】お問い合わせ');
+  assert.equal(sent['その他ご要望'].startsWith(`${RESERVE_FORM_LINE}\n`), true);
+  assert.match(sent['その他ご要望'], /・作業できる曜日/);
+  assert.equal(sent['お名前'], base['お名前']);
+  assert.equal(sent['電話番号'], base['電話番号']);
+  assert.equal(sent['車種'], base['車種']);
+  assert.equal(INQUIRY_ENDPOINT.includes('formspree'), false);
+  assert.equal(INQUIRY_ENDPOINT.includes('info@insbs.net'), true);
+});
+
+test('a successful FormSubmit response is the only success and names reserve_form', async () => {
+  let posted = '';
+  const result = await submitReserveInquiry(ready, async (url, init) => {
+    assert.equal(url, INQUIRY_ENDPOINT);
+    posted = String(init?.body);
+    return new Response(JSON.stringify({ success: 'true' }), { status: 200 });
+  });
+  assert.equal(result.ok, true);
+  const body = JSON.parse(posted) as Record<string, string>;
+  assert.deepEqual(Object.keys(body), Object.keys(reservePayload(ready)));
+  assert.equal(body._subject, INQUIRY_SUBJECT);
+  assert.match(body['その他ご要望'], new RegExp(`^${RESERVE_FORM_LINE.replace(/[()]/g, '\\$&')}`));
+  const event = inquirySubmitEvent(RESERVE_FORM_LOCATION, `${RESERVE_PAGE_PATH}?tel=09012345678`);
+  assert.equal(event.event, 'inquiry_submit');
+  assert.equal(event.form_location, 'reserve_form');
+  assert.equal(event.page_path, '/reserve/');
+  const receipt = reserveReceipt(result.ok, ready);
+  assert.equal(receipt.showLineButton, true);
+  assert.equal(receipt.showEmailCopy, true);
+  assert.equal(receipt.emailCopyText, RESERVE_EMAIL_COPY);
+  assert.match(receipt.lineUrl, /^https:\/\/line\.me\/R\/oaMessage\//);
+});
+
+test('a failed FormSubmit response still offers LINE and hides the email copy', async () => {
+  const result = await submitReserveInquiry(ready, async () => {
+    return new Response(JSON.stringify({ success: false }), { status: 200 });
+  });
+  assert.equal(result.ok, false);
+  const receipt = reserveReceipt(result.ok, ready);
+  assert.equal(receipt.showLineButton, true);
+  assert.equal(receipt.showEmailCopy, false);
+  assert.equal(receipt.emailCopyText, '');
+  assert.equal(receipt.emailCopyText.includes('メール'), false);
+  assert.match(receipt.lineUrl, /^https:\/\/line\.me\/R\/oaMessage\//);
+  assert.equal(receipt.note, buildReserveNote(ready));
+});
+
+test('a network failure is not a success and does not mention a confirmation mail', async () => {
+  const result = await submitReserveInquiry(ready, async () => {
+    throw new Error('offline');
+  });
+  assert.equal(result.ok, false);
+  if (!result.ok) assert.equal(result.reason, 'network');
+  const receipt = reserveReceipt(false, ready);
+  assert.equal(receipt.showLineButton, true);
+  assert.equal(receipt.showEmailCopy, false);
+  assert.equal(receipt.emailCopyText.includes('確認'), false);
 });

@@ -73,7 +73,9 @@ test('page links do not also call the component click helpers', () => {
     assert.equal(source.includes('trackLineClick'), false);
   }
   assert.match(contact, /trackInquirySubmit\(/);
-  assert.match(reserve, /trackFormSubmit\(/);
+  assert.match(reserve, /if \(result\.ok\) trackInquirySubmit\(RESERVE_FORM_LOCATION, RESERVE_PAGE_PATH\)/);
+  assert.equal(reserve.includes('trackFormSubmit'), false);
+  assert.equal(reserve.includes('formspree'), false);
   assert.match(floating, /data-cta-location="floating_cta_mobile"/);
   assert.match(floating, /data-cta-location="floating_cta_desktop"/);
   assert.match(reserve, /data-cta-location="reserve_form"/);

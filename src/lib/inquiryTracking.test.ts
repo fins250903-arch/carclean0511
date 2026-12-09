@@ -20,6 +20,13 @@ test('a successful inquiry event names the form and the page, and nothing the vi
   assert.equal(JSON.stringify(fromAbsolute).includes('山田'), false);
   assert.equal(JSON.stringify(fromAbsolute).includes('090'), false);
 
+  const reserve = inquirySubmitEvent('reserve_form', '/reserve/?tel=09012345678');
+  assert.equal(reserve.event, 'inquiry_submit');
+  assert.equal(reserve.form_location, 'reserve_form');
+  assert.equal(reserve.event_label, 'reserve_form');
+  assert.equal(reserve.page_path, '/reserve/');
+  assert.equal(JSON.stringify(reserve).includes('090'), false);
+
   const unsafe = inquirySubmitEvent('山田 090-0000-0000', '');
   assert.equal(unsafe.form_location, 'inquiry_bottom');
   assert.equal(unsafe.event_label, 'inquiry_bottom');
