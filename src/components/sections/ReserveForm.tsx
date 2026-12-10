@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { trackFormSubmit } from '@/lib/analytics';
+import { trackInquirySubmit } from '@/lib/analytics';
 import {
   AREA_OPTIONS,
   EMPTY_RESERVE,
   INQUIRY_OPTIONS,
+  RESERVE_FORM_LOCATION,
+  RESERVE_PAGE_PATH,
   RESERVE_THANKS,
   SOIL_OPTIONS,
   TIME_SLOTS,
@@ -11,13 +13,11 @@ import {
   buildReserveNote,
   draftFromSearch,
   japanToday,
-  reserveLineUrl,
-  reservePayload,
+  reserveReceipt,
+  submitReserveInquiry,
   validateReserve,
   type ReserveDraft,
 } from '@/lib/reserveForm';
-
-const FORMSPREE = 'https://formspree.io/f/xknlodez';
 
 function ChoiceButtons({
   name,
@@ -161,26 +161,10 @@ export default function ReserveForm() {
       return;
     }
     setSending(true);
-    const note = buildReserveNote(draft);
-    const lineUrl = reserveLineUrl(draft);
-    let emailed = false;
-    try {
-      const response = await Promise.race([
-        fetch(FORMSPREE, {
-          method: 'POST',
-          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify(reservePayload(draft)),
-          keepalive: true,
-        }).catch(() => null),
-        new Promise<null>((resolve) => window.setTimeout(() => resolve(null), 2500)),
-      ]);
-      emailed = response?.ok === true;
-    } catch {
-      emailed = false;
-    }
-    trackFormSubmit();
+    const result = await submitReserveInquiry(draft);
+    if (result.ok) trackInquirySubmit(RESERVE_FORM_LOCATION, RESERVE_PAGE_PATH);
     setSending(false);
-    setReceipt({ note, lineUrl, emailed });
+    setReceipt(reserveReceipt(result.ok, draft));
   }
 
   if (receipt) {
@@ -191,9 +175,9 @@ export default function ReserveForm() {
           <p className="mt-2 text-sm font-bold leading-relaxed text-[#004C99]">
             下の文章が、今回のご依頼の記録です。LINEが開いたら、送信を1回押してください。{RESERVE_THANKS}
           </p>
-          {receipt.emailed && (
+          {receipt.showEmailCopy && (
             <p className="mt-2 text-sm font-bold leading-relaxed text-[#004C99]">
-              同じ内容を、問い合わせのメールにも控えとして残しました。
+              {receipt.emailCopyText}
             </p>
           )}
         </div>
