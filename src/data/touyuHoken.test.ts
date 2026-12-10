@@ -4,6 +4,10 @@ import test from 'node:test';
 import { filterIndexableRegions, isNoindexRegionPathname } from './noindexRegions.ts';
 import { regions } from './regions.ts';
 import {
+  DEALER_FAQ_ANSWER,
+  DEALER_FAQ_QUESTION,
+  DEALER_NOTE_BODY,
+  DEALER_NOTE_TITLE,
   INSURANCE_ONLY_SENTENCE,
   TOUYU_BENEFITS,
   TOUYU_GROUPS,
@@ -60,6 +64,28 @@ test('benefits stay three facts and do not mention a work space', () => {
   assert.equal(text.includes('残しにくく'), false);
   assert.equal(text.includes('保険会社へ出す書類'), false);
   assert.equal(text.includes('日数'), false);
+});
+
+test('dealer comparison stays one shared FAQ and a short note, without a new claim', () => {
+  const faq = TOUYU_SHARED_FAQS.find((item) => item.q === DEALER_FAQ_QUESTION);
+  assert.ok(faq);
+  assert.equal(faq.a, DEALER_FAQ_ANSWER);
+  const joined = `${DEALER_FAQ_QUESTION}\n${DEALER_FAQ_ANSWER}\n${DEALER_NOTE_TITLE}\n${DEALER_NOTE_BODY}`;
+  for (const word of ['ベタつ', '写真を送', '写真で', '保証', '知らない', 'においゼロ', '北海道', '沖縄', '到着', '円']) {
+    assert.equal(joined.includes(word), false, word);
+  }
+  const osaka = getTouyuPrefecture('osaka');
+  assert.ok(osaka);
+  const visible = touyuFaqsFor(osaka);
+  assert.equal(visible.some((item) => item.q === DEALER_FAQ_QUESTION && item.a === DEALER_FAQ_ANSWER), true);
+  const graph = buildTouyuHokenJsonLd(osaka);
+  const faqPage = graph.find((node) => node['@type'] === 'FAQPage');
+  const entities = faqPage?.mainEntity as { name: string; acceptedAnswer: { text: string } }[];
+  const match = entities.find((entity) => entity.name === DEALER_FAQ_QUESTION);
+  assert.equal(match?.acceptedAnswer.text, DEALER_FAQ_ANSWER);
+  const lp = readFileSync(new URL('../components/touyu/TouyuHokenLp.astro', import.meta.url), 'utf8');
+  assert.equal(lp.includes('DEALER_NOTE_TITLE'), true);
+  assert.equal(lp.includes('DEALER_NOTE_BODY'), true);
 });
 
 test('45 prefectures, without Hokkaido or Okinawa', () => {
