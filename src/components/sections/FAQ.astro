@@ -52,9 +52,7 @@ const faqs = faqsProp ?? buildDisplayedFaqs({ niche, extraFaqs, regionName, omit
                             <p class="text-gray-600 leading-relaxed mt-1">
                                 {faq.a.endsWith('専門店へご相談ください。') ? (
                                   <>
-                                    {faq.a.slice(0, faq.a.lastIndexOf('専門店'))}
-                                    <span class="nowrap-phrase">専門店</span>
-                                    {faq.a.slice(faq.a.lastIndexOf('専門店') + '専門店'.length)}
+                                    {faq.a.slice(0, faq.a.lastIndexOf('専門店'))}<span class="nowrap-phrase">専門店</span>{faq.a.slice(faq.a.lastIndexOf('専門店') + '専門店'.length)}
                                   </>
                                 ) : faq.a}
                             </p>
@@ -73,9 +71,7 @@ const faqs = faqsProp ?? buildDisplayedFaqs({ niche, extraFaqs, regionName, omit
                             <p class="text-gray-600 leading-relaxed mt-1">
                                 {faq.a.endsWith('専門店へご相談ください。') ? (
                                   <>
-                                    {faq.a.slice(0, faq.a.lastIndexOf('専門店'))}
-                                    <span class="nowrap-phrase">専門店</span>
-                                    {faq.a.slice(faq.a.lastIndexOf('専門店') + '専門店'.length)}
+                                    {faq.a.slice(0, faq.a.lastIndexOf('専門店'))}<span class="nowrap-phrase">専門店</span>{faq.a.slice(faq.a.lastIndexOf('専門店') + '専門店'.length)}
                                   </>
                                 ) : faq.a}
                             </p>
