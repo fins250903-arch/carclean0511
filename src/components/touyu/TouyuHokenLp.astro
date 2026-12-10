@@ -48,6 +48,7 @@ const onsitePath = touyuOnsitePath(prefecture.id);
 const fv = touyuFv(prefecture);
 const photos = touyuGallery(prefecture);
 const island = touyuIslandNote(prefecture.id);
+const dealerTitleLead = DEALER_NOTE_TITLE.replace(/専門店へ$/, '');
 ---
 
 <header class="border-b border-gray-200 bg-white">
@@ -115,7 +116,7 @@ const island = touyuIslandNote(prefecture.id);
     ))}
   </div>
   <aside class="mx-auto mt-3 max-w-5xl rounded-2xl border border-amber-300 bg-amber-50 p-5">
-    <h3 class="text-lg font-black text-blue-900">{DEALER_NOTE_TITLE}</h3>
+    <h3 class="text-lg font-black text-blue-900">{dealerTitleLead}<span class="nowrap-phrase">専門店へ</span></h3>
     <p class="mt-2 text-sm leading-relaxed text-gray-800">{DEALER_NOTE_BODY}</p>
   </aside>
 </section>

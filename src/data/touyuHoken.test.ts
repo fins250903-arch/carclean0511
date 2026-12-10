@@ -70,6 +70,9 @@ test('dealer comparison stays one shared FAQ and a short note, without a new cla
   const faq = TOUYU_SHARED_FAQS.find((item) => item.q === DEALER_FAQ_QUESTION);
   assert.ok(faq);
   assert.equal(faq.a, DEALER_FAQ_ANSWER);
+  assert.equal(DEALER_FAQ_ANSWER.includes('そのお車は床下の洗浄が簡易的で、'), true);
+  assert.equal(DEALER_FAQ_ANSWER.includes('床下の洗浄は簡易的で、'), false);
+  assert.equal(DEALER_FAQ_ANSWER.includes('<'), false);
   const joined = `${DEALER_FAQ_QUESTION}\n${DEALER_FAQ_ANSWER}\n${DEALER_NOTE_TITLE}\n${DEALER_NOTE_BODY}`;
   for (const word of ['ベタつ', '写真を送', '写真で', '保証', '知らない', 'においゼロ', '北海道', '沖縄', '到着', '円']) {
     assert.equal(joined.includes(word), false, word);
@@ -83,7 +86,9 @@ test('dealer comparison stays one shared FAQ and a short note, without a new cla
   const entities = faqPage?.mainEntity as { name: string; acceptedAnswer: { text: string } }[];
   const match = entities.find((entity) => entity.name === DEALER_FAQ_QUESTION);
   assert.equal(match?.acceptedAnswer.text, DEALER_FAQ_ANSWER);
+  assert.equal(match?.acceptedAnswer.text.includes('<span'), false);
   const lp = readFileSync(new URL('../components/touyu/TouyuHokenLp.astro', import.meta.url), 'utf8');
+  assert.equal(lp.includes('nowrap-phrase'), true);
   assert.equal(lp.includes('DEALER_NOTE_TITLE'), true);
   assert.equal(lp.includes('DEALER_NOTE_BODY'), true);
 });
