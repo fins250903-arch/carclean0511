@@ -48,6 +48,17 @@ export const JUDGMENT_QUESTION = '車両保険を使う前に、何を確認す�
 export const JUDGMENT_ANSWER =
   '車両保険での対象になるか、等級が下がるか、免責があるかを、ご加入の保険会社か代理店に確認してください。';
 
+export const DEALER_FAQ_QUESTION = '保険を使うなら、ディーラーでの部品交換と同じではないですか？';
+
+export const DEALER_FAQ_ANSWER =
+  '同じとは限りません。ディーラーや整備工場の多くは、部品交換と、残った灯油の拭き取りが中心になりやすいです。部品を新品に替えても、天井や座席に染みたにおいが残るケースがあります。ディーラーで保険を使い、部品を新品にしたあともにおいが残って、当社に相談されたお客様がいました。そのお車は床下の洗浄が簡易的で、天井や座席に染み込んだにおいが強く残っていました。当社で作り直し、満足いただきました。保険を使うなら、灯油の消臭に強い専門店へご相談ください。';
+
+/** Short note beside the benefit cards. The longer account stays in DEALER_FAQ_ANSWER. */
+export const DEALER_NOTE_TITLE = '保険を使うなら、灯油の消臭に強い専門店へ';
+
+export const DEALER_NOTE_BODY =
+  'ディーラー修理後もにおいが残ったお車を、当社で作り直した事例があります。部品交換と拭き取りが中心になりやすく、においが残るケースがあります。';
+
 export type TouyuFaq = { q: string; a: string };
 
 export const TOUYU_SHARED_FAQS: readonly TouyuFaq[] = [
@@ -56,6 +67,7 @@ export const TOUYU_SHARED_FAQS: readonly TouyuFaq[] = [
   { q: COST_QUESTION, a: COST_ANSWER },
   { q: DOCS_QUESTION, a: DOCS_ANSWER },
   { q: JUDGMENT_QUESTION, a: JUDGMENT_ANSWER },
+  { q: DEALER_FAQ_QUESTION, a: DEALER_FAQ_ANSWER },
   {
     q: '灯油以外のにおいも、このページから頼めますか？',
     a: '嘔吐、ペット、タバコなどの清掃は、通常の車内清掃のページからご相談ください。',
