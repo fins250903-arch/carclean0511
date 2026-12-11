@@ -9,8 +9,18 @@ import { TEL } from '@/lib/site';
  */
 const SHIGA_LISTED_CITIES = ['大津市', '草津市', '守山市', '彦根市', '長浜市', '高島市'] as const;
 
-/** Replaces local-knowledge or volume claims on Shiga pages. */
+/** First replacement for the local-knowledge claim (Reasons). */
 export const SHIGA_ON_SITE_SENTENCE = '受付は365日24時間です。ご指定の駐車場で作業します。';
+
+/** Roadmap sits under Reasons, which already states reception and the generator. */
+export const SHIGA_ATTENDANCE_SENTENCE = '作業中、お客様の立ち会いは不要です。';
+
+/** Closing is the volume-claim slot. Generator copy is not in that paragraph. */
+export const SHIGA_GENERATOR_SENTENCE =
+  '作業車に発電機を積んでいるので、コンセントが無い駐車場でも作業できます。';
+
+/** Trust block already says the work is at the customer's parking spot. */
+export const SHIGA_DISPATCH_SENTENCE = 'ご指定の駐車場・車庫へ出張して作業します。';
 
 export const SHIGA_PAGE_FAQS: FAQItem[] = [
   {
