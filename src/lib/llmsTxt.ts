@@ -151,8 +151,29 @@ function touyuInsuranceSection(): string[] {
   return lines;
 }
 
+/**
+ * Shiga is outside the Osaka/Hyogo/Fukuoka/Miyagi consolidation.
+ * Link the prefecture page and Otsu only when that HTML is still generated.
+ */
+function shigaHighlightPages(redirectSources: Set<string>): KeptCityPage[] {
+  const pages: KeptCityPage[] = [];
+  const prefecturePath = regionPath('shiga', 'car');
+  if (isIncludedInSitemap(canonicalUrl(prefecturePath), redirectSources)) {
+    pages.push({ name: '滋賀県', regionName: '滋賀県', path: prefecturePath });
+  }
+
+  const otsu = getRegionSubareas('shiga').find((area) => area.id === 'otsu');
+  if (!otsu || areaRedirectTarget('shiga', otsu.id, 'car') !== null) return pages;
+
+  const path = areaPagePath('shiga', otsu.id, 'car');
+  if (!isIncludedInSitemap(canonicalUrl(path), redirectSources)) return pages;
+  pages.push({ name: otsu.displayName, regionName: '滋賀県', path });
+  return pages;
+}
+
 function citySection(): string[] {
-  const pages = listKeptCityPages();
+  const redirectSources = loadRedirectSources();
+  const pages = [...listKeptCityPages(redirectSources), ...shigaHighlightPages(redirectSources)];
   if (pages.length === 0) return [];
 
   const lines = ['## 主な市区ページ', ''];

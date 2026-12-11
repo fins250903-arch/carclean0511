@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { buildAioContentFaqs } from '../data/aioKeywordContent.ts';
+import { regionAreaData } from '../data/regionAreaData.ts';
 import { regions } from '../data/regions.ts';
+import { SHIGA_PAGE_FAQS } from '../data/shigaPageFaqs.ts';
 import { buildNationalPageFaqs } from './nationalStructuredData.ts';
 import { buildDisplayedFaqs, buildRegionPageFaqs, generateJsonLd } from './seo.ts';
 
@@ -157,6 +159,52 @@ test('keyword LP extended FAQs do not diverge from the shorter visible extras', 
     extraFaqs: buildAioContentFaqs(regionName, { includeExtended: false }),
   });
   assert.deepEqual(faqPairs(extended), faqPairs(visible));
+});
+
+test('shiga car FAQs lead the list and other prefectures stay unchanged', () => {
+  const shiga = buildRegionPageFaqs('滋賀県', 'car');
+  assert.deepEqual(
+    shiga.slice(0, SHIGA_PAGE_FAQS.length).map((faq) => faq.q),
+    SHIGA_PAGE_FAQS.map((faq) => faq.q),
+  );
+  assert.deepEqual(
+    shiga.slice(0, SHIGA_PAGE_FAQS.length).map((faq) => faq.a),
+    SHIGA_PAGE_FAQS.map((faq) => faq.a),
+  );
+  for (const faq of shiga.slice(0, SHIGA_PAGE_FAQS.length)) {
+    assert.equal(faq.collapsed, true);
+    assert.equal(faq.a.includes('岡山'), false);
+    assert.equal(faq.a.includes('写真'), false);
+    assert.equal(/最短|数時間|翌日|当日/.test(faq.a), false);
+  }
+
+  const published = regionAreaData['滋賀県'].areas.flatMap((area) => area.cities).join('\n');
+  const coverage = shiga[0].a;
+  for (const city of ['大津市', '草津市', '守山市', '彦根市', '長浜市', '高島市']) {
+    assert.equal(published.includes(city), true, city);
+    assert.equal(coverage.includes(city), true, city);
+  }
+  const fee = shiga[1].a;
+  assert.equal(fee.startsWith('地域により出張費（5,000円〜）が加算されます'), true);
+  for (const city of ['大津', '草津', '守山', '彦根', '長浜', '高島']) {
+    assert.equal(fee.includes(city), false, city);
+  }
+  assert.equal(shiga[2].a.startsWith('現金かクレジットカードのみです'), true);
+  assert.equal(shiga[3].a.startsWith('できます。'), true);
+  assert.equal(shiga[3].a.includes('作業車に発電機を積んでいます'), true);
+  assert.equal(shiga[3].a.includes('作業中、お客様の立ち会いは不要です。'), true);
+
+  const osaka = buildRegionPageFaqs('大阪府', 'car').map((faq) => `${faq.q}\n${faq.a}`).join('\n');
+  assert.equal(osaka.includes('滋賀県のどこまで来てもらえますか？'), false);
+  assert.equal(osaka.includes('出張費（5,000円〜）'), false);
+  const kumamoto = buildRegionPageFaqs('熊本県', 'car').map((faq) => faq.a).join('\n');
+  assert.equal(kumamoto.includes('出張費（5,000円〜）'), false);
+  assert.equal(kumamoto.includes('地域により出張費が加算されます'), true);
+
+  for (const niche of ['truck', 'bus'] as const) {
+    const faqs = buildRegionPageFaqs('滋賀県', niche);
+    assert.equal(faqs.some((faq) => faq.q === SHIGA_PAGE_FAQS[0].q), false, niche);
+  }
 });
 
 test('nationwide /aio/ FAQ questions stay the published list plus the touyu insurance question', () => {

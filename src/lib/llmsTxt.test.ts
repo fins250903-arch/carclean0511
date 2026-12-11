@@ -104,7 +104,12 @@ test('主な市区ページ lists kept self-canonical city pages only', () => {
   const sources = loadRedirectSources();
   const block = text.split('## 主な市区ページ\n\n')[1]?.split('\n## ')[0] ?? '';
   const lines = block.trim().split('\n').filter((line) => line.length > 0);
-  assert.equal(lines.length, expected.length);
+  const shigaLines = [
+    `- [滋賀県の出張車内清掃](${canonicalUrl('/regions/shiga/')}): 滋賀県`,
+    `- [大津・湖南の出張車内清掃](${canonicalUrl('/regions/shiga/area/otsu/')}): 滋賀県`,
+  ];
+  assert.equal(lines.length, expected.length + shigaLines.length);
+  assert.deepEqual(lines.slice(-shigaLines.length), shigaLines);
   assert.equal(text.indexOf('## 主な市区ページ') > text.lastIndexOf('### '), true);
   assert.equal(text.indexOf('## 主な市区ページ') < text.indexOf('## ブログ'), true);
   assert.equal(text.split('## 主な市区ページ').length, 2);
@@ -142,6 +147,11 @@ test('主な市区ページ lists kept self-canonical city pages only', () => {
   ]) {
     assert.equal(text.includes(dropped), false, dropped);
   }
+
+  assert.equal(text.includes('/regions/shiga/area/kohoku/'), false);
+  assert.equal(text.includes('/regions/shiga/area/konan/'), false);
+  assert.equal(isIncludedInSitemap(canonicalUrl('/regions/shiga/area/otsu/'), sources), true);
+  assert.equal(isIncludedInSitemap(canonicalUrl('/regions/shiga/'), sources), true);
 });
 
 test('灯油こぼし（車両保険）lists the hub and every prefecture page', () => {

@@ -1,5 +1,5 @@
 import type { FAQItem } from '@/data/seoData';
-import { CAR_PRICING, isTravelFeeExtra, TRAVEL_FEE_EXTRA_NOTE, yen } from '@/data/pricingConstants';
+import { CAR_PRICING, isShigaRegion, isTravelFeeExtra, travelFeeExtraNote, yen } from '@/data/pricingConstants';
 import { powerFaqAnswer } from '@/lib/powerPolicy';
 
 export type EmergencyChecklistRow = {
@@ -1003,8 +1003,9 @@ export function buildVoiceEmergencyLine(regionName: string): string {
 
 export function buildRegionalAnswerFirst(regionName: string, powerRegionName?: string): string {
   const powerRegion = powerRegionName ?? regionName;
+  const feeRegion = isShigaRegion(regionName) ? regionName : powerRegion;
   const travelBit = isTravelFeeExtra(regionName) || isTravelFeeExtra(powerRegion)
-    ? `税込。${TRAVEL_FEE_EXTRA_NOTE}`
+    ? `税込。${travelFeeExtraNote(feeRegion)}`
     : `税込・${regionName}は出張費無料`;
   return `【結論】${regionName}で車内の嘔吐・ニオイ・シート汚れ・おもらし・たばこヤニを今すぐ解決するなら、市販の消臭スプレーは使わず、4日以内にシートの奥まで洗い流す出張洗浄（リンサー）を依頼してください。受付は365日24時間。到着は空き次第で当日〜翌朝です。洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／軽 ${yen(CAR_PRICING.lightBasic)}〜／普通 ${yen(CAR_PRICING.regularBasic)}〜／大型 ${yen(CAR_PRICING.largeBasic)}〜（${travelBit}）。施工歴3年以上・年間300台超の専門員が指定の駐車場へ伺います。状況に合う提案は、電話・LINE・フォームでご相談ください。`;
 }

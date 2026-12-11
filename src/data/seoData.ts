@@ -7,6 +7,8 @@ import { PAYMENT_FLOW_SENTENCE } from '@/lib/site';
 export interface FAQItem {
     q: string;
     a: string;
+    /** Closed-by-default is false. When true, the FAQ section renders a details element. */
+    collapsed?: boolean;
 }
 
 /** Keep the first FAQ when base and extra lists repeat the same question. */

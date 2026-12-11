@@ -65,6 +65,8 @@ export const PREFECTURE_SEO_FACTS: readonly PrefectureSeoFacts[] = [
 ];
 
 const PRICE_LABEL = `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}`;
+/** Car LP document title for Shiga. Other prefectures keep buildTitle. */
+const SHIGA_PAGE_TITLE = `滋賀の出張車内清掃｜大津・草津｜洗浄1席${yen(CAR_PRICING.seatSingleBasic)}｜特急便`;
 const POWER_SENTENCE = powerReasonDesc();
 const CLOSING = `電話${TEL}。本部は岡山。`;
 
@@ -101,7 +103,7 @@ export function buildPrefecturePageCopy(facts: PrefectureSeoFacts, shape: number
     id: facts.id,
     name: facts.name,
     path: `/regions/${facts.id}/`,
-    title: buildTitle(label, facts.cities, shape),
+    title: facts.id === 'shiga' ? SHIGA_PAGE_TITLE : buildTitle(label, facts.cities, shape),
     description,
   };
 }

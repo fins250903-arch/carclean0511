@@ -124,13 +124,32 @@ const TRAVEL_FEE_EXTRA_REGIONS = [
 
 export const TRAVEL_FEE_EXTRA_NOTE = '地域により出張費が加算されます。詳細は、お問合せ下さい';
 
+/** Shiga only. Other extra-fee prefectures keep TRAVEL_FEE_EXTRA_NOTE. */
+export const SHIGA_TRAVEL_FEE_FROM = 5_000;
+
+export function isShigaRegion(regionName?: string | null): boolean {
+  return Boolean(regionName?.includes('滋賀'));
+}
+
 export function isTravelFeeExtra(regionName?: string | null): boolean {
   if (!regionName) return false;
   return TRAVEL_FEE_EXTRA_REGIONS.some((name) => regionName.includes(name));
 }
 
+/** Visible surcharge sentence. Shiga states the published minimum. */
+export function travelFeeExtraNote(regionName?: string | null): string {
+  if (isShigaRegion(regionName)) {
+    return `地域により出張費（${yen(SHIGA_TRAVEL_FEE_FROM)}〜）が加算されます。詳細は、お問合せ下さい`;
+  }
+  return TRAVEL_FEE_EXTRA_NOTE;
+}
+
 export function travelFeeAreaLabel(displayName: string, regionName?: string): string {
-  if (isTravelFeeExtra(regionName ?? displayName)) {
+  const area = regionName ?? displayName;
+  if (isTravelFeeExtra(area)) {
+    if (isShigaRegion(area)) {
+      return `${displayName}は地域により出張費（${yen(SHIGA_TRAVEL_FEE_FROM)}〜）が加算されます`;
+    }
     return `${displayName}は地域により出張費が加算されます`;
   }
   return `${displayName}へ出張費無料`;
@@ -139,7 +158,7 @@ export function travelFeeAreaLabel(displayName: string, regionName?: string): st
 /** Swap published “travel is free” sentences on the seven extra-fee prefectures. */
 export function rewriteTravelFeeText(text: string, regionName?: string): string {
   if (!isTravelFeeExtra(regionName)) return text;
-  const note = `${TRAVEL_FEE_EXTRA_NOTE}。`;
+  const note = `${travelFeeExtraNote(regionName)}。`;
   return text
     .replaceAll('出張費は原則無料です。', note)
     .replaceAll('出張費は対応エリア無料です。', note)

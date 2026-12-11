@@ -1,6 +1,7 @@
 ---
 import { powerReasonDesc, powerReasonTitle } from '../../lib/powerPolicy';
-import { CAR_PRICING, busTwoSeatPriceLabel, truckCabPriceSummary, yen } from '../../data/pricingConstants';
+import { CAR_PRICING, busTwoSeatPriceLabel, isShigaRegion, truckCabPriceSummary, yen } from '../../data/pricingConstants';
+import { SHIGA_ON_SITE_SENTENCE } from '../../data/shigaPageFaqs';
 import LpImage from '../ui/LpImage.astro';
 import Fold from '../ui/Fold.astro';
 
@@ -12,6 +13,7 @@ interface Props {
 }
 
 const { displayName, regionName, niche = 'car', fold = false } = Astro.props;
+const shiga = isShigaRegion(regionName);
 const lowPriceDesc = niche === 'truck'
   ? `無店舗型の出張専門店だからできる低価格。${truckCabPriceSummary()}（税込・車内洗浄）。`
   : niche === 'bus'
@@ -51,8 +53,8 @@ const reasons = [
     },
     {
         icon: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
-        title: `${displayName}地域密着`,
-        desc: `${displayName}の地理を知り尽くしているからこそ、素早く駆けつけられます。`,
+        title: shiga ? '365日24時間受付' : `${displayName}地域密着`,
+        desc: shiga ? SHIGA_ON_SITE_SENTENCE : `${displayName}の地理を知り尽くしているからこそ、素早く駆けつけられます。`,
         color: "bg-red-500"
     }
 ];

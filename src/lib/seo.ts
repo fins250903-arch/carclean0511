@@ -103,7 +103,8 @@ import { rewriteArrivalFaq } from '@/lib/arrivalGuidance';
 import { powerFlowDesc, rewriteFaqForRegion } from '@/lib/powerPolicy';
 import { mentionsJapanesePlace } from '@/lib/placeNames';
 import { getPrefecturePageCopy } from '@/data/prefecturePageMeta';
-import { BUS_TWO_SEAT_FROM, CAR_PRICING, isTravelFeeExtra, rewriteTravelFeeText, TRAVEL_FEE_EXTRA_NOTE, TRUCK_PRICING, yen } from '@/data/pricingConstants';
+import { BUS_TWO_SEAT_FROM, CAR_PRICING, isShigaRegion, isTravelFeeExtra, rewriteTravelFeeText, travelFeeExtraNote, TRUCK_PRICING, yen } from '@/data/pricingConstants';
+import { SHIGA_PAGE_FAQS } from '@/data/shigaPageFaqs';
 
 import {
     AUTHOR,
@@ -460,6 +461,8 @@ export const generateAdKeywordRegionMetadata = (regionName: string, path: string
 export type DisplayedFaqOptions = {
     niche?: ServiceNiche;
     regionName?: string;
+    /** Inserted before the shared list. Shiga car pages use this. */
+    leadingFaqs?: FAQItem[];
     extraFaqs?: FAQItem[];
     /** Nationwide page: drop place-specific items and repeated questions. */
     omitPlaceNames?: boolean;
@@ -472,12 +475,13 @@ export type DisplayedFaqOptions = {
 export function buildDisplayedFaqs({
     niche = 'car',
     regionName,
+    leadingFaqs = [],
     extraFaqs = [],
     omitPlaceNames = false,
 }: DisplayedFaqOptions = {}): FAQItem[] {
     const baseFaqs = niche === 'truck' ? truckFaqData : niche === 'bus' ? busFaqData : faqData;
     const mapped = dedupeFaqItems(
-        [...baseFaqs, ...extraFaqs].map((faq) => {
+        [...leadingFaqs, ...baseFaqs, ...extraFaqs].map((faq) => {
             const withTravel = { ...faq, a: rewriteTravelFeeText(faq.a, regionName) };
             const withPower = rewriteFaqForRegion(withTravel, regionName);
             return rewriteArrivalFaq(withPower, regionName);
@@ -505,6 +509,7 @@ export function buildRegionPageFaqs(regionName: string, niche: ServiceNiche = 'c
     return buildDisplayedFaqs({
         niche,
         regionName,
+        leadingFaqs: niche === 'car' && isShigaRegion(regionName) ? SHIGA_PAGE_FAQS : [],
         extraFaqs: niche === 'car' ? buildAioContentFaqs(regionName) : [],
     });
 }
@@ -875,7 +880,7 @@ export const generateJsonLd = (regionName: string, path: string = '', regionOver
             url,
 
             description: isTravelFeeExtra(regionName)
-              ? `${regionName}は${TRAVEL_FEE_EXTRA_NOTE}。事前見積もり対応`
+              ? `${regionName}は${travelFeeExtraNote(regionName)}。事前見積もり対応`
               : `${regionName}エリアへの出張費無料（一部地域除く）・事前見積もり対応`,
 
         },
