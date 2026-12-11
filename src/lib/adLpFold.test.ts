@@ -37,7 +37,8 @@ test('ad keyword LPs collapse long sections and leave the first view open', () =
 });
 
 test('folded FAQ answers stay in the HTML and region pages stay expanded', () => {
-  assert.equal(faq.includes('fold ? ('), true);
+  assert.equal(faq.includes('const useDetails = fold || faq.collapsed === true;'), true);
+  assert.equal(faq.includes('useDetails ? ('), true);
   assert.equal(faq.includes('<details class="faq-details'), true);
   assert.equal(faq.includes('<h3 class="text-lg font-bold text-gray-800 mt-1">{faq.q}</h3>'), true);
   assert.equal(faq.includes('<p class="text-gray-600 leading-relaxed mt-1">'), true);

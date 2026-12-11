@@ -56,8 +56,16 @@ test('prefecture titles and descriptions are unique, short, and carry the same f
     for (const city of facts.cities) {
       assert.equal(copy.description.includes(city), true, `${copy.name} ${city}`);
     }
-    assert.equal(copy.title.includes(facts.cities[0]), true, copy.title);
-    assert.equal(copy.title.includes(facts.cities[1]), true, copy.title);
+    if (copy.id === 'shiga') {
+      assert.equal(
+        copy.title,
+        `滋賀の出張車内清掃｜大津・草津｜洗浄1席${yen(CAR_PRICING.seatSingleBasic)}｜特急便`,
+      );
+      assert.equal(copy.title.includes('大津市'), false);
+    } else {
+      assert.equal(copy.title.includes(facts.cities[0]), true, copy.title);
+      assert.equal(copy.title.includes(facts.cities[1]), true, copy.title);
+    }
 
     for (const city of copy.description.match(/[一-龯ぁ-んー]+[市区]/g) ?? []) {
       assert.equal(copy.description.includes(city), true);

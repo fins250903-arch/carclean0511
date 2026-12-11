@@ -12,6 +12,12 @@ import {
   carFirstViewPriceMain,
   carFvPriceHookSub,
   carUnchiOutoWashPrices,
+  SHIGA_TRAVEL_FEE_FROM,
+  TRAVEL_FEE_EXTRA_NOTE,
+  isShigaRegion,
+  rewriteTravelFeeText,
+  travelFeeAreaLabel,
+  travelFeeExtraNote,
   truckCabPriceSummary,
   truckPageBenefit,
   withCarAttendance,
@@ -63,6 +69,31 @@ test('truck and bus summaries use the published table, and the truck benefit is 
     `トラックの臭いを、キャビンごと洗って消します。${TRUCK_SPILL_BED_BENEFIT}`,
   );
   assert.equal(truckPageBenefit(TRUCK_SPILL_BED_BENEFIT), TRUCK_SPILL_BED_BENEFIT);
+});
+
+test('shiga travel fee states 5,000円〜 and other prefectures keep the old note', () => {
+  const shigaNote = `地域により出張費（${yen(SHIGA_TRAVEL_FEE_FROM)}〜）が加算されます。詳細は、お問合せ下さい`;
+  assert.equal(isShigaRegion('滋賀県'), true);
+  assert.equal(isShigaRegion('大阪府'), false);
+  assert.equal(travelFeeExtraNote('滋賀県'), shigaNote);
+  assert.equal(travelFeeExtraNote('大津・湖南（滋賀県）'), shigaNote);
+  assert.equal(travelFeeExtraNote('熊本県'), TRAVEL_FEE_EXTRA_NOTE);
+  assert.equal(travelFeeExtraNote('大阪府'), TRAVEL_FEE_EXTRA_NOTE);
+  assert.equal(
+    travelFeeAreaLabel('滋賀県', '滋賀県'),
+    `滋賀県は地域により出張費（${yen(SHIGA_TRAVEL_FEE_FROM)}〜）が加算されます`,
+  );
+  assert.equal(travelFeeAreaLabel('熊本県', '熊本県'), '熊本県は地域により出張費が加算されます');
+  assert.equal(travelFeeAreaLabel('大阪府', '大阪府'), '大阪府へ出張費無料');
+  assert.equal(
+    rewriteTravelFeeText('出張費は原則無料です。', '滋賀県'),
+    `${shigaNote}。`,
+  );
+  assert.equal(
+    rewriteTravelFeeText('出張費は原則無料です。', '岐阜県'),
+    `${TRAVEL_FEE_EXTRA_NOTE}。`,
+  );
+  assert.equal(rewriteTravelFeeText('出張費は原則無料です。', '大阪府'), '出張費は原則無料です。');
 });
 
 test('passenger-car attendance line is appended once and is not the truck line', () => {

@@ -3,6 +3,8 @@ import { LINE_URL, TEL } from '../../lib/site';
 import SiteFooter from '../SiteFooter.astro';
 import { regions } from '../../data/regions';
 import { filterIndexableRegions } from '../../data/noindexRegions';
+import { isShigaRegion } from '../../data/pricingConstants';
+import { SHIGA_ON_SITE_SENTENCE } from '../../data/shigaPageFaqs';
 
 interface Props {
   regionName: string;
@@ -18,6 +20,7 @@ interface Props {
 }
 
 const { regionName, displayName, path, showAreaList = true, benefit, attendanceLine } = Astro.props;
+const shiga = isShigaRegion(regionName);
 
 // Filter out city-level links and unused regions mentioned by user
 // "北海道" "横浜市""名古屋市" "福岡市""広島県""京都市""岡山県" are to be excluded or standardized.
@@ -48,7 +51,7 @@ const regionalLinks = filterIndexableRegions(regions).map(r => ({
         <div class="bg-blue-50 p-6 md:p-8 rounded-2xl text-left mb-10 border border-blue-100">
             <p class="text-gray-700 leading-relaxed mobile-text">
                 車内のトラブルは、目に見える汚れだけでなく「目に見えない菌や臭いの原因」が問題です。<br />
-                私たちは{displayName}の地で、年間多くの施工実績を積み重ねてきました。<br />
+                {shiga ? SHIGA_ON_SITE_SENTENCE : `私たちは${displayName}の地で、年間多くの施工実績を積み重ねてきました。`}<br />
                 「他店で断られた」「自分でやってみたけどダメだった」という方こそ、ぜひ一度ご相談ください。<br />
                 最新の100℃スチーム洗浄技術で、あなたの愛車を新車のような清潔な空間へ蘇らせます。
             </p>

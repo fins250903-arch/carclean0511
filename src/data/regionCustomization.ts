@@ -3,6 +3,7 @@
  * キーは regions.ts の name（例: 大阪府）または大阪サブエリア id
  */
 import type { ServiceNiche } from '@/lib/niche';
+import { SHIGA_ON_SITE_SENTENCE } from '@/data/shigaPageFaqs';
 
 export interface RegionCustomization {
   /** AIO要約の追記（1〜2文） */
@@ -71,7 +72,7 @@ export const regionCustomizations: Record<string, RegionCustomization> = {
   },
   滋賀県: {
     localDispatchLine: '大津・草津・彦根など琵琶湖周辺全域へ出張。',
-    hqFieldParagraph: defaultHqParagraph('滋賀県'),
+    hqFieldParagraph: SHIGA_ON_SITE_SENTENCE,
   },
   佐賀県: {
     localDispatchLine: '佐賀・唐津・鳥栖など県内全域。福岡近郊からの急行も可能です。',
