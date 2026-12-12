@@ -1,10 +1,8 @@
 ---
-date: 2026-07-12
+date: 2026-12-12
 title: "[大阪市] 小型ミニバンのシエンタ 嘔吐 消臭"
-categories:
-  - jisseki
-  - oosaka
 shortSlug: osakaminvansyousyu
+areaName: 大阪府大阪市此花区
 coverImage: sienta2retume-after.jpg
 seo:
   meta_description: お子様が突然の嘔吐に見舞われ、車内はパニックに近い状態になってしまいました。
@@ -13,6 +11,9 @@ seo:
 ogp:
   og_image: sienta2retume-after.jpg
   og_type: article
+categories:
+  - jisseki
+  - oosaka
 ---
 此花区のテーマパークで一日中遊び、興奮冷めやらぬまま帰路につく夜。 \
 阪神高速の渋滞中、お子様が突然の嘔吐に見舞われ、車内はパニックに近い状態になってしまいました。\
