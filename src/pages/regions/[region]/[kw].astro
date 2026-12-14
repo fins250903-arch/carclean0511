@@ -125,26 +125,29 @@ const regionOverrides = buildRegionSeoOverrides({
 
 const metadataBase = generateAdKeywordRegionMetadata(regionName, path, kw);
 const isAichiShanaiNioi = regionId === 'aichi' && kwSlug === 'shanai-nioi';
-const aichiNioiTitle = `愛知県の車内の臭い｜原因を確認して洗浄｜${STORE_NAME}`;
-const aichiNioiDescription =
-  '愛知県の車内の臭い。シート・天井・エアコンなどの原因を確認してから洗浄します。オゾンだけで終わらせません。';
-const metadata = isAichiShanaiNioi
+const isOsakaMoldOdor = regionId === 'osaka' && kwSlug === 'mold-odor';
+const isCabinSmellHeading = isAichiShanaiNioi || isOsakaMoldOdor;
+const cabinSmellPrefecture = isOsakaMoldOdor ? '大阪府' : '愛知県';
+const cabinSmellShort = isOsakaMoldOdor ? '大阪' : '愛知';
+const cabinSmellTitle = `${cabinSmellPrefecture}の車内の臭い｜原因を確認して洗浄｜${STORE_NAME}`;
+const cabinSmellDescription = `${cabinSmellPrefecture}の車内の臭い。シート・天井・エアコンなどの原因を確認してから洗浄します。オゾンだけで終わらせません。`;
+const metadata = isCabinSmellHeading
   ? {
       ...metadataBase,
-      title: aichiNioiTitle,
-      description: aichiNioiDescription,
+      title: cabinSmellTitle,
+      description: cabinSmellDescription,
       openGraph: metadataBase.openGraph
-        ? { ...metadataBase.openGraph, title: aichiNioiTitle, description: aichiNioiDescription }
+        ? { ...metadataBase.openGraph, title: cabinSmellTitle, description: cabinSmellDescription }
         : metadataBase.openGraph,
       twitter: metadataBase.twitter
-        ? { ...metadataBase.twitter, title: aichiNioiTitle, description: aichiNioiDescription }
+        ? { ...metadataBase.twitter, title: cabinSmellTitle, description: cabinSmellDescription }
         : metadataBase.twitter,
     }
   : metadataBase;
 const aioKw = getAioKeywordContent(kwSlug);
 const answerFirstBase = aioKw?.answerFirst(regionName, displayName);
 const answerFirst =
-  isAichiShanaiNioi && answerFirstBase
+  isCabinSmellHeading && answerFirstBase && !answerFirstBase.includes(AICHI_SHANAI_NIOI_LEAD)
     ? `${AICHI_SHANAI_NIOI_LEAD}${answerFirstBase}`
     : answerFirstBase;
 const customDefinition = aioKw?.customDefinition?.(regionName);
@@ -187,11 +190,11 @@ const jsonLdData = generateJsonLd(
   'car',
   {
     ...keywordSchema,
-    ...(isAichiShanaiNioi
+    ...(isCabinSmellHeading
       ? {
-          serviceName: '愛知の車内の臭い',
+          serviceName: `${cabinSmellShort}の車内の臭い`,
           serviceType: '車内の臭い',
-          serviceDescription: aichiNioiDescription,
+          serviceDescription: cabinSmellDescription,
         }
       : {}),
     extraFaqs: aioVisibleFaqs,

@@ -6,24 +6,24 @@ import { CAR_PRICING, TRUCK_PRICING, yen } from '@/data/pricingConstants';
 /**
  * Batch-3 Google Ads landing pages.
  * The first view uses the ad keyword for that URL, the region name, and one benefit.
- * Osaka `/shanai-nioi/` 301s to `/mold-odor/`, so the ozone copy is applied to the live slug.
+ * Osaka `/shanai-nioi/` 301s to `/mold-odor/`. The live slug uses the 車内の臭い heading.
  * The Osaka truck h1 stays on the prefecture truck rule.
  */
 
 export type Batch3FirstView = Batch2FirstView;
 
-/** Aichi ads keyword is 車内の臭い. Ozone stays a method, not the heading. */
+/** Ads keyword is 車内の臭い. Ozone stays a method, not the heading. */
 export const AICHI_SHANAI_NIOI_LEAD =
   '車内の臭いは、まず原因を確認してから洗浄します。オゾンだけで終わらせません。作業中、お客様の立ち会いは不要です。';
 
-function aichiCabinSmellCopy(): Batch3FirstView {
+function cabinSmellCopy(label: string): Batch3FirstView {
   return {
-    mainTitle: '愛知の車内の臭い｜原因を確認して洗浄します',
-    subtitle: '愛知｜車内の臭い',
+    mainTitle: `${label}の車内の臭い｜原因を確認して洗浄します`,
+    subtitle: `${label}｜車内の臭い`,
     highlightLine1: '車内の臭い',
     highlightLine2: '原因を確認して洗浄',
     subcatch: '車内の臭いは、まず原因を確認してから洗浄します。オゾンだけで終わらせません。',
-    footerText: '愛知の車内の臭いに出張します。',
+    footerText: `${label}の車内の臭いに出張します。`,
     benefit: AICHI_SHANAI_NIOI_LEAD,
   };
 }
@@ -70,8 +70,9 @@ export function resolveBatch3FirstView(
   regionName: string,
 ): Batch3FirstView | null {
   const label = adsRegionLabel(regionName);
-  if (regionId === 'osaka' && (slug === 'mold-odor' || slug === 'shanai-nioi')) return ozoneCopy(label);
-  if (regionId === 'aichi' && slug === 'shanai-nioi') return aichiCabinSmellCopy();
+  if (regionId === 'osaka' && slug === 'mold-odor') return cabinSmellCopy(label);
+  if (regionId === 'osaka' && slug === 'shanai-nioi') return ozoneCopy(label);
+  if (regionId === 'aichi' && slug === 'shanai-nioi') return cabinSmellCopy(label);
   if (regionId === 'fukuoka' && slug === 'shanai-nioi') return ozoneCopy(label);
   if (regionId === 'osaka' && slug === 'evaporator-senjo') {
     return {
