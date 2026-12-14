@@ -52,7 +52,7 @@ import { buildAioContentFaqs, getAioKeywordContent, buildVoiceEmergencyLine } fr
 import { findFvCopy, resolveFvHero } from '../../../data/fvAdGroupCopy';
 import { batch1ExtraFaqs, resolveBatch1FirstView } from '../../../data/adLpBatch1FirstView';
 import { batch2ExtraFaqs, resolveBatch2FirstView } from '../../../data/adLpBatch2FirstView';
-import { batch3ExtraFaqs, resolveBatch3FirstView } from '../../../data/adLpBatch3FirstView';
+import { AICHI_SHANAI_NIOI_LEAD, batch3ExtraFaqs, resolveBatch3FirstView } from '../../../data/adLpBatch3FirstView';
 import {
   resolveAdDeepTroubles,
   resolveAdField,
@@ -77,6 +77,7 @@ import ContactForm from '../../../components/sections/ContactForm';
 import InquiryJump from '../../../components/sections/InquiryJump.astro';
 import FloatingCTA from '../../../components/sections/FloatingCTA';
 import { getTouyuPrefecture, touyuHokenPath } from '../../../data/touyuHoken';
+import { STORE_NAME } from '../../../lib/site';
 import { isShortCtaLp } from '../../../data/shortCtaLp';
 
 export async function getStaticPaths() {
@@ -122,9 +123,30 @@ const regionOverrides = buildRegionSeoOverrides({
   blogCases,
 });
 
-const metadata = generateAdKeywordRegionMetadata(regionName, path, kw);
+const metadataBase = generateAdKeywordRegionMetadata(regionName, path, kw);
+const isAichiShanaiNioi = regionId === 'aichi' && kwSlug === 'shanai-nioi';
+const aichiNioiTitle = `愛知県の車内の臭い｜原因を確認して洗浄｜${STORE_NAME}`;
+const aichiNioiDescription =
+  '愛知県の車内の臭い。シート・天井・エアコンなどの原因を確認してから洗浄します。オゾンだけで終わらせません。';
+const metadata = isAichiShanaiNioi
+  ? {
+      ...metadataBase,
+      title: aichiNioiTitle,
+      description: aichiNioiDescription,
+      openGraph: metadataBase.openGraph
+        ? { ...metadataBase.openGraph, title: aichiNioiTitle, description: aichiNioiDescription }
+        : metadataBase.openGraph,
+      twitter: metadataBase.twitter
+        ? { ...metadataBase.twitter, title: aichiNioiTitle, description: aichiNioiDescription }
+        : metadataBase.twitter,
+    }
+  : metadataBase;
 const aioKw = getAioKeywordContent(kwSlug);
-const answerFirst = aioKw?.answerFirst(regionName, displayName);
+const answerFirstBase = aioKw?.answerFirst(regionName, displayName);
+const answerFirst =
+  isAichiShanaiNioi && answerFirstBase
+    ? `${AICHI_SHANAI_NIOI_LEAD}${answerFirstBase}`
+    : answerFirstBase;
 const customDefinition = aioKw?.customDefinition?.(regionName);
 const fvCopy = findFvCopy(regionId, kwSlug);
 const fvHero = fvCopy ? resolveFvHero(fvCopy, regionName, displayName) : null;
@@ -151,19 +173,27 @@ const aioExtraFaqs = buildAioContentFaqs(regionName, {
   includeExtended: false,
   extraFaqs: keywordExtraFaqs,
 });
+const keywordSchema = buildAdKeywordJsonLdOptions({
+  kwSlug,
+  kw,
+  regionName,
+  displayName,
+  metadata,
+});
 const jsonLdData = generateJsonLd(
   regionName,
   path,
   regionOverrides,
   'car',
   {
-    ...buildAdKeywordJsonLdOptions({
-      kwSlug,
-      kw,
-      regionName,
-      displayName,
-      metadata,
-    }),
+    ...keywordSchema,
+    ...(isAichiShanaiNioi
+      ? {
+          serviceName: '愛知の車内の臭い',
+          serviceType: '車内の臭い',
+          serviceDescription: aichiNioiDescription,
+        }
+      : {}),
     extraFaqs: aioVisibleFaqs,
   },
 );
