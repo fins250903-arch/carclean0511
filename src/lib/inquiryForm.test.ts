@@ -110,6 +110,8 @@ test('the mail fields stay in the requested order and use the FormSubmit table s
   const visible = Object.keys(filled).filter((key) => !key.startsWith('_'));
   assert.deepEqual(visible, ['お名前', '電話番号', '返信用メールアドレス', '郵便番号', '相談内容', '地域', '都道府県', 'ページ', 'フォーム位置']);
   assert.equal(filled._subject, INQUIRY_SUBJECT);
+  assert.equal(filled._subject, '【車内清掃】お問い合わせ');
+  assert.notEqual(filled._subject, '【車内清掃】予約ページ（LINE）');
   assert.equal(filled._template, 'table');
   assert.equal(filled._captcha, 'false');
   assert.equal(filled._honey, '');

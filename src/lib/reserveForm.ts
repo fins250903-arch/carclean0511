@@ -4,7 +4,7 @@
  */
 
 import { fitLineNote, lineProvisionalUrl } from '@/lib/chatContactButtons';
-import { INQUIRY_SUBJECT, submitInquiry, type SubmitResult } from '@/lib/inquiryForm';
+import { submitInquiry, type SubmitResult } from '@/lib/inquiryForm';
 import { LINE_OA_ID } from '@/lib/site';
 
 export const RESERVE_THANKS = 'LINEにてご返信いたします。今しばらくお待ちくださいませ。';
@@ -15,6 +15,9 @@ export const RESERVE_FORM_LINE = 'フォーム: /reserve/（予約ページ）';
 export const RESERVE_PAGE_PATH = '/reserve/';
 
 export const RESERVE_FORM_LOCATION = 'reserve_form';
+
+/** Mail subject for /reserve/ only. Regional forms keep INQUIRY_SUBJECT. */
+export const RESERVE_EMAIL_SUBJECT = '【車内清掃】予約ページ（LINE）';
 
 /** Shown only after FormSubmit accepts the same payload. Hidden when the send fails. */
 export const RESERVE_EMAIL_COPY = '同じ内容を、問い合わせのメールにも控えとして残しました。';
@@ -326,14 +329,14 @@ export function reservePayload(draft: ReserveDraft): Record<string, string> {
 }
 
 /**
- * Same keys as reservePayload. The subject matches the regional inquiry,
+ * Same keys as reservePayload. The subject is the reserve-page line,
  * and the request field starts with the page line so the inbox shows which form it was.
  */
 export function reserveInquiryPayload(draft: ReserveDraft): Record<string, string> {
   const payload = reservePayload(draft);
   return {
     ...payload,
-    _subject: INQUIRY_SUBJECT,
+    _subject: RESERVE_EMAIL_SUBJECT,
     その他ご要望: `${RESERVE_FORM_LINE}\n${payload['その他ご要望']}`,
   };
 }
