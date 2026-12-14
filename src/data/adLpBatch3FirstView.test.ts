@@ -12,7 +12,12 @@ test('batch 3 matches the remaining ad keywords', () => {
   const ozone = resolveBatch3FirstView('osaka', 'mold-odor', '大阪府');
   assert.equal(ozone?.mainTitle, '大阪の車内オゾン消臭｜洗って消します');
   assert.equal(ozone?.highlightLine1, '車内オゾン消臭');
-  assert.equal(resolveBatch3FirstView('aichi', 'shanai-nioi', '愛知県')?.subtitle.includes('車内 オゾン 消臭'), true);
+  const aichiSmell = resolveBatch3FirstView('aichi', 'shanai-nioi', '愛知県');
+  assert.equal(aichiSmell?.mainTitle, '愛知の車内の臭い｜原因を確認して洗浄します');
+  assert.equal(aichiSmell?.subtitle, '愛知｜車内の臭い');
+  assert.equal(aichiSmell?.footerText, '愛知の車内の臭いに出張します。');
+  assert.equal(aichiSmell?.mainTitle.includes('オゾン'), false);
+  assert.equal(aichiSmell?.subtitle.includes('オゾン'), false);
   assert.equal(resolveBatch3FirstView('fukuoka', 'shanai-nioi', '福岡県')?.benefit.includes('オゾンだけでなく'), true);
 
   const acMold = resolveBatch3FirstView('osaka', 'evaporator-senjo', '大阪府');
