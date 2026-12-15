@@ -103,6 +103,7 @@ import { rewriteArrivalFaq } from '@/lib/arrivalGuidance';
 import { powerFlowDesc, rewriteFaqForRegion } from '@/lib/powerPolicy';
 import { mentionsJapanesePlace } from '@/lib/placeNames';
 import { getPrefecturePageCopy } from '@/data/prefecturePageMeta';
+import { extendShortRegionalDescription } from '@/lib/regionalMetaDescription';
 import { BUS_TWO_SEAT_FROM, CAR_PRICING, isShigaRegion, isTravelFeeExtra, rewriteTravelFeeText, travelFeeExtraNote, TRUCK_PRICING, yen } from '@/data/pricingConstants';
 import { SHIGA_PAGE_FAQS } from '@/data/shigaPageFaqs';
 
@@ -248,7 +249,10 @@ export const generateRegionMetadata = (regionName: string, path: string = '', ni
 
     const busDescription = `${regionName}の出張バス・マイクロバス車内清掃。嘔吐・尿漏れ区画22,000円〜。観光バス・送迎バス対応。最短即日。現地の専門プロのスタッフが車庫へ出張します。`;
 
-    const description = isTruck ? truckDescription : isBus ? busDescription : carDescription;
+    const description = extendShortRegionalDescription(
+        isTruck ? truckDescription : isBus ? busDescription : carDescription,
+        path,
+    );
 
 
 
@@ -360,7 +364,7 @@ export const generateAdKeywordRegionMetadata = (regionName: string, path: string
 
     const title = `${regionName}の${seoTitle}｜${STORE_NAME}`;
 
-    const description = kw.seoDescription(regionName);
+    const description = extendShortRegionalDescription(kw.seoDescription(regionName), path);
 
     const keywords = kw.seoKeywords(regionName);
 

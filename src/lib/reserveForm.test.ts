@@ -5,6 +5,7 @@ import { inquirySubmitEvent } from './inquiryTracking.ts';
 import {
   AREA_OPTIONS,
   RESERVE_EMAIL_COPY,
+  RESERVE_EMAIL_SUBJECT,
   RESERVE_FORM_LINE,
   RESERVE_FORM_LOCATION,
   RESERVE_PAGE_PATH,
@@ -155,12 +156,14 @@ test('only a name and phone are required', () => {
   assert.equal(missing.vehicleClass, undefined);
 });
 
-test('the reserve post keeps reservePayload fields and uses the shared FormSubmit subject', () => {
+test('the reserve post keeps reservePayload fields and uses the reserve-page subject', () => {
   const base = reservePayload(ready);
   const sent = reserveInquiryPayload(ready);
   assert.deepEqual(Object.keys(sent), Object.keys(base));
-  assert.equal(sent._subject, INQUIRY_SUBJECT);
-  assert.equal(sent._subject, '【車内清掃】お問い合わせ');
+  assert.equal(sent._subject, RESERVE_EMAIL_SUBJECT);
+  assert.equal(sent._subject, '【車内清掃】予約ページ（LINE）');
+  assert.equal(INQUIRY_SUBJECT, '【車内清掃】お問い合わせ');
+  assert.notEqual(sent._subject, INQUIRY_SUBJECT);
   assert.equal(sent['その他ご要望'].startsWith(`${RESERVE_FORM_LINE}\n`), true);
   assert.match(sent['その他ご要望'], /・作業できる曜日/);
   assert.equal(sent['お名前'], base['お名前']);
@@ -180,7 +183,8 @@ test('a successful FormSubmit response is the only success and names reserve_for
   assert.equal(result.ok, true);
   const body = JSON.parse(posted) as Record<string, string>;
   assert.deepEqual(Object.keys(body), Object.keys(reservePayload(ready)));
-  assert.equal(body._subject, INQUIRY_SUBJECT);
+  assert.equal(body._subject, RESERVE_EMAIL_SUBJECT);
+  assert.notEqual(body._subject, INQUIRY_SUBJECT);
   assert.match(body['その他ご要望'], new RegExp(`^${RESERVE_FORM_LINE.replace(/[()]/g, '\\$&')}`));
   const event = inquirySubmitEvent(RESERVE_FORM_LOCATION, `${RESERVE_PAGE_PATH}?tel=09012345678`);
   assert.equal(event.event, 'inquiry_submit');

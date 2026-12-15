@@ -78,6 +78,7 @@ import InquiryJump from '../../../components/sections/InquiryJump.astro';
 import FloatingCTA from '../../../components/sections/FloatingCTA';
 import { getTouyuPrefecture, touyuHokenPath } from '../../../data/touyuHoken';
 import { STORE_NAME } from '../../../lib/site';
+import { extendShortRegionalDescription } from '../../../lib/regionalMetaDescription';
 import { isShortCtaLp } from '../../../data/shortCtaLp';
 
 export async function getStaticPaths() {
@@ -130,7 +131,10 @@ const isCabinSmellHeading = isAichiShanaiNioi || isOsakaMoldOdor;
 const cabinSmellPrefecture = isOsakaMoldOdor ? '大阪府' : '愛知県';
 const cabinSmellShort = isOsakaMoldOdor ? '大阪' : '愛知';
 const cabinSmellTitle = `${cabinSmellPrefecture}の車内の臭い｜原因を確認して洗浄｜${STORE_NAME}`;
-const cabinSmellDescription = `${cabinSmellPrefecture}の車内の臭い。シート・天井・エアコンなどの原因を確認してから洗浄します。オゾンだけで終わらせません。`;
+const cabinSmellDescription = extendShortRegionalDescription(
+  `${cabinSmellPrefecture}の車内の臭い。シート・天井・エアコンなどの原因を確認してから洗浄します。オゾンだけで終わらせません。`,
+  path,
+);
 const metadata = isCabinSmellHeading
   ? {
       ...metadataBase,

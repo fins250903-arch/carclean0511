@@ -101,7 +101,7 @@ const { subareaId, displayName, niche, path } = Astro.props as {
 const isTruck = niche === 'truck';
 const isBus = niche === 'bus';
 const pageBenefit = isTruck ? truckPageBenefit() : undefined;
-const attendanceLine = !isTruck && !isBus ? CAR_ATTENDANCE_LINE : undefined;
+const attendanceLine = CAR_ATTENDANCE_LINE;
 const keptCar = !isTruck && !isBus && isKeptArea('osaka', subareaId);
 const areaEvidence = keptCar
   ? evidenceForArea('osaka', subareaId)
@@ -184,6 +184,7 @@ const subareaFv = getOsakaSubareaFvImage(subareaId, niche);
         mainTitle={heroMainTitle}
         fvImage={subareaFv}
         ctaBenefit={pageBenefit ?? attendanceLine}
+        attendanceLine={attendanceLine}
       />
       <AdLpQuickFacts
         displayName={`${displayName}（大阪府）`}

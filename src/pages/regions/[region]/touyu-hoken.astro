@@ -11,6 +11,7 @@ import {
 } from '../../../data/touyuHoken';
 import { buildTouyuHokenJsonLd } from '../../../lib/touyuHokenSchema';
 import { canonicalUrl } from '../../../lib/site';
+import { extendShortRegionalDescription } from '../../../lib/regionalMetaDescription';
 
 export function getStaticPaths() {
   return TOUYU_PREFECTURES.map((prefecture) => ({
@@ -31,7 +32,7 @@ const keywords = `${prefecture.name} 灯油 こぼし, ${prefecture.cities[0]} �
 
 <MainLayout
   title={prefecture.title}
-  description={prefecture.description}
+  description={extendShortRegionalDescription(prefecture.description, path)}
   keywords={keywords}
   canonical={canonicalUrl(path)}
   ogImage={fv.src}
