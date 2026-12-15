@@ -113,7 +113,7 @@ const {
 const isTruck = niche === 'truck';
 const isBus = niche === 'bus';
 const pageBenefit = isTruck ? truckPageBenefit() : undefined;
-const attendanceLine = !isTruck && !isBus ? CAR_ATTENDANCE_LINE : undefined;
+const attendanceLine = CAR_ATTENDANCE_LINE;
 const keptCar = !isTruck && !isBus && isKeptArea(regionId, subareaId);
 const areaEvidence = keptCar
   ? evidenceForArea(regionId, subareaId)
@@ -175,6 +175,7 @@ const noindex = isNoindexRegionId(regionId);
         mainTitle={heroMainTitle}
         fvImage={subareaFv}
         ctaBenefit={pageBenefit ?? attendanceLine}
+        attendanceLine={attendanceLine}
       />
       <AdLpQuickFacts
         displayName={subareaLabel}

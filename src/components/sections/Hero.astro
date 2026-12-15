@@ -41,6 +41,8 @@ interface Props {
   fvImage?: string;
   /** Benefit next to the first phone button when the page has no adHero. */
   ctaBenefit?: string;
+  /** Extra line under the benefit. Skipped when the benefit already includes it. */
+  attendanceLine?: string;
 }
 
 const {
@@ -51,8 +53,10 @@ const {
   mainTitle,
   fvImage: fvImageProp,
   ctaBenefit: ctaBenefitProp,
+  attendanceLine,
 } = Astro.props;
 const ctaBenefit = adHero?.ctaBenefit ?? ctaBenefitProp;
+const showAttendanceLine = !!attendanceLine && !ctaBenefit?.includes(attendanceLine);
 const resolvedMainTitle = adHero?.mainTitle ?? mainTitle;
 const isTruck = niche === 'truck';
 const isBus = niche === 'bus';
@@ -221,6 +225,11 @@ const gapTight = 'mb-2 max-md:mb-1 sm:mb-2';
                 {ctaBenefit && (
                     <p class="mb-2 text-center text-sm font-black leading-snug text-blue-900 sm:text-base md:text-lg">
                         {ctaBenefit}
+                    </p>
+                )}
+                {showAttendanceLine && (
+                    <p class="mb-2 text-center text-sm font-black leading-snug text-blue-900 sm:text-base md:text-lg">
+                        {attendanceLine}
                     </p>
                 )}
                 <div class="flex flex-col gap-2 md:gap-3">

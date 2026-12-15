@@ -89,7 +89,7 @@ export function truckPageBenefit(existing?: string): string {
   return `${existing}${sep}${TRUCK_SPILL_BED_BENEFIT}`;
 }
 
-/** Passenger-car regional pages only. Not for truck, bus, or touyu-hoken. */
+/** Regional pages, including truck and bus. Not for touyu-hoken. */
 export const CAR_ATTENDANCE_LINE = '作業中、お客様の立ち会いは不要です。';
 
 /** Append the attendance line once. Does not invent a benefit when none exists. */
