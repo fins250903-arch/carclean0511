@@ -142,7 +142,7 @@ const heroMainTitle = isTruck
     : getRegionalHeroMainTitle(regionName);
 const voiceLine = !isTruck && !isBus ? buildVoiceEmergencyLine(displayName) : undefined;
 const pageBenefit = isTruck ? truckPageBenefit(truckFv?.benefit) : undefined;
-const attendanceLine = !isTruck && !isBus ? CAR_ATTENDANCE_LINE : undefined;
+const attendanceLine = CAR_ATTENDANCE_LINE;
 const touyuTop =
   !isTruck && !isBus && regionId && !noindex ? getTouyuPrefecture(regionId) : undefined;
 
@@ -183,6 +183,7 @@ const touyuTop =
           ctaBenefit: pageBenefit,
         } : undefined}
         ctaBenefit={pageBenefit ?? attendanceLine}
+        attendanceLine={attendanceLine}
       />
       <AdLpQuickFacts
         displayName={displayName}
