@@ -1,10 +1,8 @@
 ---
-date: 2026-07-12
+date: 2026-12-16
 title: "[さいたま市] 人気のシエンタ 嘔吐 消臭"
-categories:
-  - jisseki
-  - saitama
 shortSlug: saitamaaienout
+areaName: 埼玉県さいたま市
 coverImage: siennta-semotare-unti-1.jpg
 seo:
   meta_description: シートの隙間やフロアマットの下に入り込んだ微細な汚染物質を、高出力のバキュームで余さず回収
@@ -12,6 +10,9 @@ seo:
 ogp:
   og_image: siennta-semotare-unti-1.jpg
   og_type: article
+categories:
+  - jisseki
+  - saitama
 ---
 鉄道博物館でたっぷり遊び、家路を急ぐ市内の夕暮れ。 
 
