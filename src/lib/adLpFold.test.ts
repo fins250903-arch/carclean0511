@@ -32,6 +32,10 @@ test('ad keyword LPs collapse long sections and leave the first view open', () =
   assert.equal(hero[0].includes('fold'), false);
   assert.equal(problem[0].includes('fold={shortLp}'), true);
   assert.equal(pricing[0].includes('fold'), false);
+  assert.equal(
+    keywordPage.includes('<Pricing regionName={regionName} niche={pageNiche} hideCtaBanner fold={dedicatedTheme} />'),
+    true,
+  );
   assert.equal(keywordPage.includes('<CancelPolicy />'), true);
   assert.equal(keywordPage.includes('<Benefits fold={shortLp} />'), true);
 });
