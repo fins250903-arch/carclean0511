@@ -105,7 +105,7 @@ test('Kyoto MAZDA2 article no longer uses the slug as a place or description', (
   const post = readPost('2026/02/2026-02-22-mazd2pet/index.md');
   assert.match(post.frontmatter, /areaName:\s*京都府京都市/);
   assert.equal(/areaName:\s*mazd2pet/.test(post.frontmatter), false);
-  assert.match(post.frontmatter, /京都市でマツダ MAZDA2/);
+  assert.match(post.frontmatter, /京都市でマツダ\s+MAZDA2/);
   assert.equal(/meta_description:\s*mazd2pet/.test(post.frontmatter), false);
 
   const answer = buildBlogAnswerFirst({

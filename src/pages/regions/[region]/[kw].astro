@@ -80,6 +80,7 @@ import { getTouyuPrefecture, touyuHokenPath } from '../../../data/touyuHoken';
 import { STORE_NAME } from '../../../lib/site';
 import { extendShortRegionalDescription } from '../../../lib/regionalMetaDescription';
 import { isShortCtaLp } from '../../../data/shortCtaLp';
+import { isDedicatedOdorTheme } from '../../../data/dedicatedOdorTheme';
 
 export async function getStaticPaths() {
   const paths: {
@@ -274,6 +275,9 @@ const touyuFactoryPage = kwSlug === 'touyu-kobosi' ? getTouyuPrefecture(regionId
 /** slug から niche を解決 */
 const pageNiche: 'car' | 'truck' | 'bus' = kwSlug === 'bus-senmon' ? 'bus' : 'car';
 const shortLp = isShortCtaLp(regionId, kwSlug);
+/** Smell themes keep the first half on that problem. Other prices and shared blocks move down. */
+const dedicatedTheme = isDedicatedOdorTheme(kwSlug);
+const quietUpperCta = shortLp || dedicatedTheme;
 const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
 ---
 
@@ -305,12 +309,12 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
           priceLabel={quickFactsPriceLabel}
           durationLabel={quickFacts.durationLabel}
           areaLabel={isTravelFeeExtra(regionName) ? travelFeeAreaLabel(displayName, regionName) : quickFacts.areaLabel(displayName)}
-          hideCta={shortLp}
+          hideCta={quietUpperCta}
         />
       )}
-      {!shortLp && <InquiryJump />}
+      {!quietUpperCta && <InquiryJump />}
       {answerFirst && (
-        <AnswerTarget text={answerFirst} voiceLine={voiceLine} fold={shortLp} hideCta={shortLp} />
+        <AnswerTarget text={answerFirst} voiceLine={voiceLine} fold={shortLp} hideCta={quietUpperCta} />
       )}
       {intentGuide && <AdLpIntentGuide block={intentGuide} fold />}
       <TroubleSympathy
@@ -318,7 +322,7 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
         deepTroubles={deepTroubles}
         troubleType={aioKw?.troubleType}
         fold={shortLp}
-        hideCta={shortLp}
+        hideCta={quietUpperCta}
       />
       {aioKw?.emergencyChecklist && (
         <EmergencyChecklist
@@ -329,9 +333,14 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
         />
       )}
       <Problem regionName={regionName} displayName={displayName} niche={pageNiche} adProblem={adProblem} fold={shortLp} />
-      <Pricing regionName={regionName} niche={pageNiche} hideCtaBanner={shortLp} />
+      {!dedicatedTheme && (
+        <Pricing regionName={regionName} niche={pageNiche} hideCtaBanner={shortLp} />
+      )}
       <CancelPolicy />
       <CTA benefit={keywordBenefit} attendanceLine={attendanceLine} niche={pageNiche} />
+      {dedicatedTheme && (
+        <Pricing regionName={regionName} niche={pageNiche} hideCtaBanner fold={dedicatedTheme} />
+      )}
       <QuestionnaireTestimonials
         client:visible
         displayName={displayName}
@@ -361,7 +370,7 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
       <RegionAIContent regionName={regionName} displayName={displayName} niche={pageNiche} fold />
       <Solution regionName={regionName} displayName={displayName} niche={pageNiche} fold />
       <Comparison displayName={displayName} fold />
-      <Campaign displayName={displayName} fold={shortLp} hideCta={shortLp} />
+      <Campaign displayName={displayName} fold={quietUpperCta} hideCta={quietUpperCta} />
       <Reasons displayName={displayName} regionName={regionName} niche={pageNiche} fold />
       <Benefits fold={shortLp} />
       <Roadmap displayName={displayName} fold />
