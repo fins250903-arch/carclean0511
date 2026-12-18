@@ -355,11 +355,6 @@ export default function ContactForm({
           </form>
         )}
 
-        <p className="mt-4 text-center text-sm leading-relaxed text-gray-600">
-          <a href="/reserve/" className="font-bold text-blue-800 underline">
-            希望日や汚れの種類まで伝えたい方はこちら
-          </a>
-        </p>
         <noscript>
           <p className="mt-3 text-sm font-bold text-gray-800">
             フォームの送信にはJavaScriptが必要です。お電話 {TEL} または LINE をご利用ください。
