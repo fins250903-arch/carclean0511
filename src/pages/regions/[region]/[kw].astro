@@ -81,6 +81,7 @@ import { STORE_NAME } from '../../../lib/site';
 import { extendShortRegionalDescription } from '../../../lib/regionalMetaDescription';
 import { isShortCtaLp } from '../../../data/shortCtaLp';
 import { isDedicatedOdorTheme } from '../../../data/dedicatedOdorTheme';
+import { seatWashMidHeading } from '../../../data/seatWashMidCta';
 
 export async function getStaticPaths() {
   const paths: {
@@ -236,6 +237,7 @@ const quickFactsPriceLabel = isBusKw
 const isOsakaVomit = regionId === 'osaka' && kwSlug === 'vomit-cleaning';
 const keywordBenefit = !isBusKw && adFv?.benefit ? withCarAttendance(adFv.benefit) : adFv?.benefit;
 const attendanceLine = !isBusKw && !adFv?.benefit ? CAR_ATTENDANCE_LINE : undefined;
+const midHeading = keywordBenefit ? undefined : seatWashMidHeading(kwSlug);
 
 const adHero = {
   subtitle: fvHero?.subtitle ?? kw.heroSubtitle(displayName, regionName),
@@ -337,7 +339,7 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
         <Pricing regionName={regionName} niche={pageNiche} hideCtaBanner={shortLp} />
       )}
       <CancelPolicy />
-      <CTA benefit={keywordBenefit} attendanceLine={attendanceLine} niche={pageNiche} />
+      <CTA benefit={keywordBenefit} heading={midHeading} attendanceLine={attendanceLine} niche={pageNiche} />
       {dedicatedTheme && (
         <Pricing regionName={regionName} niche={pageNiche} hideCtaBanner fold={dedicatedTheme} />
       )}
