@@ -10,12 +10,14 @@ import {
 interface Props {
   /** Keyword benefit. Repeated from the first view and the footer. */
   benefit?: string;
+  /** Replaces the default odor heading when the page has no benefit. */
+  heading?: string;
   /** Extra benefit line. Does not replace the heading. */
   attendanceLine?: string;
   niche?: 'car' | 'truck' | 'bus';
 }
 
-const { benefit, attendanceLine, niche = 'car' } = Astro.props;
+const { benefit, attendanceLine, niche = 'car', heading } = Astro.props;
 const priceLine = niche === 'truck'
   ? `${truckCabPriceSummary()}（税込・車内洗浄）`
   : niche === 'bus'
@@ -29,7 +31,7 @@ const priceLine = niche === 'truck'
             {benefit ?? (
               <>
                 一人で悩まないでください！<br />
-                今日のその臭い、今日解決しましょう。
+                {heading ?? '今日のその臭い、今日解決しましょう。'}
               </>
             )}
         </h2>
