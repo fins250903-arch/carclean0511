@@ -17,13 +17,14 @@ test('ad keyword LPs collapse long sections and leave the first view open', () =
     '<KeywordAioExtras',
     '<AIOContent',
     '<Comparison displayName={displayName} fold />',
-    '<FAQ niche={pageNiche} extraFaqs={aioExtraFaqs} regionName={regionName} fold />',
+    '<FAQ',
     '<EmergencyChecklist',
     '<Flow niche={pageNiche} regionName={regionName} fold />',
     '<AreaCoverage regionName={regionName} fold />',
   ]) {
     assert.equal(keywordPage.includes(marker), true, marker);
   }
+  assert.match(keywordPage, /<FAQ[\s\S]*?extraFaqs=\{aioExtraFaqs\}[\s\S]*?fold/);
   assert.match(keywordPage, /situationDiagnosis=\{aioKw\?\.situationDiagnosis\}\s+fold/);
   const hero = keywordPage.match(/<Hero\b[^]*?\/>/);
   const problem = keywordPage.match(/<Problem\b[^]*?\/>/);

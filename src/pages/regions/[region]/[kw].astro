@@ -8,9 +8,11 @@ import {
 import { keywordCanonicalPath, keywordRedirectTarget } from '../../../data/consolidationPolicy';
 import { evidenceForConcern } from '../../../lib/keptPageEvidence';
 import {
+  buildDisplayedFaqs,
   generateAdKeywordRegionMetadata,
   generateJsonLd,
 } from '../../../lib/seo';
+import { hyogoKeywordFaqHead, reorderFaqsByQuestions } from '../../../data/hyogoKeywordFaqOrder';
 import { getRegionalPost } from '../../../lib/getRegionalPost';
 import { getCollection } from 'astro:content';
 import { getRegionalBlogDisplayPosts } from '../../../lib/getRegionalBlogDisplayPosts';
@@ -182,6 +184,14 @@ const aioExtraFaqs = buildAioContentFaqs(regionName, {
   includeExtended: false,
   extraFaqs: keywordExtraFaqs,
 });
+/** Hyogo's four named pages reorder the visible FAQ; other pages keep the shared order. */
+const hyogoFaqHead = hyogoKeywordFaqHead(regionId, kwSlug);
+const hyogoOrderedFaqs = hyogoFaqHead
+  ? reorderFaqsByQuestions(
+      buildDisplayedFaqs({ niche: 'car', regionName, extraFaqs: aioExtraFaqs }),
+      hyogoFaqHead,
+    )
+  : undefined;
 const keywordSchema = buildAdKeywordJsonLdOptions({
   kwSlug,
   kw,
@@ -204,6 +214,7 @@ const jsonLdData = generateJsonLd(
         }
       : {}),
     extraFaqs: aioVisibleFaqs,
+    ...(hyogoOrderedFaqs ? { faqItems: hyogoOrderedFaqs } : {}),
   },
 );
 const combinedJsonLd = jsonLdData;
@@ -389,7 +400,13 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
       <Flow niche={pageNiche} regionName={regionName} fold />
       <Profile displayName={displayName} fold />
       <Expertise fold />
-      <FAQ niche={pageNiche} extraFaqs={aioExtraFaqs} regionName={regionName} fold />
+      <FAQ
+        niche={pageNiche}
+        extraFaqs={aioExtraFaqs}
+        faqs={hyogoOrderedFaqs}
+        regionName={regionName}
+        fold
+      />
       <RegionLocalTrust regionName={regionName} displayName={displayName} niche={pageNiche} />
       <Blog client:visible regionName={regionName} displayName={displayName} posts={blogCases} fold />
       <ServiceMutualLink

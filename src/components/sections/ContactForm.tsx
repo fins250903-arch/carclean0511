@@ -154,7 +154,7 @@ export default function ContactForm({
             data-cta-location={location}
             className="flex min-h-12 items-center justify-center rounded-xl bg-[#06C755] px-3 py-3 text-center text-base font-black text-[#111827]"
           >
-            LINE問合せ
+            LINEでお問合せ
           </a>
         </div>
         )}
