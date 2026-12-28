@@ -174,7 +174,7 @@ export function contactButtonCard(
     {
       type: 'button',
       icon: { type: 'chat', color: '#06C755' },
-      text: note ? 'この内容で問合せ' : 'LINE問合せ',
+      text: note ? 'この内容で問合せ' : 'LINEでお問合せ',
       anchor: { href: lineHref, target: '_blank' },
     },
   ];

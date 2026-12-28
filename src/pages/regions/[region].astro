@@ -145,6 +145,10 @@ const pageBenefit = isTruck ? truckPageBenefit(truckFv?.benefit) : undefined;
 const attendanceLine = CAR_ATTENDANCE_LINE;
 const touyuTop =
   !isTruck && !isBus && regionId && !noindex ? getTouyuPrefecture(regionId) : undefined;
+/** Keep the preload on the same file Hero renders, including Chiba/Osaka truck FV overrides. */
+const heroPreloadSrc =
+  truckFv?.fvImage ??
+  (isTruck ? '/images/truck-fv.png' : isBus ? '/images/kw/bus-fv.png' : '/images/fv-passenger-hero.png');
 
 ---
 
@@ -159,7 +163,8 @@ const touyuTop =
   <JsonLd slot="head" data={combinedJsonLd} />
   <HeroImagePreload
     slot="head"
-    src={isTruck ? '/images/truck-fv.png' : isBus ? '/images/kw/bus-fv.png' : '/images/fv-passenger-hero.png'}
+    src={heroPreloadSrc}
+    mobileStrip
   />
 
   <RegionProvider client:load regionName={regionName} displayName={displayName} niche={niche} path={path}>

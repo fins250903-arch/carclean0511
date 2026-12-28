@@ -43,7 +43,7 @@ export default function QuestionnaireTestimonials({
                                     className="w-full h-full object-contain p-4 md:p-2"
                                     sizes="(min-width: 768px) 360px, 100vw"
                                 />
-                                <div className="absolute top-2 left-2 bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded">
+                                <div className="absolute top-2 left-2 bg-amber-500 text-[#111827] text-xs font-bold px-2 py-1 rounded">
                                     アンケート原本
                                 </div>
                             </div>

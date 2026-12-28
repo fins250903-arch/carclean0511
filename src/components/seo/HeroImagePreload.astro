@@ -1,15 +1,30 @@
 ---
-import { resolveLpImage } from '../../lib/lpImage';
+import { resolveLpImage, resolveMobileFv } from '../../lib/lpImage';
 
 interface Props {
   src: string;
   sizes?: string;
+  /** Phone widths preload the cropped strip. Wider screens keep the full image. */
+  mobileStrip?: boolean;
 }
 
-const { src, sizes = '100vw' } = Astro.props;
+const { src, sizes = '100vw', mobileStrip = false } = Astro.props;
 const image = resolveLpImage(src);
+const mobile = mobileStrip ? resolveMobileFv(src) : undefined;
 ---
 
+{mobile && (
+  <link
+    rel="preload"
+    as="image"
+    href={mobile.src}
+    imagesrcset={mobile.srcSet}
+    imagesizes={sizes}
+    fetchpriority="high"
+    type="image/webp"
+    media="(max-width: 767px)"
+  />
+)}
 <link
   rel="preload"
   as="image"
@@ -18,4 +33,5 @@ const image = resolveLpImage(src);
   imagesizes={image.srcSet ? sizes : undefined}
   fetchpriority="high"
   type={image.srcSet ? 'image/webp' : undefined}
+  media={mobile ? '(min-width: 768px)' : undefined}
 />

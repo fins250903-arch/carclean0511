@@ -1,4 +1,5 @@
 import manifestJson from '../data/lpImageManifest.json';
+import mobileManifestJson from '../data/fvMobileManifest.json';
 import { buildSrcSet, defaultVariant, type LpVariant } from './lpImagePick';
 
 export type LpImageEntry = {
@@ -10,6 +11,21 @@ export type LpImageEntry = {
 };
 
 const manifest = manifestJson as Record<string, LpImageEntry>;
+const mobileManifest = mobileManifestJson as Record<string, LpImageEntry>;
+
+/** Mobile strip crop for the shared first-view band. Undefined when no crop was generated. */
+export function resolveMobileFv(src: string): ResolvedLpImage | undefined {
+  const entry = mobileManifest[src];
+  if (!entry?.variants?.length) return undefined;
+  const fallback = entry.variants[0];
+  return {
+    src: fallback.src,
+    srcSet: buildSrcSet(entry.variants),
+    width: entry.width,
+    height: entry.height,
+    optimized: true,
+  };
+}
 
 export type ResolvedLpImage = {
   /** URL the `<img>` should request. WebP when a variant exists. */

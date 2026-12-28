@@ -1,5 +1,5 @@
 ---
-import { resolveLpImage } from '../../lib/lpImage';
+import { resolveLpImage, resolveMobileFv } from '../../lib/lpImage';
 
 interface Props {
   src: string;
@@ -11,6 +11,8 @@ interface Props {
   /** Override intrinsic width/height when the layout uses a cropped aspect ratio. */
   width?: number;
   height?: number;
+  /** Phone widths use the pre-cropped first-view strip. Desktop keeps the full image. */
+  mobileStrip?: boolean;
 }
 
 const {
@@ -21,13 +23,32 @@ const {
   priority = false,
   width,
   height,
+  mobileStrip = false,
 } = Astro.props;
 
 const image = resolveLpImage(src);
+const mobile = mobileStrip ? resolveMobileFv(src) : undefined;
 const attrWidth = width ?? image.width;
 const attrHeight = height ?? image.height;
 ---
 
+{mobile ? (
+  <picture class="contents">
+    <source media="(max-width: 767px)" srcset={mobile.srcSet} sizes={sizes} type="image/webp" />
+    <img
+      src={image.src}
+      srcset={image.srcSet}
+      sizes={image.srcSet ? sizes : undefined}
+      width={attrWidth}
+      height={attrHeight}
+      alt={alt}
+      class={className}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : 'low'}
+      decoding={priority ? 'auto' : 'async'}
+    />
+  </picture>
+) : (
 <img
   src={image.src}
   srcset={image.srcSet}
@@ -40,3 +61,4 @@ const attrHeight = height ?? image.height;
   fetchpriority={priority ? 'high' : 'low'}
   decoding={priority ? 'auto' : 'async'}
 />
+)}
