@@ -160,6 +160,7 @@ const touyuTop =
   <HeroImagePreload
     slot="head"
     src={isTruck ? '/images/truck-fv.png' : isBus ? '/images/kw/bus-fv.png' : '/images/fv-passenger-hero.png'}
+    mobileStrip
   />
 
   <RegionProvider client:load regionName={regionName} displayName={displayName} niche={niche} path={path}>

@@ -1,0 +1,688 @@
+{
+  "/images/aio-promo.png": {
+    "width": 480,
+    "height": 135,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/aio-promo-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/aio-promo-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/cases/nbox_odor_1.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/nbox_odor_1-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/nbox_odor_1-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/cases/nbox_odor_2.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/nbox_odor_2-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/nbox_odor_2-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/cases/nbox_odor_3.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/nbox_odor_3-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/nbox_odor_3-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/cases/nbox_odor_4.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/nbox_odor_4-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/nbox_odor_4-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/cases/nbox_odor_5.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/nbox_odor_5-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/nbox_odor_5-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/cases/sienta_vomit_5.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/sienta_vomit_5-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/sienta_vomit_5-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/cases/truck_10t_cabin.png": {
+    "width": 480,
+    "height": 135,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/truck_10t_cabin-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/truck_10t_cabin-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/cases/user_upload_case.jpg": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/user_upload_case-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/user_upload_case-576.webp",
+        "width": 576
+      }
+    ]
+  },
+  "/images/fv_change_v2.png": {
+    "width": 480,
+    "height": 135,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/fv_change_v2-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/fv_change_v2-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/fv-passenger-hero.png": {
+    "width": 480,
+    "height": 135,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/fv-passenger-hero-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/fv-passenger-hero-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/kw/ac-nioi.png": {
+    "width": 480,
+    "height": 135,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/ac-nioi-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/ac-nioi-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/kw/bus-fv.png": {
+    "width": 480,
+    "height": 135,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/bus-fv-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/bus-fv-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/kw/chuko-kareisyu.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/chuko-kareisyu-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/chuko-kareisyu-600.webp",
+        "width": 600
+      }
+    ]
+  },
+  "/images/kw/chuko-tabako.jpg": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/chuko-tabako-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/chuko-tabako-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/kw/kuruma-nioitori.png": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/kuruma-nioitori-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/kuruma-nioitori-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/images/kw/minivan-interior.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/minivan-interior-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/minivan-interior-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/kw/omorashi.png": {
+    "width": 480,
+    "height": 135,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/omorashi-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/omorashi-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/kw/pet-ke.jpg": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/pet-ke-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/pet-ke-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/kw/pet-mess.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/pet-mess-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/pet-mess-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/kw/pet-nioi.png": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/pet-nioi-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/pet-nioi-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/images/kw/rinser-work.jpg": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/rinser-work-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/rinser-work-576.webp",
+        "width": 576
+      }
+    ]
+  },
+  "/images/kw/rinser.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/rinser-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/rinser-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/kw/seat-stain-dark.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/seat-stain-dark-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/seat-stain-dark-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/kw/shanai-nioi.png": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/shanai-nioi-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/shanai-nioi-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/images/kw/sienta3retume-before.jpg": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/sienta3retume-before-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/sienta3retume-before-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/kw/sienta3retumeafter.jpg": {
+    "width": 480,
+    "height": 135,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/sienta3retumeafter-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/sienta3retumeafter-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/kw/steam.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/steam-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/steam-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/kw/tabako-yani.png": {
+    "width": 480,
+    "height": 135,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/tabako-yani-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/tabako-yani-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/kw/touyu-kobosi.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/touyu-kobosi-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/touyu-kobosi-600.webp",
+        "width": 600
+      }
+    ]
+  },
+  "/images/kw/unko.png": {
+    "width": 480,
+    "height": 135,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/unko-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/unko-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/kw/vomit-detail.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/vomit-detail-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/vomit-detail-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/kw/vomit-stain.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/vomit-stain-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/vomit-stain-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/prosiyou.jpg": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/prosiyou-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/prosiyou-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/questionnaires/dogsit.jpg": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/dogsit-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/dogsit-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/questionnaires/kodomo.jpg": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/kodomo-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/kodomo-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/questionnaires/touyu.jpg": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/touyu-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/touyu-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/questionnaires/used2.jpg": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/used2-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/used2-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/representative_new.webp": {
+    "width": 480,
+    "height": 135,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/representative_new-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/representative_new-571.webp",
+        "width": 571
+      }
+    ]
+  },
+  "/images/rinser.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/rinser-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/rinser-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/steam.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/steam-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/steam-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/images/truck-cabin-dirty.png": {
+    "width": 480,
+    "height": 135,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/truck-cabin-dirty-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/truck-cabin-dirty-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/truck-fv.png": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/truck-fv-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/truck-fv-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/voice_businessman.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/voice_businessman-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/voice_businessman-600.webp",
+        "width": 600
+      }
+    ]
+  },
+  "/images/voice_cheap_fail.png": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/voice_cheap_fail-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/voice_cheap_fail-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/images/voice_diy_fail.png": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/voice_diy_fail-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/voice_diy_fail-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/images/voice_family.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/voice_family-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/voice_family-600.webp",
+        "width": 600
+      }
+    ]
+  },
+  "/images/voice_time_saved.png": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/voice_time_saved-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/voice_time_saved-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/images/voice_young_man.webp": {
+    "width": 480,
+    "height": 134,
+    "variants": [
+      {
+        "src": "/images/opt/fv-mobile/voice_young_man-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/opt/fv-mobile/voice_young_man-600.webp",
+        "width": 600
+      }
+    ]
+  }
+}

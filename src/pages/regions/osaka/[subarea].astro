@@ -173,6 +173,7 @@ const subareaFv = getOsakaSubareaFvImage(subareaId, niche);
           ? (subareaFv ?? '/images/kw/bus-fv.png')
           : (subareaFv ?? '/images/fv-passenger-hero.png')
     }
+    mobileStrip
   />
 
   <RegionProvider client:load regionName={REGION_NAME} displayName={`${displayName}（大阪府）`} niche={niche} path={path}>

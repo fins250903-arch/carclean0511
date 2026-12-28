@@ -164,7 +164,7 @@ const noindex = isNoindexRegionId(regionId);
   noindex={noindex}
 >
   <JsonLd slot="head" data={combinedJsonLd} />
-  <HeroImagePreload slot="head" src={subareaFv} />
+  <HeroImagePreload slot="head" src={subareaFv} mobileStrip />
 
   <RegionProvider client:load regionName={regionName} displayName={subareaLabel} niche={niche} path={path}>
     <main class="min-h-screen bg-white pb-floating md:pb-20">

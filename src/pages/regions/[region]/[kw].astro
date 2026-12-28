@@ -292,7 +292,7 @@ const noindex = isNoindexKeywordSlug(kwSlug) || isNoindexRegionId(regionId);
   noindex={noindex}
 >
   <JsonLd slot="head" data={combinedJsonLd} />
-  <HeroImagePreload slot="head" src={kw.fvImage} />
+  <HeroImagePreload slot="head" src={kw.fvImage} mobileStrip />
 
   <RegionProvider client:load regionName={regionName} displayName={displayName} niche={pageNiche} path={path}>
     <main class="min-h-screen bg-white pb-floating md:pb-20">
