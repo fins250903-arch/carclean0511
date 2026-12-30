@@ -1,8 +1,8 @@
 import { buildAioContentFaqs } from '@/data/aioKeywordContent';
 import { filterIndexableRegions } from '@/data/noindexRegions';
-import { CAR_PRICING } from '@/data/pricingConstants';
+import { CAR_PRICING, carFirstViewPriceClasses, yen } from '@/data/pricingConstants';
 import { regions } from '@/data/regions';
-import { dedupeFaqItems, type FAQItem } from '@/data/seoData';
+import { dedupeFaqItems, serviceData, type FAQItem } from '@/data/seoData';
 import { buildDisplayedFaqs, buildFaqPageJsonLd } from '@/lib/seo';
 import {
   buildOperatorPostalAddress,
@@ -142,5 +142,43 @@ export function buildNationalJsonLd(): Record<string, unknown>[] {
     publisher: { '@id': `${SITE_URL}/#organization` },
   };
 
-  return [organization, localBusiness, website, buildFaqPageJsonLd(buildNationalPageFaqs())];
+  const service = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${HOME_URL}#service`,
+    name: `${NATIONAL_LABEL}の出張車内クリーニング`,
+    serviceType: '車内クリーニング・消臭洗浄',
+    description:
+      '地域密着の出張車内クリーニングです。嘔吐、うんち、臭い、灯油こぼし、シミ、ペットの毛、食べこぼしを、ご指定の駐車場で洗浄・消臭します。エリアにより出張費が発生する場合があります。',
+    provider: { '@id': `${SITE_URL}/#localbusiness` },
+    areaServed: servedPrefectureAreas(),
+    offers: {
+      '@type': 'OfferCatalog',
+      name: '車内クリーニングメニュー',
+      itemListElement: serviceData.map((item) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: item.name,
+          description: item.description,
+        },
+        price: String(item.price),
+        priceCurrency: 'JPY',
+      })),
+    },
+    additionalProperty: [
+      {
+        '@type': 'PropertyValue',
+        name: '料金目安',
+        value: `洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／${carFirstViewPriceClasses()}（税込）`,
+      },
+      {
+        '@type': 'PropertyValue',
+        name: '出張費',
+        value: 'エリアにより出張費が発生する場合があります',
+      },
+    ],
+  };
+
+  return [organization, localBusiness, website, service, buildFaqPageJsonLd(buildNationalPageFaqs())];
 }
