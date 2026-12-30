@@ -43,6 +43,12 @@ interface Props {
   ctaBenefit?: string;
   /** Extra line under the benefit. Skipped when the benefit already includes it. */
   attendanceLine?: string;
+  /** Replaces the default first-view price sub line. Used by /aio/ only. */
+  priceHookSub?: string;
+  /** Replaces the default red-band worry list. Used by /aio/ only. */
+  worryItems?: string[];
+  /** Same three benefits as the middle Solution block. Used by /aio/ only. */
+  fvBenefits?: { title: string; desc: string }[];
 }
 
 const {
@@ -54,6 +60,9 @@ const {
   fvImage: fvImageProp,
   ctaBenefit: ctaBenefitProp,
   attendanceLine,
+  priceHookSub: priceHookSubProp,
+  worryItems,
+  fvBenefits,
 } = Astro.props;
 const ctaBenefit = adHero?.ctaBenefit ?? ctaBenefitProp;
 const showAttendanceLine = !!attendanceLine && !ctaBenefit?.includes(attendanceLine);
@@ -78,11 +87,14 @@ const priceHookMain = adHero?.priceHookMain ?? (isTruck
   : isBus
     ? busTwoSeatPriceLabel()
     : carFvPriceHookMain());
-const priceHookSub = adHero?.priceHookSub ?? (isTruck
+const priceHookSub = priceHookSubProp ?? adHero?.priceHookSub ?? (isTruck
   ? `4t ${yen(TRUCK_PRICING.ton4Cab)} / 10t ${yen(TRUCK_PRICING.ton10Cab)}（税込・車内洗浄）`
   : isBus
     ? `運行スケジュールに合わせた出張対応｜税込見積`
     : carFvPriceHookSub(undefined, regionName));
+const resolvedWorries = worryItems ?? (isBus
+  ? ['バス座席の嘔吐、', '通路のにおい、', '灯油こぼし']
+  : ['おうと（嘔吐）、', 'におい、', '灯油こぼし']);
 const priceHookNote = adHero?.priceHookNote ?? (isTruck || isBus
   ? '※現車確認後に確定／追加費用は作業前にご説明'
   : '※税込。車種・範囲により変動します。');
@@ -184,15 +196,9 @@ const gapTight = 'mb-2 max-md:mb-1 sm:mb-2';
                             <span class="inline-block max-w-full align-bottom">{adHero.highlightLine1}</span><span class="inline-block max-w-full align-bottom">{adHero.highlightLine2}</span>
                         </>
                     ) : (
-                        isBus ? (
-                            <>
-                                <span class="inline-block max-w-full align-bottom">バス座席の嘔吐、</span><span class="inline-block max-w-full align-bottom">通路のにおい、</span><span class="inline-block max-w-full align-bottom">灯油こぼし</span>
-                            </>
-                        ) : (
-                            <>
-                                <span class="inline-block max-w-full align-bottom">おうと（嘔吐）、</span><span class="inline-block max-w-full align-bottom">におい、</span><span class="inline-block max-w-full align-bottom">灯油こぼし</span>
-                            </>
-                        )
+                        resolvedWorries.map((item, index) => (
+                            <span class="inline-block max-w-full align-bottom">{index < resolvedWorries.length - 1 && !item.endsWith('、') ? `${item}、` : item}</span>
+                        ))
                     )}
                 </p>
             </div>
@@ -220,6 +226,16 @@ const gapTight = 'mb-2 max-md:mb-1 sm:mb-2';
                     {priceHookNote}
                 </p>
             </div>
+
+            {fvBenefits && fvBenefits.length > 0 && (
+                <ul class:list={[gap, 'grid w-full max-w-xl grid-cols-3 gap-1.5']}>
+                    {fvBenefits.map((benefit) => (
+                        <li class="rounded-lg border border-blue-100 bg-white/95 px-1.5 py-1.5 text-center shadow-sm sm:rounded-xl sm:px-2 sm:py-2">
+                            <p class="text-[11px] font-black leading-snug text-blue-900 sm:text-sm">{benefit.title}</p>
+                        </li>
+                    ))}
+                </ul>
+            )}
 
             {/* 6. トップCTA — 料金の直後。キャンペーンより上に置き、スマホ1画面に電話を残す */}
             <div class:list={[gap, 'w-full max-w-xl']} data-cta-section="hero_top_cta">
