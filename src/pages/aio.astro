@@ -5,7 +5,7 @@ import { buildNationalJsonLd, buildNationalPageFaqs } from '../lib/nationalStruc
 import { STORE_NAME, canonicalUrl } from '../lib/site';
 import { localCaseStudies } from '../data/localCaseStudies';
 import { nationalAreaIndex } from '../lib/childNavLinks';
-import { CAR_PRICING, carFirstViewPriceClasses, travelFeeAreaLabel, yen } from '../data/pricingConstants';
+import { CAR_PRICING, carFirstViewPriceClasses, yen } from '../data/pricingConstants';
 import {
   buildRegionalAnswerTargetPoints,
   buildRegionalAnswerFirst,
@@ -94,7 +94,7 @@ const fvBenefits = [
         intentLabel="出張車内クリーニング"
         priceLabel={`洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／軽自動車 ${yen(CAR_PRICING.lightBasic)}〜`}
         durationLabel="作業 1.5〜3時間"
-        areaLabel={travelFeeAreaLabel(LABEL, LABEL)}
+        areaLabel="エリアにより出張費が発生する場合があります（宮城・千葉・栃木・東京・埼玉・神奈川・愛知・大阪・兵庫・福岡は無料）"
       />
       <InquiryJump />
       <AnswerTarget
