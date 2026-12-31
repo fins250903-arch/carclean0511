@@ -5,7 +5,7 @@ import { buildNationalJsonLd, buildNationalPageFaqs } from '../lib/nationalStruc
 import { STORE_NAME, canonicalUrl } from '../lib/site';
 import { localCaseStudies } from '../data/localCaseStudies';
 import { nationalAreaIndex } from '../lib/childNavLinks';
-import { CAR_PRICING, travelFeeAreaLabel, yen } from '../data/pricingConstants';
+import { CAR_PRICING, carFirstViewPriceClasses, yen } from '../data/pricingConstants';
 import {
   buildRegionalAnswerTargetPoints,
   buildRegionalAnswerFirst,
@@ -61,6 +61,12 @@ const areaIndex = nationalAreaIndex();
 const caseStudies = ['osaka-nbox-vomit', 'osaka-car-tobacco']
   .map((id) => localCaseStudies.find((item) => item.id === id))
   .filter((item) => item !== undefined);
+/** Same three benefits as Solution.astro on this page. */
+const fvBenefits = [
+  { title: 'すぐ対応で到着', desc: 'お電話一本で現場へ急行します' },
+  { title: 'その場で洗浄・乾燥', desc: '洗浄から簡易乾燥までその場で完了' },
+  { title: '原因から消臭洗浄', desc: '原因を根本から除去します' },
+];
 ---
 
 <MainLayout
@@ -78,6 +84,9 @@ const caseStudies = ['osaka-nbox-vomit', 'osaka-car-tobacco']
         displayName={LABEL}
         niche="car"
         mainTitle={`${LABEL}の出張車内クリーニング`}
+        priceHookSub={`${carFirstViewPriceClasses()}｜税込・エリアにより出張費が発生する場合があります`}
+        worryItems={['おうと（嘔吐）', 'うんち', 'におい', '灯油こぼし']}
+        fvBenefits={fvBenefits}
       />
       <AdLpQuickFacts
         displayName={LABEL}
@@ -85,7 +94,7 @@ const caseStudies = ['osaka-nbox-vomit', 'osaka-car-tobacco']
         intentLabel="出張車内クリーニング"
         priceLabel={`洗浄1席 ${yen(CAR_PRICING.seatSingleBasic)}／軽自動車 ${yen(CAR_PRICING.lightBasic)}〜`}
         durationLabel="作業 1.5〜3時間"
-        areaLabel={travelFeeAreaLabel(LABEL, LABEL)}
+        areaLabel="エリアにより出張費が発生する場合があります（宮城・千葉・栃木・東京・埼玉・神奈川・愛知・大阪・兵庫・福岡は無料）"
       />
       <InquiryJump />
       <AnswerTarget

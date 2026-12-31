@@ -46,7 +46,7 @@ test('national JSON-LD areaServed lists indexable prefectures and other fields o
   const graph = buildNationalJsonLd();
   assert.deepEqual(
     graph.map((node) => node['@type']),
-    ['Organization', 'LocalBusiness', 'WebSite', 'FAQPage'],
+    ['Organization', 'LocalBusiness', 'WebSite', 'Service', 'FAQPage'],
   );
 
   const business = graph.find((node) => node['@type'] === 'LocalBusiness');
@@ -81,6 +81,8 @@ test('national JSON-LD areaServed lists indexable prefectures and other fields o
   const businessCopy = withoutArea.find((node) => node['@type'] === 'LocalBusiness');
   delete businessCopy?.areaServed;
   delete businessCopy?.address;
+  const serviceCopy = withoutArea.find((node) => node['@type'] === 'Service');
+  delete serviceCopy?.areaServed;
   const serialized = JSON.stringify(withoutArea);
   assert.equal(serialized.includes('AggregateRating'), false);
   assert.equal(serialized.includes('ratingValue'), false);
@@ -89,6 +91,30 @@ test('national JSON-LD areaServed lists indexable prefectures and other fields o
   assert.equal(serialized.includes('/blog/'), false);
   assert.equal(serialized.includes('"Country"'), false);
   assert.equal(mentionsJapanesePlace(serialized), false);
+});
+
+test('national Service JSON-LD states published prices, served areas, and travel-fee wording', () => {
+  const graph = buildNationalJsonLd();
+  const service = graph.find((node) => node['@type'] === 'Service' && node['@id'] === 'https://carinteriorcleaning.jp/aio/#service');
+  assert.equal(service?.name, '地域密着の出張車内クリーニング');
+  assert.equal(String(service?.description).includes('エリアにより出張費が発生する場合があります'), true);
+  assert.equal(String(service?.description).includes('うんち'), true);
+
+  const business = graph.find((node) => node['@type'] === 'LocalBusiness');
+  assert.deepEqual(service?.areaServed, business?.areaServed);
+
+  const catalog = service?.offers as {
+    '@type': string;
+    itemListElement: Array<{ price: string; itemOffered: { name: string } }>;
+  };
+  assert.equal(catalog['@type'], 'OfferCatalog');
+  const prices = Object.fromEntries(catalog.itemListElement.map((item) => [item.itemOffered.name, item.price]));
+  assert.equal(prices['洗浄1席'], '18000');
+  assert.equal(prices['軽自動車クリーニング'], '24000');
+  assert.equal(prices['普通車クリーニング'], '29000');
+  assert.equal(prices['ミニバン・大型車クリーニング'], '38000');
+  assert.equal(JSON.stringify(service).includes('出張費エリア無料'), false);
+  assert.equal(JSON.stringify(service).includes('完全消臭'), false);
 });
 
 test('national FAQPage matches the visible /aio/ FAQ and owner facts', () => {
